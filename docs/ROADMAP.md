@@ -145,7 +145,8 @@ Goal: an installer that anyone can run on a Mac or a Windows PC with nothing els
 - [x] README: download, first-launch steps for unsigned apps, Reset and Reseed, building it yourself.
 - [x] Decision log: D-087.
 - [x] App icon: a gauge whose four segments are the department colours of the charts, on a navy tile (`desktop/assets/icon.svg`); the splash shows it too.
-- [ ] First Windows installer tried by hand on a Windows PC.
+- [x] First release: [v0.1.0](https://github.com/Doublegui44/DMS/releases/tag/v0.1.0), published on 2026-11-29 (tag on `ae991e3`, Desktop run 45955747546), with notes on downloads, first launch and what is in the demo.
+- [ ] The v0.1.0 Windows installer tried by hand on a Windows PC: download it from the Release, first launch, README demo script.
 
 **Decided**
 - Distribution: the repository is public, so the installers go to its own GitHub Releases. Auto-update can come later (electron-updater reads the same Releases).

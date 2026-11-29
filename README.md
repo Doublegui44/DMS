@@ -42,7 +42,7 @@ npm run dist:mac              # release/DMS-Simulator-<version>-mac-<arch>.dmg
 npm run test:smoke            # launches the built app: start, sign-in, PDF, simulation, reset, reseed
 ```
 
-Pushing a version tag (`git tag v0.2.0 && git push origin v0.2.0`) builds and smoke-tests the three installers on GitHub Actions and drafts a Release with them; publish the draft to make them downloadable.
+Pushing a version tag (`git tag v0.2.0 && git push origin v0.2.0`) builds and smoke-tests the three installers on GitHub Actions and drafts a Release with them and a one-line note. Replace the note with the release's own notes (v0.1.0's are a model), then publish the draft to make the installers downloadable.
 
 ## Demo script (about 30 minutes)
 
