@@ -19,7 +19,7 @@ With `DEMO_MODE=true` the login page offers one-click sign-in for every role. Al
 
 The desktop app is the same simulator with its own database, so nothing else needs installing and it works offline. Each person gets a private copy of the demo: what they do, and the simulations they run, stay on their computer.
 
-**Download** the installer from the [Releases page](https://github.com/Doublegui44/DMS/releases): `…-mac-arm64.dmg` for Apple Silicon Macs (M1 and later), `…-mac-x64.dmg` for Intel Macs, `…-win-x64.exe` for Windows. Each is about 200–250 MB.
+**Download** the installer from the [Releases page](https://github.com/Doublegui44/DMS/releases): `…-mac-arm64.dmg` for Apple Silicon Macs (M1 and later), `…-mac-x64.dmg` for Intel Macs, `…-win-x64.exe` for Windows. Each is about 170–200 MB. The Mac app needs macOS 13 or later; the Windows app, Windows 10 or 11 (64-bit).
 
 **First launch.** The installers are not signed, so the system asks once whether to trust them:
 - **macOS:** open the `.dmg`, drag **DMS Simulator** to Applications and open it. macOS says it cannot check the app: click **Done**, then open **System Settings → Privacy & Security**, scroll down to the message about DMS Simulator and click **Open Anyway**.
@@ -53,7 +53,7 @@ Every step below changes stock, invoices, journal entries and KPIs in the same t
 In the desktop app, use **Demo → Reset demo…** (or **Reseed at today's date…**) instead, and skip to the next paragraph. From a clone of the repository:
 
 ```bash
-npm run db:reset              # six months of history up to today, the last finished month locked
+npm run db:reset              # six months of history up to today; earlier months locked, the last finished one left open
 npm run dev
 ```
 
