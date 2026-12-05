@@ -1,6 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import type { ServiceContext } from "@/lib/context";
-import { addDays, daysBetween } from "@/lib/dates";
+import { addDays, daysBetween, isoDate } from "@/lib/dates";
 import { NotFoundError } from "@/lib/errors";
 import { orderBy, pageArgs, type ListParams } from "@/lib/list";
 import { ageingLevel } from "@/modules/core";
@@ -268,14 +268,41 @@ export async function getStockOrderFormData(ctx: ServiceContext) {
 }
 
 /** Choices for buying a used car and recording its costs: private sellers, suppliers, brands. */
-export async function getVoFormData(ctx: ServiceContext) {
+/**
+ * Lists for the VO purchase form. With `vehicleId`, also the fields of that customer's own car (of
+ * `sellerId` when given), so buying a car the dealership already knows starts filled in.
+ */
+export async function getVoFormData(ctx: ServiceContext, opts: { sellerId?: string | null; vehicleId?: string | null } = {}) {
   ctx.require("sales.vo_stock", "view");
-  const [individuals, suppliers, brands] = await Promise.all([
+  const [individuals, suppliers, brands, own] = await Promise.all([
     ctx.tx.customer.findMany({ where: { kind: "INDIVIDUAL" }, select: { id: true, number: true, displayName: true, city: true }, orderBy: { displayName: "asc" } }),
     ctx.tx.supplier.findMany({ where: { isOem: false }, select: { id: true, name: true }, orderBy: { name: "asc" } }),
     ctx.tx.brand.findMany({ select: { id: true, name: true }, orderBy: { name: "asc" } }),
+    opts.vehicleId
+      ? ctx.tx.vehicle.findFirst({ where: { id: opts.vehicleId, stockType: "NONE", status: "CUSTOMER", ...(opts.sellerId ? { ownerCustomerId: opts.sellerId } : { ownerCustomerId: { not: null } }) } })
+      : null,
   ]);
+  const text = (v: string | number | null | undefined) => (v === null || v === undefined ? undefined : String(v));
   return {
+    prefill: own
+      ? {
+          customerId: own.ownerCustomerId!,
+          vehicle: {
+            vin: own.vin,
+            registration: text(own.registration),
+            brandId: text(own.brandId),
+            make: own.make,
+            model: own.model,
+            version: own.version,
+            firstRegistration: own.firstRegistration ? isoDate(own.firstRegistration) : undefined,
+            mileage: String(own.mileage),
+            fuel: own.fuel,
+            co2: text(own.co2),
+            powerHp: text(own.powerHp),
+            colour: text(own.colour),
+          } as Record<string, string | undefined>,
+        }
+      : null,
     sellers: individuals.map((c) => ({ value: c.id, label: `${c.displayName}${c.city ? ` — ${c.city}` : ""} (${c.number})` })),
     suppliers: suppliers.map((s) => ({ value: s.id, label: s.name })),
     brands: brands.map((b) => ({ value: b.id, label: b.name })),

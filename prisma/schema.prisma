@@ -335,6 +335,8 @@ model Customer {
   consentPhone     Boolean       @default(false)
   homeSiteId       String?
   notes            String?
+  /// Created by a training mission (D-089): the simulator leaves these customers alone.
+  isTraining       Boolean       @default(false)
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
   homeSite         Site?         @relation("CustomerHomeSite", fields: [homeSiteId], references: [id])
@@ -512,11 +514,15 @@ model AuditLog {
   entityId     String
   before       Json?
   after        Json?
+  /// Postgres transaction id: every row written by one command shares it (D-090).
+  txId         BigInt?  @default(dbgenerated("txid_current()"))
   user         User?    @relation(fields: [userId], references: [id])
   site         Site?    @relation(fields: [siteId], references: [id])
 
   @@index([entityType, entityId])
   @@index([at])
+  @@index([action, at])
+  @@index([txId])
   @@map("audit_log")
 }
 
@@ -530,10 +536,14 @@ model DomainEvent {
   businessDate  DateTime @db.Date
   userId        String?
   createdAt     DateTime @default(now())
+  /// Postgres transaction id: every row written by one command shares it (D-090).
+  txId          BigInt?  @default(dbgenerated("txid_current()"))
   site          Site?    @relation(fields: [siteId], references: [id])
 
   @@index([aggregateType, aggregateId])
   @@index([type])
+  @@index([type, createdAt])
+  @@index([txId])
   @@map("domain_event")
 }
 
@@ -1493,11 +1503,14 @@ model PartMovement {
   businessDate    DateTime         @db.Date
   userId          String?
   createdAt       DateTime         @default(now())
+  /// Postgres transaction id, as on DomainEvent (D-090).
+  txId            BigInt?          @default(dbgenerated("txid_current()"))
   stockItem       StockItem        @relation(fields: [stockItemId], references: [id])
 
   @@index([stockItemId, createdAt])
   @@index([siteId, businessDate])
   @@index([sourceType, sourceId])
+  @@index([txId])
   @@map("part_movement")
 }
 
@@ -2062,4 +2075,41 @@ model WarrantyClaim {
 
   @@index([siteId, status])
   @@map("warranty_claim")
+}
+
+// ── Training (Phase 13, D-089) ───────────────────────────────────────
+
+/// A trainee, identified by the `dms_trainee` cookie rather than by the signed-in user, so that
+/// progress survives the demo role switcher.
+model TrainingProfile {
+  id              String        @id @default(cuid())
+  name            String
+  roleKey         String
+  siteId          String
+  /// The mission the panel shows (the last one started or continued).
+  activeMissionId String?
+  createdAt       DateTime      @default(now())
+  runs            TrainingRun[]
+
+  @@map("training_profile")
+}
+
+/// One trainee's attempt at one mission. Step progress is not stored: it is derived from the
+/// DomainEvent and AuditLog rows written after `startedAt` (D-089). Only what the event log cannot
+/// tell is kept here: the records the setup created, read/visited steps and quiz answers.
+model TrainingRun {
+  id          String          @id @default(cuid())
+  profileId   String
+  missionId   String
+  siteId      String
+  userId      String?
+  startedAt   DateTime        @default(now())
+  setup       Json            @default("{}")
+  acks        Json            @default("{}")
+  quiz        Json?
+  completedAt DateTime?
+  profile     TrainingProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, missionId])
+  @@map("training_run")
 }

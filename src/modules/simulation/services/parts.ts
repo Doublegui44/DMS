@@ -30,7 +30,7 @@ export async function partsDay(sim: Sim, site: SiteCast) {
   await supplierInvoices(sim, site);
   const sales = poisson(sim.rng, sim.rates.counterSalesPerDay);
   if (sales) {
-    const customers = await db.customer.findMany({ where: { homeSiteId: site.id, kind: { in: ["INDIVIDUAL", "COMPANY"] } }, select: { id: true, kind: true }, orderBy: { number: "asc" } });
+    const customers = await db.customer.findMany({ where: { homeSiteId: site.id, kind: { in: ["INDIVIDUAL", "COMPANY"] }, isTraining: false }, select: { id: true, kind: true }, orderBy: { number: "asc" } });
     for (let i = 0; i < sales && customers.length; i++) await counterSale(sim, site, customers);
   }
   const weekday = sim.day.getUTCDay();

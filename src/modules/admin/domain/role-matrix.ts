@@ -34,6 +34,8 @@ const ALL = ACTIONS;
 const VIEW = ["view"] as const;
 const VCE = ["view", "create", "edit"] as const;
 const VCEV = ["view", "create", "edit", "validate"] as const;
+/** Every job can take the training (Phase 13): view the courses, start missions. */
+const TRAINING: Grants = { "training.course": ["view", "create"] };
 
 function each(resources: readonly Resource[], actions: readonly Action[]): Grants {
   return Object.fromEntries(resources.map((r) => [r, actions]));
@@ -53,6 +55,7 @@ export const DEFAULT_ROLE_MATRIX: Record<RoleKey, Grants> = {
     vehicle: VCE,
     "workshop.repair_order": ["view", "validate"],
     "accounting.period": ["view", "validate"],
+    ...TRAINING,
   },
 
   SALES_MANAGER: {
@@ -64,6 +67,7 @@ export const DEFAULT_ROLE_MATRIX: Record<RoleKey, Grants> = {
     "accounting.invoice": VIEW,
     "accounting.payment": ["view", "create"],
     "accounting.report": VIEW,
+    ...TRAINING,
   },
 
   SALESPERSON: {
@@ -77,6 +81,7 @@ export const DEFAULT_ROLE_MATRIX: Record<RoleKey, Grants> = {
     "sales.vn_stock": VIEW,
     "sales.vo_stock": VIEW,
     "sales.catalogue": VIEW,
+    ...TRAINING,
   },
 
   SERVICE_MANAGER: {
@@ -89,6 +94,7 @@ export const DEFAULT_ROLE_MATRIX: Record<RoleKey, Grants> = {
     "accounting.invoice": VIEW,
     "accounting.payment": ["view", "create"],
     "accounting.report": VIEW,
+    ...TRAINING,
   },
 
   SERVICE_ADVISOR: {
@@ -104,6 +110,7 @@ export const DEFAULT_ROLE_MATRIX: Record<RoleKey, Grants> = {
     "parts.stock": VIEW,
     "accounting.invoice": ["view", "create"],
     "accounting.payment": ["view", "create"],
+    ...TRAINING,
   },
 
   TECHNICIAN: {
@@ -113,6 +120,7 @@ export const DEFAULT_ROLE_MATRIX: Record<RoleKey, Grants> = {
     "workshop.clocking": ["view", "create", "edit"],
     "workshop.labour_catalogue": VIEW,
     "parts.part": VIEW,
+    ...TRAINING,
   },
 
   PARTS_MANAGER: {
@@ -124,6 +132,7 @@ export const DEFAULT_ROLE_MATRIX: Record<RoleKey, Grants> = {
     "accounting.invoice": VIEW,
     "accounting.payment": ["view", "create"],
     "accounting.report": VIEW,
+    ...TRAINING,
   },
 
   PARTS_ADVISOR: {
@@ -139,6 +148,7 @@ export const DEFAULT_ROLE_MATRIX: Record<RoleKey, Grants> = {
     // Counter sales are invoiced and paid at the counter.
     "accounting.invoice": VIEW,
     "accounting.payment": ["view", "create"],
+    ...TRAINING,
   },
 
   ACCOUNTANT: {
@@ -155,6 +165,7 @@ export const DEFAULT_ROLE_MATRIX: Record<RoleKey, Grants> = {
     "parts.purchase_order": VIEW,
     "parts.inventory": ["view", "validate"],
     "admin.audit": VIEW,
+    ...TRAINING,
   },
 };
 

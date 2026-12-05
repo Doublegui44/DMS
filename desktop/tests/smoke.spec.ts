@@ -5,8 +5,9 @@ import { _electron as electron, expect, test, type ElectronApplication, type Pag
 
 /**
  * Desktop smoke tests (Phase 12, D-087), run against the packaged app: first launch restores the
- * demo data, one-click sign-in, a dashboard, a PDF, a one-day simulation, quit and relaunch with
- * the data kept, Reset demo, then Reseed. Each test uses a throwaway data folder (DMS_USER_DATA).
+ * demo data, one-click sign-in, a dashboard, a PDF, a one-day simulation, a first training mission,
+ * quit and relaunch with the data kept, Reset demo, then Reseed. Each test uses a throwaway data
+ * folder (DMS_USER_DATA).
  */
 const desktop = path.resolve(__dirname, "..");
 function defaultExecutable() {
@@ -82,7 +83,7 @@ test.afterEach(async ({}, testInfo) => {
   fs.rmSync(userData, { recursive: true, force: true });
 });
 
-test("installs nothing, starts, signs in, prints, simulates, keeps its data and resets", async () => {
+test("installs nothing, starts, signs in, prints, simulates, trains, keeps its data and resets", async () => {
   test.setTimeout(600_000);
 
   // First launch: demo data restored, one-click sign-in, a dashboard.
@@ -110,6 +111,18 @@ test("installs nothing, starts, signs in, prints, simulates, keeps its data and 
   await expect(page.getByText("Simulation finished")).toBeVisible({ timeout: 180_000 });
   await expect(page.getByTestId("business-date")).not.toHaveText(seededDate);
   const simulatedDate = (await page.getByTestId("business-date").innerText()).trim();
+
+  // Training (D-089): the dashboard offers it; a trainee profile, then the first mission's panel.
+  await page.goto(page.url().replace(/\/admin\/simulation$/, "/dashboard"));
+  await page.getByTestId("training-card").click();
+  await expect(page).toHaveURL(/\/training$/);
+  await page.getByTestId("training-name").fill("Léa");
+  await page.getByTestId("training-role").selectOption("SALESPERSON");
+  await page.getByTestId("form-submit").click();
+  await expect(page.getByTestId("training-track-intro")).toBeVisible({ timeout: 15_000 });
+  await page.getByTestId("training-start-intro1").click();
+  await expect(page.getByTestId("training-current-step")).toHaveAttribute("data-step", "topBar", { timeout: 15_000 });
+  await expect(page.getByTestId("business-date")).toHaveAttribute("data-training-target", "");
 
   // Quit and relaunch: the data and the session are kept.
   await app.close();

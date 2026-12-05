@@ -1,0 +1,1596 @@
+{
+  "tracks": {
+    "intro": {
+      "title": "Discover the dealership",
+      "summary": "Everyone starts here: how a dealer group works, its four businesses, and how one sale reaches every department. Reading only: nothing you do here changes the books."
+    },
+    "salesperson": {
+      "title": "Salesperson",
+      "summary": "From a customer at the door to the keys in their hand: leads, quotes, trade-ins, approvals, the order form, the invoice and the handover."
+    },
+    "salesManager": {
+      "title": "Sales manager",
+      "summary": "The showroom’s margin and stock: approving discounts, buying used cars and ordering new ones from the factory."
+    },
+    "serviceAdvisor": {
+      "title": "Service advisor",
+      "summary": "The customer’s contact in after-sales: booking, check-in, the repair order, extra work, invoicing per payer and warranty."
+    },
+    "technician": {
+      "title": "Technician",
+      "summary": "The workshop floor: the job card, clocking on and off, and why the time you clock is compared with the time the customer pays."
+    },
+    "serviceManager": {
+      "title": "Service manager",
+      "summary": "The workshop’s quality and numbers: the final check, productivity, preparing used cars for sale and the manufacturer’s warranty claims."
+    },
+    "partsAdvisor": {
+      "title": "Parts advisor",
+      "summary": "The parts counter: trade and retail prices, superseded part numbers, reservations, invoicing on account and stock leaving at PMP."
+    },
+    "partsManager": {
+      "title": "Parts manager",
+      "summary": "Keeping the right stock: minimum and maximum levels, orders, receipts, supplier invoices, and the parts that no longer sell."
+    },
+    "accountant": {
+      "title": "Accountant",
+      "summary": "The money side: collecting from customers, paying suppliers, correcting an entry without erasing it, and closing the month."
+    },
+    "dealerPrincipal": {
+      "title": "Dealer principal",
+      "summary": "The whole group at a glance: the numbers that matter, and the decisions only you can take."
+    }
+  },
+  "missions": {
+    "intro1": {
+      "title": "Your first morning",
+      "story": "Welcome, {name}. Before you serve a customer, take a few minutes to find your way around the DMS (dealer management system). Everyone in the group works in it all day, from the salesperson to the accountant."
+    },
+    "intro2": {
+      "title": "Four businesses under one roof",
+      "story": "A dealership is four businesses sharing one building: new cars, used cars, the workshop and the parts store. Each has its own stock, its own margin and its own screens. Visit each one."
+    },
+    "intro3": {
+      "title": "One sale, every department",
+      "story": "A car was delivered recently. One click on Invoice, and the stock, the customer’s account, the accounts and the registers all moved together. Follow that sale through the DMS to see how."
+    },
+    "sales1": {
+      "title": "A walk-in customer",
+      "story": "Saturday morning, {name}. A visitor stops at the new-car showroom and asks about a family SUV. Before anything else, make sure the DMS knows who they are, then record what they want."
+    },
+    "sales2": {
+      "title": "Sell a new car with a trade-in",
+      "story": "Claire Moreau came in yesterday. She wants a family car, hybrid if possible, and would trade in her 2017 Clio (85,000 km). The lead is yours: build her quote, value her car, get your discount approved, and take the sale all the way to the handover."
+    },
+    "sales3": {
+      "title": "Sell a used car",
+      "story": "Thomas Girard phoned: he is looking for a first car for his daughter, about €15,000. Find him a used car in stock and take the sale through to the police register."
+    },
+    "service1": {
+      "title": "From phone call to repair order",
+      "story": "Sophie Garnier calls about her Peugeot 308 (58,000 km). It is due for its 60,000 km service, and the brakes squeak. Book her in, check the car in, build the repair order and get the extra work approved."
+    },
+    "service2": {
+      "title": "Invoice and hand back",
+      "story": "The technician has finished Sophie Garnier’s 308 and it passed the quality check. Invoice the work, take the payment and give her the keys back."
+    },
+    "service3": {
+      "title": "A warranty repair",
+      "story": "Julien Petit’s car is a year old. It came in for its first service, and he mentions that the screen keeps going black. That fault is for the manufacturer to pay under warranty."
+    },
+    "tech1": {
+      "title": "Your job card",
+      "story": "Good morning, {name}. Marc Leroy’s 208 is in the workshop: his front brakes grind. The service advisor checked it in, and the job waits on the clocking board. It is yours."
+    },
+    "counter1": {
+      "title": "A garage at the counter",
+      "story": "Bruno Lambert, from Garage des Lilas, is at the counter. His garage buys from us every week on a trade account, paid at 30 days. Today he needs a part for a car in his workshop, and he reads you its number from an old catalogue."
+    },
+    "stock1": {
+      "title": "Reorder before you run out",
+      "story": "{name}, one part sells steadily but only a few are left on the shelf. A customer who waits for a part is a car that stays in the workshop. Set its levels and let the DMS reorder it."
+    },
+    "stock2": {
+      "title": "Dead stock",
+      "story": "Some parts have not moved for months. Each one is money sitting on a shelf. Find them, and send one to a site that can sell it."
+    },
+    "acc1": {
+      "title": "Get paid",
+      "story": "Transports Ménard had its three vans serviced, and the invoice went out on 30 days. This morning, {name}, their bank transfer is on the bank statement."
+    },
+    "acc2": {
+      "title": "Pay a supplier",
+      "story": "The parts store received an order, and the supplier’s invoice matches it. Your job, {name}, is to pay it and leave the supplier’s account clear."
+    },
+    "acc3": {
+      "title": "Correct, never erase",
+      "story": "Everyone posts a wrong entry one day, {name}. What matters is how you correct it: in accounting, nothing is ever deleted."
+    },
+    "acc4": {
+      "title": "Month-end",
+      "story": "The month is over, {name}. Before it is closed, the accountant checks that the books balance, reads each department’s result and prepares the VAT return."
+    },
+    "manager1": {
+      "title": "Protect the margin",
+      "story": "Good morning, {name}. Antoine Rousseau wants a new car and asks for a strong discount. Your salesperson offered 8 % off and needs your go-ahead: above 5 %, the sales manager decides."
+    },
+    "manager2": {
+      "title": "Buy a used car",
+      "story": "Nicolas Fabre wants to sell his Peugeot 3008: six years old, 78,000 km. A good used car sells itself, if it was bought at the right price. Today you are the buyer, {name}."
+    },
+    "manager3": {
+      "title": "Order from the factory",
+      "story": "{name}, your new-car stock is running low. You will order a car for stock, then follow one ordered weeks ago: the plant has built it, it only needs shipping and receiving."
+    },
+    "workshop1": {
+      "title": "Quality and productivity",
+      "story": "Good morning, {name}. Élodie Marchand’s Clio had its 40,000 km service and the technician has finished. Nothing leaves your workshop before your check."
+    },
+    "workshop2": {
+      "title": "Prepare a used car",
+      "story": "{name}, the sales manager has just bought Sylvie Bernard’s Captur. Before it goes on sale, your workshop prepares it, on an internal repair order."
+    },
+    "workshop3": {
+      "title": "Warranty claims",
+      "story": "{name}, Camille Robin’s car, barely a year old, had a black infotainment screen. Your workshop repaired it under warranty and the claim went to the manufacturer. Today the manufacturer answers."
+    },
+    "group1": {
+      "title": "Run the group",
+      "story": "Good morning, {name}. Three sites, two brands, four businesses: you see it all. Today a quote waits for you, the stock needs a look, and the month’s result is taking shape."
+    }
+  },
+  "steps": {
+    "intro1": {
+      "topBar": {
+        "title": "The top bar",
+        "why": "The <businessDate>business date</businessDate> at the top is the dealership’s day in the simulator: every invoice, booking and entry is dated with it, and it moves on one day at a time. The <site>site</site> selector shows which dealership you work for: Nantes, Rennes or Angers.",
+        "do": "Look at the date and the site at the top of the screen, then click <b>Next</b>."
+      },
+      "dashboard": {
+        "title": "Your dashboard",
+        "why": "Each job has its own dashboard. A salesperson sees their pipeline and orders, a service advisor sees today’s workshop, an accountant sees what is unpaid. It is the first screen you open every morning.",
+        "do": "Open the <b>Dashboard</b> from the menu."
+      },
+      "menu": {
+        "title": "Your menu is your job",
+        "why": "The menu on the left shows only what your job lets you see and do. A technician cannot open the accounts; a salesperson cannot approve their own discount. This separation of duties protects the business and its customers.",
+        "do": "Look through the menu on the left, then click <b>Next</b>."
+      },
+      "account": {
+        "title": "Who you are",
+        "why": "The DMS records every action with your name and the time: who created the customer, who approved the discount, who handed over the car. That trail answers a customer’s or an auditor’s question months later.",
+        "do": "Find your name and job at the top right, then click <b>Next</b>."
+      }
+    },
+    "intro2": {
+      "vnStock": {
+        "title": "New cars (VN)",
+        "why": "<vn>New cars</vn> are bought from the <oem>manufacturer</oem> and paid for, or financed, as soon as they arrive. Every day in stock costs money, which is why the list shows each car’s <stockAgeing>days in stock</stockAgeing>.",
+        "do": "Open <b>VN stock</b> and look at the days in stock."
+      },
+      "voStock": {
+        "title": "Used cars (VO)",
+        "why": "Most <vo>used cars</vo> come from <tradeIn>trade-ins</tradeIn>. Each one is unique, so its price depends on its condition and on the market. Cars bought from private sellers are sold under <marginVat>VAT on margin</marginVat>.",
+        "do": "Open <b>VO stock</b>."
+      },
+      "planner": {
+        "title": "The workshop",
+        "why": "<afterSales>After-sales</afterSales> is the steady business: customers come back for services and repairs for years after the sale. The planner books technicians’ hours; the <ro>repair order</ro> records the work, billed in <labourTime>standard times</labourTime>.",
+        "do": "Open the workshop <b>Planner</b>."
+      },
+      "partsStock": {
+        "title": "The parts store",
+        "why": "The <parts>parts</parts> store supplies the workshop, local garages and walk-in customers. Each part is valued at its <pmp>weighted average cost (PMP)</pmp>, recalculated at each delivery.",
+        "do": "Open <b>Stock</b> in the Parts menu."
+      },
+      "pnl": {
+        "title": "Who earns what",
+        "why": "The P&L by department shows each business’s gross margin. New cars bring a lot of revenue at a thin <frontEndMargin>margin</frontEndMargin>; the workshop and parts earn steadily. <absorption>Absorption</absorption> measures how much of the fixed costs after-sales covers on its own.",
+        "do": "Open the <b>P&L by department</b> report."
+      }
+    },
+    "intro3": {
+      "order": {
+        "title": "The order form",
+        "why": "The <orderForm>order form</orderForm> is the contract the customer signed: the car, the price, the trade-in, the deposit. Its steps show where the sale stands, from signature to delivery.",
+        "do": "Open the order and look at its steps."
+      },
+      "behind": {
+        "title": "Behind the scenes",
+        "why": "When the order was invoiced, the DMS issued an <invoice>invoice</invoice> and posted <journalEntry>journal entries</journalEntry> in the same transaction. The customer owes the price (a <debitCredit>debit</debitCredit> to 411), the sale is revenue, the <vat>VAT</vat> is owed to the state, and the car leaves stock at what it cost (<costOfSale>cost of sale</costOfSale>).",
+        "do": "Read the entries below: each line is an account with a debit or a credit, and the two totals are equal. Then click <b>Next</b>."
+      },
+      "vehicle": {
+        "title": "The car’s life",
+        "why": "A car’s timeline records everything that happened to it: arrival in stock, sale, delivery, and later its visits to the workshop. Anyone can answer a customer from it.",
+        "do": "Open the car and read its timeline."
+      },
+      "customer": {
+        "title": "The customer’s account",
+        "why": "The three sites share one customer record. It shows the customer’s cars, their orders and their <receivable>account</receivable>: what they were invoiced and what they paid.",
+        "do": "Open the customer and look at their invoices and payments."
+      }
+    },
+    "sales1": {
+      "search": {
+        "title": "Search before you create",
+        "why": "The group keeps one customer file for all its sites. A customer who already bought a car in Rennes must not be created again in Nantes: their history, their cars and their consents would be split in two.",
+        "do": "Open <b>Customers</b> and search by name or phone number."
+      },
+      "create": {
+        "title": "Create the customer",
+        "why": "Name, phone, email and marketing consents are the minimum. Choose private or company: a company is invoiced with payment terms, and the accountant follows its <receivable>account</receivable>.",
+        "do": "Make up a visitor: fill in their name, phone and consents, then save."
+      },
+      "lead": {
+        "title": "Record the lead",
+        "why": "A <lead>lead</lead> is someone interested in a car. Recording it with its source (walk-in, phone, website) tells the manager where customers come from, and makes sure nobody is forgotten. Choose <vn>VN</vn> for a new car, <vo>VO</vo> for a used one.",
+        "do": "Create a lead for this customer with interest <b>New vehicle (VN)</b>, and save."
+      },
+      "pipeline": {
+        "title": "Your pipeline",
+        "why": "The <pipeline>pipeline</pipeline> shows every open lead by stage, from first contact to delivery. Your manager reviews it every week: a lead with no next step is a lost sale.",
+        "do": "Open the <b>Pipeline</b> and find your new lead."
+      }
+    },
+    "sales2": {
+      "openLead": {
+        "title": "Open Claire’s lead",
+        "why": "The <lead>lead</lead> records what Claire wants and how she came to you. You build her quote from it, and it moves along the pipeline as the sale progresses.",
+        "do": "Open the lead, then click <b>New quote</b>."
+      },
+      "choose": {
+        "title": "Choose the car",
+        "why": "Pick a car in stock, or a model to order from the factory. The quote starts from the <listPrice>list price</listPrice> plus options. A <vn>new car</vn> already in stock can be delivered sooner.",
+        "do": "In the quote builder, choose a car in stock that suits Claire (not one marked <b>Ordered</b> or <b>In transit</b>: it cannot be invoiced before it arrives), add an option if you like, then click <b>Next</b>."
+      },
+      "tradeIn": {
+        "title": "Value her Clio",
+        "why": "The <tradeIn>trade-in</tradeIn> is worth its <marketValue>market value</marketValue> less the repairs it needs. Offering more is an <overAllowance>over-allowance</overAllowance>: a hidden discount that cuts the margin as much as a price cut.",
+        "do": "Tick <b>The customer trades in a car</b>, pick her Clio, click <b>Market price</b>, then <b>Use as market value</b>. Enter your offer, then click <b>Next</b>."
+      },
+      "save": {
+        "title": "Discount and save",
+        "why": "Claire wants a better price. Above 5 % off the list price, a <discountApproval>sales manager must approve</discountApproval>; above 10 %, the dealer principal. Every euro of discount comes straight off the <frontEndMargin>front-end margin</frontEndMargin>.",
+        "do": "Enter a discount of about 7 % of the price, then click <b>Save and ask for approval</b>."
+      },
+      "askApproval": {
+        "title": "Ask for approval",
+        "why": "A <quote>quote</quote> commits nothing: the car is not held for Claire and no stock moves. Until a manager approves the <discountApproval>discount</discountApproval>, the quote cannot go to her.",
+        "do": "Saved without asking? Open the quote and click <b>Send to customer</b>: with this discount, it goes to your manager first."
+      },
+      "approved": {
+        "title": "Your manager decides",
+        "why": "The sales manager checks the margin left once the discount and the trade-in are counted. You cannot approve your own request: a second pair of eyes protects the dealership.",
+        "do": "Ask your sales manager with the button below. Once they approve, the quote goes to Claire."
+      },
+      "signs": {
+        "title": "Claire signs",
+        "why": "Her signature turns the quote into an <orderForm>order form</orderForm>. At the same moment the car comes off sale (<reservation>held for her</reservation>), and her Clio enters used-car stock and the <policeRegister>police register</policeRegister>.",
+        "do": "On the quote, click <b>Customer signs the order</b> and confirm."
+      },
+      "invoice": {
+        "title": "Invoice the order",
+        "why": "The <invoice>invoice</invoice> is issued when the car is ready. It posts the <journalEntry>entries</journalEntry>: the sale, the VAT, the trade-in deducted, and the car leaving stock at its cost (<costOfSale>cost of sale</costOfSale>). A salesperson cannot invoice: your manager does it.",
+        "do": "Ask your manager to invoice the order, then open <b>Behind the scenes</b> to see the entries."
+      },
+      "payment": {
+        "title": "Get paid",
+        "why": "A private customer pays the balance before taking the car. The payment clears Claire’s <receivable>account</receivable>: her invoice is settled.",
+        "do": "Ask your manager to record Claire’s payment."
+      },
+      "handOver": {
+        "title": "Hand over the car",
+        "why": "The handover closes the sale: registration, mileage, keys. Your <commission>commission</commission> is counted on the car’s margin and on the <backEndMargin>back-end margin</backEndMargin> (finance and add-on products).",
+        "do": "On the order, enter the registration and the mileage, then click <b>Hand over the vehicle</b>."
+      }
+    },
+    "sales3": {
+      "openLead": {
+        "title": "Open Thomas’s lead",
+        "why": "Thomas wants a <vo>used car</vo>. Each one is unique, so start from what is in stock and what fits his budget.",
+        "do": "Open the lead, then click <b>New quote</b>."
+      },
+      "quote": {
+        "title": "Quote a used car",
+        "why": "Old stock costs money every day: cars past 60, 90 and 120 days in stock are flagged (<stockAgeing>stock ageing</stockAgeing>). Offer those first.",
+        "do": "Choose a used car in stock within his budget, keep any discount at 5 % or less, and click <b>Save and send</b>."
+      },
+      "send": {
+        "title": "Send it",
+        "why": "Up to 5 % off, you send the quote yourself: no approval needed. Above that, your manager approves it first.",
+        "do": "If the quote is not sent yet, open it and click <b>Send to customer</b>. If it is waiting for approval, ask your manager."
+      },
+      "signs": {
+        "title": "Thomas signs",
+        "why": "The order form holds the car for Thomas: nobody else can sell it.",
+        "do": "On the quote, click <b>Customer signs the order</b> and confirm."
+      },
+      "invoice": {
+        "title": "Invoice it",
+        "why": "Most used cars were bought from private individuals and are sold under <marginVat>VAT on margin</marginVat>: VAT is due only on the dealer’s margin, so the invoice shows no VAT line.",
+        "do": "Ask your manager to invoice the order, then open <b>Behind the scenes</b> and look at the VAT account."
+      },
+      "register": {
+        "title": "The police register",
+        "why": "French law requires a <policeRegister>police register</policeRegister> of every used car bought and sold, with its seller and its buyer. The DMS fills it in at purchase and at sale; the police can ask to see it at any time.",
+        "do": "Open the <b>Police register</b> and find the car you sold."
+      }
+    },
+    "service1": {
+      "book": {
+        "title": "Book the appointment",
+        "why": "The workshop sells technicians’ time. An <appointment>appointment</appointment> reserves hours with a technician, so the planner shows how full each day is. Jobs are estimated in <labourTime>standard times</labourTime>.",
+        "do": "Book Sophie’s 308: pick a technician, a day and a time, write her request (60,000 km service, brakes squeak) and click <b>Book</b>."
+      },
+      "checkIn": {
+        "title": "Check the car in",
+        "why": "<checkIn>Check-in</checkIn> opens the <ro>repair order</ro>: the mileage, the damage already on the car and the customer’s signature. It is the contract for the work, and it protects you if a scratch is disputed later.",
+        "do": "Enter the mileage, note any damage, have Sophie sign, and click <b>Check in</b>."
+      },
+      "labour": {
+        "title": "Add the service labour",
+        "why": "Labour is billed in <labourTime>standard times</labourTime> from the manufacturer’s catalogue, at the site’s <labourRate>labour rate</labourRate> (€95 an hour for customers), however long the technician really takes.",
+        "do": "On the first job, click <b>Add labour</b> and choose the service operation."
+      },
+      "parts": {
+        "title": "Add the parts",
+        "why": "<parts>Parts</parts> are issued from stock to the repair order. They leave stock at their <pmp>PMP</pmp> and are sold at the customer price.",
+        "do": "On the first job, click <b>Add part</b> and add the oil filter or the oil."
+      },
+      "extraJob": {
+        "title": "The squeaking brakes",
+        "why": "The brakes need new pads: that is <additionalWork>additional work</additionalWork>, not part of the booking, and nothing extra may be done without the customer’s approval. Each job also has its <payer>payer</payer>: here, Sophie.",
+        "do": "Click <b>Add job</b>, describe the brakes, tick <b>Additional work: needs the customer’s approval</b>, and save."
+      },
+      "approval": {
+        "title": "Sophie approves",
+        "why": "You call Sophie with the price, and she agrees. Recording her approval releases the job to the technician and issues its parts.",
+        "do": "On the brakes job, click <b>Approve</b>."
+      },
+      "work": {
+        "title": "The technician works",
+        "why": "The technician <clocking>clocks on</clocking> the job and off again. Billed hours compared with clocked hours give the workshop’s <efficiency>efficiency</efficiency>.",
+        "do": "Ask the technician with the button below: they clock on, clock off and mark the jobs done."
+      },
+      "qc": {
+        "title": "Quality check",
+        "why": "Before the customer comes back, someone checks the work: a road test, the brakes, nothing left in the car. The <qualityCheck>quality check</qualityCheck> prevents comebacks.",
+        "do": "In <b>Quality check</b>, choose <b>Pass — ready</b> and click <b>Record</b>."
+      }
+    },
+    "service2": {
+      "invoice": {
+        "title": "Invoice the repair",
+        "why": "The DMS issues one <invoice>invoice</invoice> per <payer>payer</payer>; here only Sophie pays. Labour and parts post to separate revenue accounts, so the P&L shows what the workshop and the parts store each earned.",
+        "do": "Click <b>Invoice</b>, check the lines, then click <b>Issue invoices</b>."
+      },
+      "payment": {
+        "title": "Take the payment",
+        "why": "A private customer pays when collecting the car. The payment settles the invoice on Sophie’s <receivable>account</receivable>.",
+        "do": "Record Sophie’s payment by card."
+      },
+      "handBack": {
+        "title": "Hand back the car",
+        "why": "Handing the car back closes the repair order. Take a minute to explain the work done and show the worn pads.",
+        "do": "Click <b>Hand over car</b>."
+      },
+      "history": {
+        "title": "The service history",
+        "why": "The car’s history now includes this visit. Next time Sophie calls, anyone at any site can see what was done and when.",
+        "do": "Open Sophie’s 308 and look at its service history."
+      }
+    },
+    "service3": {
+      "openRo": {
+        "title": "Open the repair order",
+        "why": "Julien’s car is still under the manufacturer’s <warranty>warranty</warranty>: a fault in its first years is repaired at the manufacturer’s cost, not the customer’s.",
+        "do": "Open the repair order: the service job is already on it."
+      },
+      "warrantyJob": {
+        "title": "A warranty job",
+        "why": "Each job has its own <payer>payer</payer>. Julien pays for the service; the manufacturer pays for the screen fault under <warranty>warranty</warranty>. One repair order, two payers.",
+        "do": "Click <b>Add job</b>, describe the screen fault, choose the payer <b>Warranty</b>, and save."
+      },
+      "labour": {
+        "title": "Labour at the warranty rate",
+        "why": "The manufacturer pays its own <labourRate>labour rate</labourRate> (€80 an hour here), lower than the customer rate. The DMS takes it from the job’s payer.",
+        "do": "On the warranty job, click <b>Add labour</b> and choose an operation."
+      },
+      "work": {
+        "title": "The technician repairs",
+        "why": "The technician diagnoses and repairs. For warranty work the manufacturer may ask for proof: the fault code, the part replaced.",
+        "do": "Ask the technician with the button below."
+      },
+      "qc": {
+        "title": "Quality check",
+        "why": "Same rule as for any job: the work is checked before the customer comes back.",
+        "do": "In <b>Quality check</b>, choose <b>Pass — ready</b> and click <b>Record</b>."
+      },
+      "invoice": {
+        "title": "Two invoices",
+        "why": "Invoicing issues one invoice to Julien for the service, and one to the manufacturer for the warranty job with a <warrantyClaim>warranty claim</warrantyClaim>. The manufacturer’s invoice is a <receivable>receivable</receivable>, paid within 45 days.",
+        "do": "Click <b>Invoice</b>, then <b>Issue invoices</b>."
+      },
+      "claim": {
+        "title": "Follow the claim",
+        "why": "The <warrantyClaim>claim</warrantyClaim> goes to the manufacturer, who accepts or rejects it. A rejected claim is a loss for the workshop, so claims are followed until they are paid.",
+        "do": "Open <b>Warranty</b> and find the claim for Julien’s car."
+      }
+    },
+    "tech1": {
+      "jobCard": {
+        "title": "Read your job card",
+        "why": "The <ro>repair order</ro> is your job card: the customer’s concern, the job, and the operation chosen from the catalogue with its <labourTime>standard time</labourTime>. Here, front brake pads: 1.00 h. That is what the customer pays, however long the job really takes.",
+        "do": "Read repair order {roNumber}: the concern, the job and its standard time. Then click <b>Next</b>."
+      },
+      "clockOn": {
+        "title": "Clock on",
+        "why": "<clocking>Clocking</clocking> records the real time you spend on each job. Clock on when you start and clock off when you stop: the DMS adds it up for you, for the workshop and for the car’s history.",
+        "do": "Open <b>Clocking</b>. On your card, choose job {roNumber} · 1, type 09:00 as the time and click <b>Clock on</b>."
+      },
+      "clockOff": {
+        "title": "Clock off",
+        "why": "The pads are changed. Say the job took 1 h 15 min instead of the standard hour: the extra quarter of an hour is the workshop’s cost, not the customer’s.",
+        "do": "On your card, type 10:15 as the time and click <b>Clock off</b>."
+      },
+      "jobDone": {
+        "title": "Mark the job done",
+        "why": "A finished job goes to the workshop manager for the <qualityCheck>quality check</qualityCheck>, then back to the service advisor, who invoices and hands the car back.",
+        "do": "Open repair order {roNumber} and click <b>Job done</b> on the job."
+      },
+      "productivity": {
+        "title": "Your productivity",
+        "why": "<productivity>Productivity</productivity> compares the hours you clocked with the hours you were at work. <efficiency>Efficiency</efficiency> compares the hours billed with the hours clocked: 1.00 h billed for 1.25 h clocked is 80 %. Both drive the workshop’s margin.",
+        "do": "Open <b>Productivity</b> and find your line."
+      }
+    },
+    "counter1": {
+      "create": {
+        "title": "Open a counter sale",
+        "why": "Garage des Lilas is a trade customer: its <priceClass>price class</priceClass> gives it a discount on each part, and it pays on account at 30 days (its <paymentTerms>payment terms</paymentTerms>). Choosing the customer sets both.",
+        "do": "Open <b>Counter sales</b> › <b>New counter sale</b>, check that Garage des Lilas is chosen, leave the price class on the customer’s default and click <b>Create quote</b>."
+      },
+      "addLine": {
+        "title": "The old part number",
+        "why": "Manufacturers replace part numbers over time. When a number is <supersession>superseded</supersession>, the DMS sells its successor and keeps the number asked on the line, so the customer recognises their order. The discount comes from the customer’s <priceClass>price class</priceClass>.",
+        "do": "Bruno asks for 2 × {oldNumber}. Type that number with quantity 2 and click <b>Add line</b>: the line shows {newNumber}."
+      },
+      "confirm": {
+        "title": "Confirm and reserve",
+        "why": "Confirming turns the quote into a sale and <reservation>reserves</reservation> the parts: they stay on the shelf, but nobody else can sell them before Bruno takes them.",
+        "do": "Click <b>Confirm and reserve</b>."
+      },
+      "invoice": {
+        "title": "Invoice on account",
+        "why": "The <invoice>invoice</invoice> goes on Garage des Lilas’s <receivable>account</receivable>, due in 30 days. At the same moment the parts leave stock at their <pmp>PMP</pmp>: revenue on one side, cost of sale on the other.",
+        "do": "Leave the payment on <b>On account</b> and click <b>Issue invoice</b>."
+      },
+      "stock": {
+        "title": "The stock card",
+        "why": "The stock card shows every movement of a part: deliveries in, sales out, each valued at <pmp>PMP</pmp>. The reservation is gone and 2 units have left.",
+        "do": "Open the stock card of {newNumber} and read its last movement."
+      }
+    },
+    "stock1": {
+      "levels": {
+        "title": "Set the levels",
+        "why": "The <minMax>minimum</minMax> is the stock under which you reorder; the maximum is what you reorder up to. Too low and customers wait; too high and money sleeps on the shelf.",
+        "do": "On the stock card of {partNumber}, set <b>Min</b> to 4 and <b>Max</b> to 8, then click <b>Save</b>."
+      },
+      "suggest": {
+        "title": "The reorder suggestions",
+        "why": "Every day the DMS lists the parts under their minimum, less what is already on order, and proposes the quantity that brings them back to the maximum. Each <purchaseOrder>purchase order</purchaseOrder> goes to one supplier.",
+        "do": "Open <b>Purchasing</b> › <b>Suggestions</b>, find {partNumber} and click <b>Order this part</b>."
+      },
+      "send": {
+        "title": "Send the order",
+        "why": "A draft commits nothing. Sending the order tells the supplier, often the <oem>manufacturer</oem>, what to ship: from now on its quantities count as on order.",
+        "do": "Open the draft order and click <b>Send order</b>."
+      },
+      "receive": {
+        "title": "Receive the goods",
+        "why": "The parts arrive before the supplier’s invoice. The <goodsReceipt>receipt</goodsReceipt> puts them in stock and recalculates the <pmp>PMP</pmp>; what we owe is booked as an <accrual>invoice not yet received</accrual>.",
+        "do": "Check the quantity received and click <b>Receive</b>."
+      },
+      "invoice": {
+        "title": "Match the supplier’s invoice",
+        "why": "The supplier’s invoice is checked against the order and the receipt: the <threeWayMatch>three-way match</threeWayMatch>. When quantities and prices agree, it clears the accrual and becomes a debt on the supplier’s <payable>account</payable>, which the accountant pays.",
+        "do": "On <b>New supplier invoice</b>, type any invoice number, keep only the line of {partNumber} ticked and click <b>Record invoice</b>."
+      }
+    },
+    "stock2": {
+      "obsolete": {
+        "title": "Find the dead stock",
+        "why": "<obsolescence>Dead stock</obsolescence> is the parts that have not sold for months. They tie up cash, take shelf space and lose value as the cars they fit grow older.",
+        "do": "Read the obsolete stock list: which parts have not moved, and for how long. Then click <b>Next</b>."
+      },
+      "transfer": {
+        "title": "Send it where it sells",
+        "why": "Another site may sell that part every week. A transfer moves it there at its <pmp>PMP</pmp>: each site posts its stock against the <liaison>liaison account</liaison>, so the group’s accounts do not change.",
+        "do": "Open <b>New transfer</b>, choose another site, type the number of a part from the list with quantity 1 and click <b>Transfer</b>."
+      },
+      "sent": {
+        "title": "The transfer",
+        "why": "The transfer lists what left and at what value. The receiving site’s stock went up by the same amount: nothing was bought or sold.",
+        "do": "Read the transfer: parts, quantities and value. Then click <b>Next</b>."
+      }
+    },
+    "acc1": {
+      "invoice": {
+        "title": "The invoice",
+        "why": "Transports Ménard is a company on 30-day <paymentTerms>terms</paymentTerms>: its <invoice>invoice</invoice> is due 30 days after its date. Until it is paid, its total is still due.",
+        "do": "Read the invoice: its date, its due date and what is still due. Then click <b>Next</b>."
+      },
+      "entry": {
+        "title": "Its journal entry",
+        "why": "Issuing the invoice posted a <journalEntry>journal entry</journalEntry>: the customer’s <receivable>account</receivable> (411) is debited with the total, and revenue (706) and <vat>VAT</vat> collected (4457) are credited.",
+        "do": "Open the invoice’s journal entry and check that the debits equal the credits."
+      },
+      "payment": {
+        "title": "Record the transfer",
+        "why": "The <bank>bank</bank> statement shows Transports Ménard’s transfer. Recording it debits the bank (512) and credits their account. Allocating it to the invoice <lettering>letters</lettering> the two: the invoice is settled.",
+        "do": "Open <b>New payment</b> for Transports Ménard, choose the method Transfer, allocate the full amount to the invoice and click <b>Record payment</b>."
+      },
+      "ledger": {
+        "title": "The customer’s account",
+        "why": "The customer’s account shows every invoice and payment of Transports Ménard. Lines that settle each other carry the same <lettering>lettering</lettering> code; what stays unlettered is what they still owe.",
+        "do": "Open Transports Ménard’s account and find the invoice and the payment with the same code."
+      },
+      "ageing": {
+        "title": "Who owes what",
+        "why": "The <ageing>ageing</ageing> sorts what customers owe by how long it has been due. It tells you whom to call first.",
+        "do": "Open the receivables ageing."
+      }
+    },
+    "acc2": {
+      "match": {
+        "title": "A matched invoice",
+        "why": "This supplier invoice was checked against its order and its receipt: the <threeWayMatch>three-way match</threeWayMatch> holds. Recording it cleared the <accrual>invoice not yet received</accrual> booked at the receipt and created the debt on the supplier’s account.",
+        "do": "Read the invoice: its lines, the receipt value, the variance and the total. Then click <b>Next</b>."
+      },
+      "pay": {
+        "title": "Pay the supplier",
+        "why": "Paying debits the supplier’s <payable>account</payable> (401) and credits the <bank>bank</bank>. The DMS letters the invoice and the payment at once.",
+        "do": "Keep Transfer as the method and click <b>Pay</b>."
+      },
+      "ledger": {
+        "title": "The supplier’s account",
+        "why": "The supplier’s account shows the invoice and the payment with the same <lettering>lettering</lettering> code: nothing is owed on them any more.",
+        "do": "Open the supplier’s account and find the two lettered lines."
+      }
+    },
+    "acc3": {
+      "post": {
+        "title": "Post a manual entry",
+        "why": "Some operations come from no other screen, like this month’s phone bill paid by direct debit. The accountant posts them by hand in the miscellaneous journal (<od>OD</od>). An entry is accepted only when its <debitCredit>debits equal its credits</debitCredit>.",
+        "do": "Open <b>New entry (OD)</b>, label it Phone bill and post: 626000 debit 80.00 (department Overheads), 445660 debit 16.00 (deductible <vat>VAT</vat>), 512100 credit 96.00."
+      },
+      "reverse": {
+        "title": "Correct by reversing",
+        "why": "The phone bill was already booked from the supplier’s invoice: you posted it twice. A posted entry is never edited or deleted. You post its <reversal>reversal</reversal>, which cancels it line by line and keeps both in the books.",
+        "do": "On your entry, type the reason Posted twice and click <b>Reverse</b>."
+      }
+    },
+    "acc4": {
+      "trialBalance": {
+        "title": "The trial balance",
+        "why": "The <trialBalance>trial balance</trialBalance> lists every account with its debits, credits and balance. If the totals differed, an entry would be wrong; in the DMS they always agree, because every entry is balanced.",
+        "do": "Open the <b>Trial balance</b> and compare the total debits with the total credits."
+      },
+      "pnl": {
+        "title": "The result by department",
+        "why": "The P&L by department shows what new cars, used cars, the workshop and parts each earned. In a dealership, after-sales margins pay a large share of the fixed costs: that is <absorption>absorption</absorption>.",
+        "do": "Open <b>Reports</b> › <b>P&L by department</b> and compare the gross margin of each department."
+      },
+      "vat": {
+        "title": "The VAT return",
+        "why": "Each month the dealership pays the State the <vat>VAT</vat> it collected less the VAT it paid on its purchases. The <vatReturn>VAT return</vatReturn> adds them up from the entries.",
+        "do": "Open <b>Reports</b> › <b>VAT return</b> and find the VAT due."
+      },
+      "periods": {
+        "title": "The close checklist",
+        "why": "Before a month is closed, its checklist shows what is still open: supplier invoices waiting, documents not posted, stock to count. Each item left is a figure that may still change.",
+        "do": "Open <b>Periods</b> and read the checklist of the last month."
+      },
+      "lock": {
+        "title": "Locking a month",
+        "why": "Once the VAT is declared and the figures reported, the month is <periodLock>locked</periodLock>: nothing can be posted into it any more. The <fec>FEC</fec>, the file of every entry the tax office can ask for, then matches what was declared.",
+        "do": "Do not lock a month now: it would lock it for everyone. Click <b>Next</b>."
+      }
+    },
+    "manager1": {
+      "pipeline": {
+        "title": "Find the deal on the pipeline",
+        "why": "The <pipeline>pipeline</pipeline> shows every open deal of the site, by stage. Your morning starts here: which deals move, which stall, and which wait for you.",
+        "do": "Open <b>Pipeline</b> and find Antoine Rousseau’s card, with quote {quoteNumber}."
+      },
+      "margin": {
+        "title": "Read the margin before deciding",
+        "why": "A discount comes off the <frontEndMargin>front-end margin</frontEndMargin>, the margin on the car itself. Financing and add-on products bring <backEndMargin>back-end margin</backEndMargin> that can make up for it. The salesperson’s <commission>commission</commission> follows the margin too.",
+        "do": "Open quote {quoteNumber} and read the <b>Dealer view</b>: the discount, both margins and the commission."
+      },
+      "decide": {
+        "title": "Approve or decline",
+        "why": "<discountApproval>Discount approval</discountApproval> keeps the margin under control: above 5 % of the list price the sales manager decides, above 10 % the dealer principal. Approved, the quote goes to the customer; declined, it goes back to the salesperson as a draft.",
+        "do": "Under <b>Discount approval</b>, click <b>Approve</b>, or <b>Reject</b> with a reason the salesperson can act on."
+      }
+    },
+    "manager2": {
+      "buy": {
+        "title": "Buy the car at the right price",
+        "why": "A used car’s margin is made when you buy it. The <marketValue>market value</marketValue> tells what the car is worth today. Bought from a private seller, it will be resold under <marginVat>VAT on margin</marginVat>, and it enters the <policeRegister>police register</policeRegister>.",
+        "do": "Open the purchase form: Nicolas Fabre and his 3008 are filled in. Click <b>Market price</b>, then <b>Use as purchase price</b>, and click <b>Record purchase</b>."
+      },
+      "cost": {
+        "title": "Add the reconditioning cost",
+        "why": "Before it goes on sale, the car gets two new tyres and a valet. That <reconditioning>reconditioning</reconditioning> is added to the car’s stock value, not spent: it comes out of the margin only when the car is sold.",
+        "do": "On the car’s page, in the costs form, keep <b>Reconditioning</b>, type “Tyres and valet” and €450, choose a supplier and click <b>Add cost</b>."
+      },
+      "onSale": {
+        "title": "Put it on sale",
+        "why": "Every day in stock costs money: the car ties up cash and loses value. The DMS counts its <stockAgeing>stock ageing</stockAgeing> and warns at 60, 90 and 120 days. The asking price must leave a margin over the purchase price plus the costs.",
+        "do": "Type an asking price, for example the market’s retail price, and click <b>Put on sale</b>."
+      },
+      "register": {
+        "title": "Check the police register",
+        "why": "The <policeRegister>police register</policeRegister> is a legal duty: every used car bought is listed with its seller, then with its buyer when it is sold. The DMS keeps it as you go.",
+        "do": "Open <b>Police register</b> and find the 3008 bought from Nicolas Fabre."
+      }
+    },
+    "manager3": {
+      "order": {
+        "title": "Order a car for stock",
+        "why": "New cars come from the <oem>manufacturer</oem>. A <factoryOrder>factory order</factoryOrder> for stock lets the showroom sell the car before it arrives. Nothing is booked yet: the car becomes the dealer’s when it arrives.",
+        "do": "Open <b>VN stock</b>, then <b>Order for stock</b>. Choose a version and click <b>Place factory order</b>."
+      },
+      "portal": {
+        "title": "Follow it at the manufacturer",
+        "why": "The <oem>manufacturer</oem>’s portal shows where each order is: received, scheduled, in production, built, shipped. The car you just ordered has only started; order {foNumber}, placed weeks ago, is built.",
+        "do": "Open <b>OEM portal</b> and find order {foNumber}."
+      },
+      "ship": {
+        "title": "Ship the car",
+        "why": "In real life the manufacturer ships the car; here you play its part. Once shipped, the car shows as in transit in your stock, and the showroom can promise a date.",
+        "do": "On order {foNumber}, click <b>Ship</b>."
+      },
+      "receive": {
+        "title": "Receive it in stock",
+        "why": "On arrival, the manufacturer’s invoice is booked and the car enters stock at cost. Its <stockAgeing>stock ageing</stockAgeing> starts today: a <vn>new car</vn> in stock costs financing every day it waits.",
+        "do": "Open the car’s page and click <b>Receive in stock</b>, then open <b>Behind the scenes</b>."
+      }
+    },
+    "workshop1": {
+      "qc": {
+        "title": "Do the quality check",
+        "why": "The <qualityCheck>quality check</qualityCheck> is the last look before the car goes back: the job is done, nothing is left in the car, the road test is fine. A car that comes back for the same fault costs twice: the work again, and the customer’s trust.",
+        "do": "Open repair order {roNumber}. Under <b>Quality check</b>, keep <b>Pass — ready</b> and click <b>Record</b>."
+      },
+      "productivity": {
+        "title": "Read your workshop’s numbers",
+        "why": "<productivity>Productivity</productivity> is the share of paid hours that technicians clock on jobs. <efficiency>Efficiency</efficiency> compares the hours billed with the hours clocked. Low productivity: not enough work, or time lost. Low efficiency: jobs take longer than their standard times.",
+        "do": "Open <b>Productivity</b> and compare the technicians."
+      },
+      "rates": {
+        "title": "The labour catalogue",
+        "why": "Every operation has a <labourTime>standard time</labourTime>, and every payer its <labourRate>labour rate</labourRate>: €95/h for customers, the manufacturer’s rate for warranty, €60/h for internal work. Together they set what the workshop earns.",
+        "do": "Open <b>Labour catalogue</b>: look at the operations, their times and the rates of each site."
+      }
+    },
+    "workshop2": {
+      "checkIn": {
+        "title": "Open an internal repair order",
+        "why": "An <internalRo>internal repair order</internalRo> is work the dealership orders from its own workshop: here, preparing a used car for sale. Nobody signs and nobody pays at the desk.",
+        "do": "Open the internal repair order for the Captur {plate}, keep the concern and click <b>Open repair order</b>."
+      },
+      "labour": {
+        "title": "Add the work",
+        "why": "Internal work is billed at the internal <labourRate>labour rate</labourRate>, €60/h: the workshop earns it, and the car’s cost rises by the same amount.",
+        "do": "In job 1, add the operation OIL-SVC and click <b>Add labour</b>."
+      },
+      "work": {
+        "title": "The technician does the job",
+        "why": "The technician clocks the time and marks the job done, as on any customer car. <clocking>Clocking</clocking> counts in the workshop’s productivity whoever pays.",
+        "do": "Ask the technician, or do it yourself as one."
+      },
+      "qc": {
+        "title": "Check the work",
+        "why": "The same <qualityCheck>quality check</qualityCheck> as for a customer: the next owner will drive this car.",
+        "do": "Under <b>Quality check</b>, keep <b>Pass — ready</b> and click <b>Record</b>."
+      },
+      "invoice": {
+        "title": "Invoice it to the used-car department",
+        "why": "No invoice goes to a customer: the DMS posts a <journalEntry>journal entry</journalEntry> between departments and adds the cost to the car’s value, as <reconditioning>reconditioning</reconditioning>. The workshop shows its revenue, the used car its true cost.",
+        "do": "Click <b>Issue invoices</b>, then open <b>Behind the scenes</b>."
+      }
+    },
+    "workshop3": {
+      "claims": {
+        "title": "Follow the claims",
+        "why": "A <warrantyClaim>warranty claim</warrantyClaim> is the invoice to the manufacturer for a repair under <warranty>warranty</warranty>. Until the manufacturer accepts it, it is money the workshop has not received.",
+        "do": "Open <b>Warranty</b> and find claim {claimNumber}."
+      },
+      "decide": {
+        "title": "Record the manufacturer’s decision",
+        "why": "The manufacturer checks each claim: the fault, the operation, the time. Accepted, it pays at its warranty rate. Rejected, the DMS cancels the claim with a credit note, and the repair becomes the workshop’s cost.",
+        "do": "On claim {claimNumber}, click <b>Accept</b>, or <b>Reject</b> to see the credit note."
+      },
+      "paid": {
+        "title": "Get paid",
+        "why": "The manufacturer pays accepted claims on its <paymentTerms>payment terms</paymentTerms>, 45 days here, in one payment for many claims. Recording that payment clears the manufacturer’s account.",
+        "do": "Look at the <b>Manufacturer payment</b> form below the claims, then click <b>Next</b>."
+      }
+    },
+    "group1": {
+      "dashboard": {
+        "title": "Your dashboard",
+        "why": "Your dashboard sums up the group: sales, margins, stock and workshop. The <frontEndMargin>front-end</frontEndMargin> and <backEndMargin>back-end margin</backEndMargin> tell whether the showroom earns money, not only whether it sells cars.",
+        "do": "Open <b>Dashboard</b> and read the group’s numbers."
+      },
+      "approve": {
+        "title": "The discount only you can approve",
+        "why": "Above 10 %, <discountApproval>discount approval</discountApproval> is yours. Isabelle Perrin is comparing with a competitor: is the deal worth the margin it costs? The dealer view tells you.",
+        "do": "Open quote {quoteNumber}, read the <b>Dealer view</b>, then <b>Approve</b> or <b>Reject</b> it."
+      },
+      "stock": {
+        "title": "Stock value and ageing",
+        "why": "Every car in stock is cash tied up, often financed by the manufacturer’s bank. <vn>New</vn> and <vo>used</vo> cars past 90 days of <stockAgeing>stock ageing</stockAgeing> must go, even at a lower margin.",
+        "do": "Open <b>Reports</b>, then <b>Stock value</b>."
+      },
+      "pnl": {
+        "title": "The result by department",
+        "why": "The P&L by department shows who earns what. Cars bring revenue; <afterSales>after-sales</afterSales> brings steady margin. <absorption>Absorption</absorption> measures how much of the fixed costs that margin covers.",
+        "do": "Open <b>Reports</b>, then <b>P&L by department</b>."
+      }
+    }
+  },
+  "quiz": {
+    "intro1": {
+      "date": {
+        "question": "What is the business date at the top of the screen?",
+        "a": "Today’s date on your computer",
+        "b": "The dealership’s day in the simulator: every document is dated with it",
+        "c": "The date of the last invoice",
+        "explain": "The simulator has its own clock. Invoices, bookings and entries take the business date, which moves on one day at a time."
+      },
+      "menu": {
+        "question": "Why don’t you see every screen in the menu?",
+        "a": "The other screens are still being built",
+        "b": "You unlock them by finishing missions",
+        "c": "Each job sees only what it needs: a separation of duties",
+        "explain": "Access follows the job. A salesperson cannot approve their own discount or post an accounting entry."
+      },
+      "sites": {
+        "question": "The group has three sites. What do they share?",
+        "a": "One customer file: a customer is known at every site",
+        "b": "One stock of cars, which any site can sell",
+        "c": "Nothing: each site is a separate company",
+        "explain": "Customers are group-wide. Stock cars belong to one site, and each site has its own invoice series."
+      }
+    },
+    "intro2": {
+      "steady": {
+        "question": "Which business brings steady income year after year?",
+        "a": "New car sales",
+        "b": "Used car sales",
+        "c": "After-sales: the workshop and parts",
+        "explain": "Car sales rise and fall with the market; after-sales customers come back for years. That is why <absorption>absorption</absorption> matters."
+      },
+      "vo": {
+        "question": "Where do most used cars come from?",
+        "a": "Trade-ins from customers buying a car",
+        "b": "The manufacturer",
+        "c": "Other dealers’ new-car stock",
+        "explain": "Most <vo>used cars</vo> are <tradeIn>trade-ins</tradeIn>; the rest come from auctions and private sellers."
+      },
+      "pmp": {
+        "question": "What is a part’s PMP?",
+        "a": "The manufacturer’s list price",
+        "b": "Its weighted average cost, recalculated at each delivery",
+        "c": "The price for trade customers",
+        "explain": "<pmp>PMP</pmp> averages what was paid for the parts in stock. Stock and cost of sale are valued with it."
+      }
+    },
+    "intro3": {
+      "effects": {
+        "question": "When an order is invoiced, what does the DMS change?",
+        "a": "Only the invoice: the accountant posts the entries later",
+        "b": "All at once: the invoice, the entries, the car’s stock and the customer’s account",
+        "c": "The stock, at the end of the month",
+        "explain": "Every action carries all its effects in one transaction. If one part fails, nothing is saved."
+      },
+      "debit": {
+        "question": "Which account is debited when a customer is invoiced?",
+        "a": "The customer’s account (411): they owe the money",
+        "b": "The bank (512)",
+        "c": "Revenue (707)",
+        "explain": "The customer owes the price, so 411 is debited; revenue and VAT are credited. The money reaches 512 only when they pay."
+      },
+      "cost": {
+        "question": "What is the cost of sale of a car?",
+        "a": "Its selling price",
+        "b": "The discount granted",
+        "c": "What the car cost the dealer, taken out of stock when it is sold",
+        "explain": "When the car is invoiced, its stock value leaves 37x and becomes the cost of sale (603x). Price minus cost is the margin."
+      }
+    },
+    "sales1": {
+      "search": {
+        "question": "Why search before creating a customer?",
+        "a": "All sites share one file: a duplicate splits the customer’s history",
+        "b": "The DMS charges for each customer created",
+        "c": "Only managers can create customers",
+        "explain": "A customer who bought in Rennes is the same person in Nantes. One record keeps their cars, orders and consents together."
+      },
+      "lead": {
+        "question": "What is a lead?",
+        "a": "A signed order",
+        "b": "Someone interested in a car, recorded with where they came from",
+        "c": "A car held for a customer",
+        "explain": "A <lead>lead</lead> is an opportunity. Its source tells the manager which channels bring customers in."
+      },
+      "shared": {
+        "question": "A colleague in Rennes opens the customer you created. What do they see?",
+        "a": "Nothing: customers belong to one site",
+        "b": "Only the customer’s name",
+        "c": "The same customer, with their cars and history",
+        "explain": "Customers are group-wide. Stock cars, on the other hand, belong to one site."
+      }
+    },
+    "sales2": {
+      "approval": {
+        "question": "You give 7 % off the list price. Who must approve?",
+        "a": "Nobody: up to 10 % is allowed",
+        "b": "The sales manager",
+        "c": "The dealer principal",
+        "explain": "Above 5 %, a sales manager approves; above 10 %, the dealer principal. Over-allowance on a trade-in counts as discount too."
+      },
+      "overAllowance": {
+        "question": "You offer €1,000 more than the trade-in’s market value. What is that?",
+        "a": "A good deal for the dealership",
+        "b": "A cost the manufacturer pays back",
+        "c": "A hidden discount: it cuts the margin like a price cut",
+        "explain": "The dealer will resell the car at about its market value. Every euro paid above it comes out of the margin."
+      },
+      "signature": {
+        "question": "What happens when the customer signs the order?",
+        "a": "The car is held for them and the trade-in enters used-car stock",
+        "b": "The invoice is issued",
+        "c": "Nothing until the car is delivered",
+        "explain": "Signing creates the order form: the car comes off sale, and the trade-in enters VO stock and the police register. The invoice comes later."
+      },
+      "commission": {
+        "question": "What is your commission based on?",
+        "a": "The car’s list price",
+        "b": "The margin on the car, plus finance and add-on products",
+        "c": "The number of quotes sent",
+        "explain": "Commission rewards margin, not volume: 10 % of the front-end margin, plus a share of the back-end margin."
+      }
+    },
+    "sales3": {
+      "marginVat": {
+        "question": "A car bought from a private seller is sold on. VAT is due on…",
+        "a": "The dealer’s margin only",
+        "b": "The full selling price",
+        "c": "Nothing: used cars carry no VAT",
+        "explain": "Under <marginVat>VAT on margin</marginVat>, VAT is due on the selling price minus the purchase price, and the invoice shows no VAT."
+      },
+      "register": {
+        "question": "What is the police register?",
+        "a": "A list of customers who did not pay",
+        "b": "The record of parking fines",
+        "c": "A legal register of every used car bought and sold",
+        "explain": "Each used car bought and sold is entered with its seller and its buyer. The DMS fills it in at purchase and at sale."
+      },
+      "ageing": {
+        "question": "Why push the cars that have been in stock for 90 days?",
+        "a": "The manufacturer takes them back after 120 days",
+        "b": "Every day in stock costs money, and the car loses value",
+        "c": "They can no longer be registered",
+        "explain": "Stock is financed, and cars lose value over time. Alerts at 60, 90 and 120 days help sell the oldest first."
+      }
+    },
+    "service1": {
+      "checkIn": {
+        "question": "Why note the damage at check-in?",
+        "a": "To bill the customer for it",
+        "b": "The manufacturer requires it for warranty",
+        "c": "To prove what was already there if a scratch is disputed",
+        "explain": "The check-in record, signed by the customer, protects both sides."
+      },
+      "labourTime": {
+        "question": "A service has a standard time of 1.0 h. The technician takes 1.5 h. What is billed?",
+        "a": "1.0 h: the standard time",
+        "b": "1.5 h: the time really spent",
+        "c": "Nothing more: services have a fixed price",
+        "explain": "The customer pays the <labourTime>standard time</labourTime>. Taking longer lowers the workshop’s efficiency, not the customer’s bill."
+      },
+      "approval": {
+        "question": "The technician finds worn brake pads. What do you do?",
+        "a": "Replace them: it is a safety issue",
+        "b": "Add a job awaiting approval and call the customer",
+        "c": "Note it for the next service",
+        "explain": "No extra work without the customer’s approval. Once they agree, the job is released and its parts are issued."
+      }
+    },
+    "service2": {
+      "revenue": {
+        "question": "Why do labour and parts post to separate revenue accounts?",
+        "a": "Their VAT rates differ",
+        "b": "So the P&L shows what the workshop and the parts store each earned",
+        "c": "The law requires two invoices",
+        "explain": "Labour revenue (706100) belongs to the workshop, parts revenue (707300) to the parts department. Each is measured on its own margin."
+      },
+      "partsCost": {
+        "question": "At what cost do parts leave stock?",
+        "a": "Their PMP",
+        "b": "Their selling price",
+        "c": "The latest purchase price",
+        "explain": "Stock and cost of sale use the <pmp>weighted average cost</pmp>, so the parts margin is the selling price minus the PMP."
+      },
+      "history": {
+        "question": "Next year Sophie calls the Rennes site. What can they see?",
+        "a": "Nothing: the car was serviced in Nantes",
+        "b": "Only the invoice",
+        "c": "The car’s full service history",
+        "explain": "Customers’ cars are visible to every site, with their history."
+      }
+    },
+    "service3": {
+      "payer": {
+        "question": "One repair order holds a service and a warranty repair. How many payers?",
+        "a": "Two: Julien for the service, the manufacturer for the warranty job",
+        "b": "One: the customer pays everything and claims it back later",
+        "c": "One: the manufacturer pays everything",
+        "explain": "Each job has its own payer, and the DMS issues one invoice per payer."
+      },
+      "rate": {
+        "question": "What labour rate does the manufacturer pay for warranty work?",
+        "a": "The customer rate",
+        "b": "Nothing: warranty work is free",
+        "c": "Its own warranty rate, usually lower",
+        "explain": "Each brand sets its warranty rate: here €80 an hour, against €95 for customers."
+      },
+      "claim": {
+        "question": "What happens to the invoice addressed to the manufacturer?",
+        "a": "The customer pays it if the claim is rejected",
+        "b": "It becomes a warranty claim, which the manufacturer accepts or rejects",
+        "c": "It is cancelled at the end of the month",
+        "explain": "The claim is followed until the manufacturer pays, usually within 45 days. A rejection is a loss for the workshop."
+      }
+    },
+    "tech1": {
+      "clocking": {
+        "question": "Why clock on and off each job?",
+        "a": "So the payroll can pay overtime",
+        "b": "So the DMS knows the real time spent on each job and can compare it with the time billed",
+        "c": "Because the customer pays the time clocked",
+        "explain": "The customer pays the standard time; clocking measures the real time. The gap between the two is the workshop’s efficiency."
+      },
+      "billed": {
+        "question": "What does the customer pay for labour?",
+        "a": "The operation’s standard time, at the labour rate",
+        "b": "The time the technician clocked",
+        "c": "A fixed price per visit",
+        "explain": "The labour catalogue sets a standard time per operation. The customer pays it at the rate of the job’s payer (€95/h for a customer), however long the job really took."
+      },
+      "efficiency": {
+        "question": "You clocked 1.25 h on a job billed 1.00 h. Your efficiency is…",
+        "a": "125 %",
+        "b": "100 %",
+        "c": "80 %",
+        "explain": "Efficiency = hours billed ÷ hours clocked = 1.00 ÷ 1.25 = 80 %. Above 100 %, the technician beats the standard times."
+      }
+    },
+    "counter1": {
+      "price": {
+        "question": "Why does Garage des Lilas pay less than a private customer for the same part?",
+        "a": "The parts advisor negotiates each sale",
+        "b": "Its trade price class gets the discount the matrix gives the part’s discount code",
+        "c": "Companies pay no VAT",
+        "explain": "The discount matrix crosses each part’s discount code with the customer’s price class. Nobody negotiates: every trade customer pays the same price."
+      },
+      "supersession": {
+        "question": "A customer gives an old part number. What does the DMS sell?",
+        "a": "Its successor, and the line keeps the number asked",
+        "b": "Nothing: the old number is refused",
+        "c": "The old part, from another site",
+        "explain": "A superseded number points to the part that replaces it. The line shows both, so the customer recognises what they asked for."
+      },
+      "confirm": {
+        "question": "What does confirming the sale do?",
+        "a": "It issues the invoice",
+        "b": "It reserves the parts so nobody else sells them",
+        "c": "It orders the parts from the supplier",
+        "explain": "The parts stay on the shelf but nobody else can sell them. The invoice comes when the customer takes them."
+      },
+      "cost": {
+        "question": "At what cost do the parts leave stock?",
+        "a": "The last purchase price",
+        "b": "The retail price less the discount",
+        "c": "The PMP",
+        "explain": "Stock is valued at the weighted average cost (PMP). The cost of sale is the PMP times the quantity; the margin is the revenue less that cost."
+      }
+    },
+    "stock1": {
+      "min": {
+        "question": "What is the minimum stock level?",
+        "a": "The stock under which the DMS suggests reordering",
+        "b": "The smallest order the supplier accepts",
+        "c": "The stock kept for the workshop only",
+        "explain": "Under the minimum, the part appears in the suggestions, with the quantity that brings it back to the maximum."
+      },
+      "receipt": {
+        "question": "The parts arrive before the invoice. What does the receipt post?",
+        "a": "Nothing until the invoice comes",
+        "b": "Parts stock (373000) against invoices not yet received (408100)",
+        "c": "The payment to the supplier",
+        "explain": "Stock is perpetual: it goes up as soon as the parts are on the shelf. The debt waits on 408100 until the supplier’s invoice arrives."
+      },
+      "pmp": {
+        "question": "After the receipt, the part’s PMP…",
+        "a": "becomes the new purchase price",
+        "b": "does not change",
+        "c": "is the average of the stock held and the units received, weighted by quantity",
+        "explain": "PMP = (value held + value received) ÷ (units held + units received). One dearer delivery moves it a little, not all the way."
+      },
+      "match": {
+        "question": "What is the three-way match?",
+        "a": "The order, the receipt and the supplier’s invoice agree on quantities and prices",
+        "b": "Three people sign the invoice",
+        "c": "The supplier sends three copies",
+        "explain": "You pay what you ordered, at the agreed price, for what you received. A gap above the tolerance waits for the parts manager’s decision."
+      }
+    },
+    "stock2": {
+      "cost": {
+        "question": "Why does dead stock cost money?",
+        "a": "It ties up cash, takes space and loses value",
+        "b": "Suppliers charge for it",
+        "c": "It is taxed every year",
+        "explain": "Every part on a shelf was paid for. If it never sells, the money is lost; the sooner it moves, the less it costs."
+      },
+      "liaison": {
+        "question": "How is a transfer between two sites booked?",
+        "a": "As a sale with VAT to the other site",
+        "b": "Each site posts its stock against the liaison account 181000, which nets to zero for the group",
+        "c": "It is not booked",
+        "explain": "The sites are one company: a transfer is not a sale. The liaison account balances out across the group."
+      },
+      "value": {
+        "question": "At what value does the part enter the other site?",
+        "a": "Its retail price",
+        "b": "The receiving site’s PMP",
+        "c": "The sending site’s PMP",
+        "explain": "The part keeps its value: it leaves at the sending site’s PMP and enters at that value, which then joins the receiving site’s PMP."
+      }
+    },
+    "acc1": {
+      "due": {
+        "question": "Transports Ménard is on 30 days. When is its invoice due?",
+        "a": "When the vans are collected",
+        "b": "30 days after the invoice date",
+        "c": "At the end of the month",
+        "explain": "Payment terms run from the invoice date. Private customers pay at collection; companies on terms pay later, and the ageing follows them."
+      },
+      "receivable": {
+        "question": "Before the payment, where is the amount owed?",
+        "a": "On 411000, the customer’s account",
+        "b": "On 512100, the bank",
+        "c": "On 706100, labour revenue",
+        "explain": "The invoice debits the customer’s account with the total incl. VAT. The payment credits it back to zero."
+      },
+      "lettering": {
+        "question": "What does lettering do?",
+        "a": "It prints a reminder letter",
+        "b": "It deletes the paid invoice",
+        "c": "It pairs the invoice with the payment that settles it",
+        "explain": "Lettered lines net to zero. What stays unlettered on a customer’s account is exactly what they still owe."
+      }
+    },
+    "acc2": {
+      "accrual": {
+        "question": "When the supplier’s invoice is recorded, which account does it clear?",
+        "a": "408100, invoices not yet received, booked at the receipt",
+        "b": "373000, parts stock",
+        "c": "512100, the bank",
+        "explain": "The receipt booked the debt on 408100 before the invoice came. The invoice moves it to the supplier’s account, 401."
+      },
+      "balance": {
+        "question": "After the payment, what does the supplier’s account show for this invoice?",
+        "a": "The invoice total, still due",
+        "b": "Nothing due: the invoice and the payment are lettered",
+        "c": "Twice the total",
+        "explain": "The payment debits 401 by the amount the invoice credited. Lettered together, they net to zero."
+      },
+      "match": {
+        "question": "Why pay only matched invoices?",
+        "a": "The DMS cannot pay the others",
+        "b": "Suppliers prefer it",
+        "c": "Order, receipt and invoice agree: you pay what you ordered and received, at the agreed price",
+        "explain": "An invoice with a variance above the tolerance waits for the parts manager’s decision before anyone pays it."
+      }
+    },
+    "acc3": {
+      "balance": {
+        "question": "When can an entry be posted?",
+        "a": "When its debits equal its credits",
+        "b": "When it names a customer",
+        "c": "When a manager approves it",
+        "explain": "Double-entry bookkeeping: every amount debited somewhere is credited somewhere else. The DMS and the database both refuse an unbalanced entry."
+      },
+      "mistake": {
+        "question": "You posted a wrong entry. What do you do?",
+        "a": "Delete it",
+        "b": "Change its amounts",
+        "c": "Post its reversal, then the right entry",
+        "explain": "The books keep the mistake and its correction. Anyone can see what happened, when, and who did it."
+      },
+      "why": {
+        "question": "Why can a posted entry never be deleted?",
+        "a": "To save space",
+        "b": "So every figure in the books can be traced, by the auditors and the tax office",
+        "c": "Because the bank keeps a copy",
+        "explain": "The audit trail is a legal requirement: the FEC sent to the tax office shows every entry, corrections included."
+      }
+    },
+    "acc4": {
+      "trial": {
+        "question": "The trial balance is balanced when…",
+        "a": "every account has a zero balance",
+        "b": "the total debits equal the total credits",
+        "c": "revenue exceeds costs",
+        "explain": "Each entry is balanced, so the sum of all debits always equals the sum of all credits. A gap would mean a wrong entry."
+      },
+      "vat": {
+        "question": "The VAT due for the month is…",
+        "a": "VAT collected less deductible VAT",
+        "b": "20 % of revenue",
+        "c": "the VAT on the cash received",
+        "explain": "The dealership collects VAT on its sales and pays VAT on its purchases. It pays the State the difference."
+      },
+      "lock": {
+        "question": "Why lock a month?",
+        "a": "To stop users signing in",
+        "b": "To delete the month’s drafts",
+        "c": "So nothing more is posted into it: the books stay as declared",
+        "explain": "A locked month can be reopened only exceptionally, with a reason recorded in the audit log."
+      }
+    },
+    "manager1": {
+      "level": {
+        "question": "A salesperson offers 12 % off the list price. Who must approve it?",
+        "a": "Nobody: the salesperson decides",
+        "b": "The sales manager",
+        "c": "The dealer principal",
+        "explain": "Up to 5 % the salesperson decides; above 5 %, the sales manager; above 10 %, the dealer principal."
+      },
+      "margin": {
+        "question": "What does a discount reduce first?",
+        "a": "The front-end margin, on the car itself",
+        "b": "The back-end margin, on financing and add-ons",
+        "c": "The VAT the dealership pays",
+        "explain": "The discount comes off the car’s price, so off the front-end margin. Financing commission and add-on products (back-end) can make up for it."
+      },
+      "self": {
+        "question": "Can a sales manager approve the discount on their own quote?",
+        "a": "Yes, they have the permission",
+        "b": "Yes, if it is under 10 %",
+        "c": "No: whoever asks for an approval cannot give it",
+        "explain": "The DMS refuses an approval from the person who asked for it: a discount always needs a second pair of eyes."
+      }
+    },
+    "manager2": {
+      "price": {
+        "question": "Where is a used car’s margin made?",
+        "a": "When it is bought: at the right price against the market",
+        "b": "When it is sold, through the discount",
+        "c": "In the workshop",
+        "explain": "The market caps the selling price. What the dealership controls is the purchase price: buying well makes the margin."
+      },
+      "cost": {
+        "question": "What happens to the €450 reconditioning cost?",
+        "a": "It is an expense of the month",
+        "b": "It adds to the car’s stock value and comes out of the margin when the car is sold",
+        "c": "The customer pays it on top of the price",
+        "explain": "Reconditioning is added to the car’s value in stock (372): the cost of sale includes it when the car is sold."
+      },
+      "vat": {
+        "question": "The 3008 was bought from a private seller. When it is resold, VAT is charged on…",
+        "a": "The full selling price",
+        "b": "The margin only: selling price minus purchase price",
+        "c": "Nothing: used cars carry no VAT",
+        "explain": "A private seller charges no VAT, so the dealer resells under the margin scheme: VAT only on the margin."
+      }
+    },
+    "manager3": {
+      "why": {
+        "question": "Why order cars for stock, not only for customers?",
+        "a": "So the showroom has cars to show and to deliver at once",
+        "b": "Because the manufacturer pays for them",
+        "c": "Because stock cars carry no VAT",
+        "explain": "Customers who want a car now buy from stock. The price: cars that wait, and the money they tie up."
+      },
+      "books": {
+        "question": "What does a factory order post in the accounts?",
+        "a": "The manufacturer’s invoice, as soon as it is placed",
+        "b": "Nothing until the car arrives",
+        "c": "A deposit paid to the manufacturer",
+        "explain": "An order is a commitment, not yet a transaction. The invoice and the stock entry are booked when the car is received."
+      },
+      "ageing": {
+        "question": "When does a new car’s stock ageing start?",
+        "a": "When it is ordered",
+        "b": "When it arrives in stock",
+        "c": "When it is put on the website",
+        "explain": "The DMS dates a new car’s stock entry when it reaches stock; from then on every day counts towards the alerts at 60, 90 and 120 days."
+      }
+    },
+    "workshop1": {
+      "qc": {
+        "question": "Who does the quality check?",
+        "a": "The service manager (or a senior technician), before the car is invoiced",
+        "b": "The customer, at collection",
+        "c": "The technician who did the job",
+        "explain": "A second person checks the work: only a car that passed its quality check can be invoiced and handed back."
+      },
+      "productivity": {
+        "question": "A technician is paid for 8 h and clocks 6 h on jobs. Productivity is…",
+        "a": "75 %",
+        "b": "133 %",
+        "c": "6 h",
+        "explain": "Productivity = hours clocked on jobs ÷ hours available = 6 ÷ 8 = 75 %."
+      },
+      "efficiency": {
+        "question": "Jobs billed 7 h took 6 h of clocked time. Efficiency is…",
+        "a": "86 %",
+        "b": "117 %",
+        "c": "100 %",
+        "explain": "Efficiency = hours billed ÷ hours clocked = 7 ÷ 6 = 117 %: the technicians beat the standard times."
+      }
+    },
+    "workshop2": {
+      "rate": {
+        "question": "Which labour rate applies to an internal repair order?",
+        "a": "The customer rate, €95/h",
+        "b": "The internal rate, €60/h",
+        "c": "None: internal work is free",
+        "explain": "Each site sets its internal rate. The workshop earns it, and the used-car department pays it through the car’s cost."
+      },
+      "cost": {
+        "question": "Where does the preparation cost end up?",
+        "a": "In the used car’s stock value, then in its cost of sale",
+        "b": "In the workshop’s expenses",
+        "c": "On the next customer’s invoice",
+        "explain": "The internal invoice is added to the car’s value (372): it comes out of the margin only when the car is sold."
+      },
+      "why": {
+        "question": "Why invoice internal work at all?",
+        "a": "Because the tax office requires an invoice",
+        "b": "So that the technician gets paid",
+        "c": "So each department shows its real result: the workshop its revenue, the used car its real cost",
+        "explain": "Without it, the workshop would work for nothing and used cars would look more profitable than they are."
+      }
+    },
+    "workshop3": {
+      "who": {
+        "question": "Who pays for a repair under warranty?",
+        "a": "The customer, refunded later",
+        "b": "The manufacturer, through the warranty claim",
+        "c": "The dealership",
+        "explain": "The job’s payer is Warranty: its invoice goes to the manufacturer as a claim, and the customer pays nothing for it."
+      },
+      "rate": {
+        "question": "At which rate is warranty labour billed?",
+        "a": "The manufacturer’s warranty rate, set per brand",
+        "b": "The customer rate",
+        "c": "The internal rate",
+        "explain": "Each brand sets its warranty rate (€80/h here), below the customer rate: warranty work earns less."
+      },
+      "reject": {
+        "question": "The manufacturer rejects a claim. What happens?",
+        "a": "The customer is invoiced instead",
+        "b": "A credit note cancels the claim, and the repair becomes the workshop’s cost",
+        "c": "The claim is deleted",
+        "explain": "Invoices are never deleted: a credit note cancels the claim, and the work becomes a cost (or a goodwill gesture) for the workshop."
+      }
+    },
+    "group1": {
+      "level": {
+        "question": "Which discounts reach the dealer principal?",
+        "a": "All of them",
+        "b": "Those above 5 %",
+        "c": "Those above 10 % of the list price",
+        "explain": "Above 5 % the sales manager decides; above 10 %, the dealer principal."
+      },
+      "stock": {
+        "question": "Why push out cars past 90 days in stock?",
+        "a": "They tie up cash and lose value every day",
+        "b": "The law forbids keeping them longer",
+        "c": "The manufacturer takes them back",
+        "explain": "An ageing car costs financing and loses value: selling it at a lower margin often beats keeping it."
+      },
+      "absorption": {
+        "question": "An absorption of 80 % means…",
+        "a": "80 % of the cars are sold within the month",
+        "b": "The after-sales margin covers 80 % of the dealership’s fixed costs",
+        "c": "The workshop is 80 % booked",
+        "explain": "Absorption = after-sales gross margin ÷ fixed costs. At 100 %, the dealership covers its costs before it sells a single car."
+      }
+    }
+  },
+  "glossary": {
+    "vn": {
+      "term": "VN (new vehicle)",
+      "definition": "A new car, ordered from the manufacturer or sold from stock."
+    },
+    "vo": {
+      "term": "VO (used vehicle)",
+      "definition": "A used car, from a trade-in, an auction or a private seller."
+    },
+    "oem": {
+      "term": "OEM (manufacturer)",
+      "definition": "The car maker. It supplies new cars and parts, sets the prices and pays for warranty repairs."
+    },
+    "site": {
+      "term": "Site",
+      "definition": "One dealership of the group. Each site has its own stock, workshop and invoice series."
+    },
+    "businessDate": {
+      "term": "Business date",
+      "definition": "The simulator’s day. Every document is dated with it, and it moves on one day at a time."
+    },
+    "lead": {
+      "term": "Lead",
+      "definition": "A person interested in a car, recorded with where they came from and what they want."
+    },
+    "pipeline": {
+      "term": "Pipeline",
+      "definition": "All open leads, by stage, from first contact to delivery."
+    },
+    "quote": {
+      "term": "Quote",
+      "definition": "A priced offer to the customer. It commits nothing until the customer signs."
+    },
+    "listPrice": {
+      "term": "List price",
+      "definition": "The catalogue price of a model and its options, before any discount."
+    },
+    "discountApproval": {
+      "term": "Discount approval",
+      "definition": "Above 5 % off the list price, a sales manager must approve; above 10 %, the dealer principal."
+    },
+    "tradeIn": {
+      "term": "Trade-in (reprise)",
+      "definition": "The customer’s car, taken in part-payment for the one they buy."
+    },
+    "marketValue": {
+      "term": "Market value",
+      "definition": "What a car would fetch from trade buyers today, given its age, mileage and condition."
+    },
+    "overAllowance": {
+      "term": "Over-allowance",
+      "definition": "Paying more for a trade-in than its market value: a hidden discount."
+    },
+    "reservation": {
+      "term": "Reservation",
+      "definition": "A car held for one customer, which nobody else can sell. It expires after 7 days unless confirmed."
+    },
+    "orderForm": {
+      "term": "Order form (bon de commande)",
+      "definition": "The contract the customer signs: car, price, trade-in, deposit, delivery date."
+    },
+    "frontEndMargin": {
+      "term": "Front-end margin",
+      "definition": "The margin on the car itself: selling price minus cost, after discounts and over-allowance."
+    },
+    "backEndMargin": {
+      "term": "Back-end margin",
+      "definition": "The margin on what comes with the car: finance commission and add-on products."
+    },
+    "commission": {
+      "term": "Commission",
+      "definition": "The salesperson’s pay on a sale: 10 % of the front-end margin, €50 per add-on product and 20 % of the finance commission."
+    },
+    "costOfSale": {
+      "term": "Cost of sale",
+      "definition": "What the goods sold cost the dealer. It leaves stock (37x) for 603x when the sale is invoiced."
+    },
+    "marginVat": {
+      "term": "VAT on margin (TVA sur marge)",
+      "definition": "For used cars bought from private sellers: VAT is due on the dealer’s margin only, not on the full price."
+    },
+    "policeRegister": {
+      "term": "Police register (livre de police)",
+      "definition": "The legal register of every used car bought and sold, with its seller and buyer."
+    },
+    "stockAgeing": {
+      "term": "Stock ageing",
+      "definition": "How many days a car has been in stock. Alerts at 60, 90 and 120 days: old stock costs money and loses value."
+    },
+    "afterSales": {
+      "term": "After-sales",
+      "definition": "The workshop and parts businesses: everything that happens once the car is sold."
+    },
+    "absorption": {
+      "term": "Absorption",
+      "definition": "The share of the dealership’s fixed costs covered by the after-sales gross margin."
+    },
+    "appointment": {
+      "term": "Appointment",
+      "definition": "Technician time booked in the planner for a customer’s car."
+    },
+    "checkIn": {
+      "term": "Check-in",
+      "definition": "Receiving the car: mileage, damage, the customer’s request and signature. It opens the repair order."
+    },
+    "ro": {
+      "term": "Repair order (OR)",
+      "definition": "The job card: customer, car, jobs, labour and parts. It is the contract for the work."
+    },
+    "labourTime": {
+      "term": "Standard time (temps barème)",
+      "definition": "The time the manufacturer allows for an operation. The customer pays this time, however long the job really takes."
+    },
+    "labourRate": {
+      "term": "Labour rate",
+      "definition": "The hourly price of labour, per site and per payer (customer, warranty, internal)."
+    },
+    "payer": {
+      "term": "Payer",
+      "definition": "Who pays for a job: the customer, an insurer, the manufacturer (warranty) or the dealership itself (internal)."
+    },
+    "additionalWork": {
+      "term": "Additional work",
+      "definition": "Work found during the repair that was not booked. The customer must approve it first."
+    },
+    "clocking": {
+      "term": "Clocking",
+      "definition": "Technicians clock on and off each job, so the time really spent is known."
+    },
+    "productivity": {
+      "term": "Productivity",
+      "definition": "Clocked hours divided by the hours the technician was available."
+    },
+    "efficiency": {
+      "term": "Efficiency",
+      "definition": "Billed hours divided by clocked hours. Above 100 %, the technician beats the standard times."
+    },
+    "qualityCheck": {
+      "term": "Quality check",
+      "definition": "Checking the work before the car goes back to the customer."
+    },
+    "warranty": {
+      "term": "Warranty",
+      "definition": "The manufacturer’s promise to repair faults at its own cost during the car’s first years."
+    },
+    "warrantyClaim": {
+      "term": "Warranty claim",
+      "definition": "The dealer’s request to the manufacturer to pay for a warranty repair."
+    },
+    "parts": {
+      "term": "Parts (PR, pièces de rechange)",
+      "definition": "Spare parts and accessories, sold at the counter and fitted in the workshop."
+    },
+    "pmp": {
+      "term": "PMP (weighted average cost)",
+      "definition": "The average cost of a part in stock, recalculated at each delivery. Stock and cost of sale are valued at PMP."
+    },
+    "invoice": {
+      "term": "Invoice",
+      "definition": "The legal document stating what the customer owes. Once issued, only a credit note can correct it."
+    },
+    "journalEntry": {
+      "term": "Journal entry",
+      "definition": "A record in the accounts: lines of debits and credits whose totals are always equal."
+    },
+    "debitCredit": {
+      "term": "Debit and credit",
+      "definition": "The two sides of every entry. A debit increases what the business owns or spends; a credit increases what it owes or earns."
+    },
+    "pcg": {
+      "term": "PCG",
+      "definition": "The French chart of accounts: 411 customers, 401 suppliers, 512 bank, 37x stock, 6xx costs, 7xx revenue."
+    },
+    "receivable": {
+      "term": "Customer account (receivable)",
+      "definition": "What customers owe the business, in account 411. An invoice adds to it; a payment clears it."
+    },
+    "vat": {
+      "term": "VAT",
+      "definition": "The tax collected on sales for the state (20 % standard rate in France). The dealer pays it over, less the VAT on its own purchases."
+    },
+    "fec": {
+      "term": "FEC",
+      "definition": "The standard export of every accounting entry, which the French tax authorities can ask for."
+    },
+    "od": {
+      "term": "OD (miscellaneous journal)",
+      "definition": "The journal for entries that are not sales, purchases or bank: corrections, transfers, closing entries."
+    },
+    "supersession": {
+      "term": "Superseded part",
+      "definition": "A part number replaced by a newer one. The DMS sells the successor and keeps the number the customer asked for on the line."
+    },
+    "priceClass": {
+      "term": "Price class",
+      "definition": "Retail, trade, internal or warranty. Crossed with each part’s discount code in the discount matrix, it sets the customer’s discount."
+    },
+    "paymentTerms": {
+      "term": "Payment terms",
+      "definition": "When an invoice is due. Private customers pay at delivery or collection; companies often pay 30 days after the invoice; the manufacturer pays warranty claims at 45 days."
+    },
+    "minMax": {
+      "term": "Min / max levels",
+      "definition": "Under the minimum, the DMS suggests reordering a part, up to the maximum. They balance service to customers against money tied up in stock."
+    },
+    "purchaseOrder": {
+      "term": "Purchase order",
+      "definition": "An order to a supplier. A draft commits nothing; once sent, its quantities count as on order."
+    },
+    "goodsReceipt": {
+      "term": "Goods receipt",
+      "definition": "Parts arriving from a supplier: they enter stock at the order’s price, and the PMP is recalculated."
+    },
+    "accrual": {
+      "term": "Invoice not yet received (408)",
+      "definition": "A debt booked at the receipt, before the supplier’s invoice arrives. The invoice clears it."
+    },
+    "threeWayMatch": {
+      "term": "Three-way match",
+      "definition": "Checking that the order, the receipt and the supplier’s invoice agree on quantities and prices before paying."
+    },
+    "payable": {
+      "term": "Supplier account (payable)",
+      "definition": "What the company owes its suppliers, on account 401. An invoice increases it; a payment settles it."
+    },
+    "obsolescence": {
+      "term": "Dead stock",
+      "definition": "Parts that have not sold for a long time. They tie up cash and lose value; the parts manager returns, transfers or writes them down."
+    },
+    "liaison": {
+      "term": "Liaison account (181)",
+      "definition": "The account each site posts against when stock moves between sites of the same company. Across the group it nets to zero."
+    },
+    "bank": {
+      "term": "Bank (512)",
+      "definition": "The company’s bank account. Customer payments debit it; supplier payments credit it."
+    },
+    "lettering": {
+      "term": "Lettering",
+      "definition": "Pairing the lines of a customer or supplier account that settle each other, such as an invoice and its payment. Lettered lines net to zero."
+    },
+    "ageing": {
+      "term": "Ageing",
+      "definition": "What customers owe, sorted by how long it has been due. It shows whom to chase first."
+    },
+    "reversal": {
+      "term": "Reversal",
+      "definition": "An entry that cancels another one line by line. Posted entries are never edited or deleted: they are reversed."
+    },
+    "trialBalance": {
+      "term": "Trial balance",
+      "definition": "The list of all accounts with their debits, credits and balances. Its total debits equal its total credits."
+    },
+    "vatReturn": {
+      "term": "VAT return",
+      "definition": "The monthly statement to the tax office: VAT collected on sales less VAT paid on purchases."
+    },
+    "periodLock": {
+      "term": "Period lock",
+      "definition": "Closing a month so nothing more can be posted into it. Reopening it is exceptional and recorded."
+    },
+    "reconditioning": {
+      "term": "Reconditioning (préparation)",
+      "definition": "The work done on a used car before it goes on sale. Its cost is added to the car’s stock value."
+    },
+    "internalRo": {
+      "term": "Internal repair order",
+      "definition": "Work the dealership orders from its own workshop, such as preparing a used car, billed between departments at the internal rate."
+    },
+    "factoryOrder": {
+      "term": "Factory order",
+      "definition": "An order for a new car from the manufacturer, for a customer or for stock. It is booked only when the car arrives."
+    }
+  }
+}

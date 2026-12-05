@@ -1,12 +1,15 @@
 import { DEMO_MODE } from "@/auth";
+import { cookies } from "next/headers";
 import { db } from "@/lib/db";
-import { getRequestContext } from "@/lib/session";
+import { getRequestContext, query } from "@/lib/session";
 import { can } from "@/lib/rbac";
 import { formatDate, localToday } from "@/lib/dates";
 import { getTranslations } from "next-intl/server";
 import { NAV } from "@/components/shell/nav";
 import { Sidebar } from "@/components/shell/sidebar";
 import { Topbar } from "@/components/shell/topbar";
+import { TrainingPanel } from "@/components/training/panel";
+import { getTrainingPanel, TRAINEE_COOKIE } from "@/modules/training";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { actor, siteId, sites } = await getRequestContext();
@@ -45,6 +48,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         .sort((a, b) => a.roleKey.localeCompare(b.roleKey) || a.site.localeCompare(b.site))
     : null;
 
+  // The training panel follows the trainee (a cookie), whoever is signed in (D-089).
+  const jar = await cookies();
+  const traineeId = jar.get(TRAINEE_COOKIE)?.value;
+  const training = traineeId && can(actor.permissions, "training.course", "view") ? await query((ctx) => getTrainingPanel(ctx, traineeId)) : null;
+
   return (
     <div className="flex h-dvh overflow-hidden bg-muted/30">
       <Sidebar groups={groups} />
@@ -59,6 +67,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         />
         <main className="flex-1 overflow-y-auto p-4 lg:p-6">{children}</main>
       </div>
+      {training && <TrainingPanel initial={training} initialOpen={jar.get("dms_training_panel")?.value !== "closed"} demoMode={DEMO_MODE} />}
     </div>
   );
 }

@@ -59,6 +59,7 @@ export default async function SuggestionsPage({ searchParams }: { searchParams: 
                 action={createSuggestedOrdersAction.bind(null, site.id, g.rows.map((r) => r.stockItemId))}
                 label={t("draftOrder")}
                 variant="outline"
+                testId="suggest-draft"
                 successMessage={t("ordersDrafted")}
               />
             )
@@ -77,6 +78,7 @@ export default async function SuggestionsPage({ searchParams }: { searchParams: 
                   <th className="py-1.5 pr-3 text-right font-medium">{t("toOrder")}</th>
                   <th className="py-1.5 pr-3 text-right font-medium">{t("unitCost")}</th>
                   <th className="py-1.5 text-right font-medium">{t("value")}</th>
+                  {d.canCreate && <th className="py-1.5" />}
                 </tr>
               </thead>
               <tbody>
@@ -97,6 +99,17 @@ export default async function SuggestionsPage({ searchParams }: { searchParams: 
                     <td className="py-1.5 pr-3 text-right font-medium tabular-nums">{fmtQty(r.qty)}</td>
                     <td className="py-1.5 pr-3 text-right tabular-nums">{formatMoney(r.unitCostCents)}</td>
                     <td className="py-1.5 text-right tabular-nums">{formatMoney(r.valueCents)}</td>
+                    {d.canCreate && (
+                      <td className="py-1 pl-3 text-right">
+                        <ActionButton
+                          action={createSuggestedOrdersAction.bind(null, site.id, [r.stockItemId])}
+                          label={t("orderThisPart")}
+                          variant="ghost"
+                          successMessage={t("ordersDrafted")}
+                          testId={`suggest-order-${r.part.partNumber}`}
+                        />
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>

@@ -47,7 +47,7 @@ export default async function VnVehiclePage({ params }: { params: Promise<{ id: 
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-4">
           {awaiting && canEdit && (
-            <Section title={t("receiveVehicle")}>
+            <Section title={t("receiveVehicle")} testId="vn-receive">
               <p className="mb-3 text-xs text-muted-foreground">{t("receiveHint")}</p>
               <SpecForm
                 action={receiveVehicleAction.bind(null, v.id)}

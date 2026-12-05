@@ -126,18 +126,20 @@ export default async function VoVehiclePage({ params }: { params: Promise<{ id: 
               </table>
             )}
             {canEdit && inStock && (
-              <SpecForm
-                action={addVehicleCostAction.bind(null, v.id)}
-                submitLabel={t("addCost")}
-                columns={3}
-                fields={[
-                  { name: "kind", label: t("costKind"), type: "select", options: ["RECONDITIONING", "TRANSPORT", "OTHER"].map((k) => ({ value: k, label: t(`costKinds.${k}`) })), defaultValue: "RECONDITIONING" },
-                  { name: "label", label: t("label"), placeholder: t("costLabelPlaceholder") },
-                  { name: "amountCents", label: t("amountExcl"), type: "money" },
-                  { name: "supplierId", label: t("supplier"), type: "select", options: form.suppliers, empty: t("chooseSupplier") },
-                  { name: "supplierReference", label: t("supplierInvoiceRef"), placeholder: t("optional") },
-                ]}
-              />
+              <div data-testid="vo-add-cost">
+                <SpecForm
+                  action={addVehicleCostAction.bind(null, v.id)}
+                  submitLabel={t("addCost")}
+                  columns={3}
+                  fields={[
+                    { name: "kind", label: t("costKind"), type: "select", options: ["RECONDITIONING", "TRANSPORT", "OTHER"].map((k) => ({ value: k, label: t(`costKinds.${k}`) })), defaultValue: "RECONDITIONING" },
+                    { name: "label", label: t("label"), placeholder: t("costLabelPlaceholder") },
+                    { name: "amountCents", label: t("amountExcl"), type: "money" },
+                    { name: "supplierId", label: t("supplier"), type: "select", options: form.suppliers, empty: t("chooseSupplier") },
+                    { name: "supplierReference", label: t("supplierInvoiceRef"), placeholder: t("optional") },
+                  ]}
+                />
+              </div>
             )}
           </Section>
 

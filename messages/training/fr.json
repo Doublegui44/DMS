@@ -1,0 +1,1596 @@
+{
+  "tracks": {
+    "intro": {
+      "title": "Découvrir la concession",
+      "summary": "Tout le monde commence ici : comment fonctionne un groupe de concessions, ses quatre métiers, et comment une seule vente touche chaque service. Lecture seule : rien de ce que vous faites ici ne change la comptabilité."
+    },
+    "salesperson": {
+      "title": "Vendeur",
+      "summary": "Du client qui pousse la porte aux clés qu’on lui remet : prospects, offres, reprises, validations, bon de commande, facture et livraison."
+    },
+    "salesManager": {
+      "title": "Chef des ventes",
+      "summary": "La marge et le stock du showroom : valider les remises, acheter des voitures d’occasion et commander des neuves à l’usine."
+    },
+    "serviceAdvisor": {
+      "title": "Réceptionnaire après-vente",
+      "summary": "L’interlocuteur du client à l’atelier : rendez-vous, réception, ordre de réparation, travaux complémentaires, facturation par payeur et garantie."
+    },
+    "technician": {
+      "title": "Technicien",
+      "summary": "L’atelier : l’ordre de réparation, le pointage, et pourquoi le temps pointé est comparé au temps que paie le client."
+    },
+    "serviceManager": {
+      "title": "Chef d’atelier",
+      "summary": "La qualité et les chiffres de l’atelier : le contrôle final, la productivité, la préparation des VO et les demandes de garantie au constructeur."
+    },
+    "partsAdvisor": {
+      "title": "Magasinier vendeur",
+      "summary": "Le comptoir pièces : prix professionnels et particuliers, références remplacées, réservations, facturation en compte et sortie de stock au PMP."
+    },
+    "partsManager": {
+      "title": "Chef magasin pièces",
+      "summary": "Tenir le bon stock : niveaux mini et maxi, commandes, réceptions, factures fournisseurs, et les pièces qui ne se vendent plus."
+    },
+    "accountant": {
+      "title": "Comptable",
+      "summary": "Le côté argent : encaisser les clients, payer les fournisseurs, corriger une écriture sans l’effacer, et clôturer le mois."
+    },
+    "dealerPrincipal": {
+      "title": "Directeur de concession",
+      "summary": "Tout le groupe d’un coup d’œil : les chiffres qui comptent, et les décisions que vous seul pouvez prendre."
+    }
+  },
+  "missions": {
+    "intro1": {
+      "title": "Votre premier matin",
+      "story": "Bienvenue, {name}. Avant de recevoir un client, prenez quelques minutes pour vous repérer dans le DMS (le logiciel de gestion de la concession). Tout le groupe y travaille toute la journée, du vendeur au comptable."
+    },
+    "intro2": {
+      "title": "Quatre métiers sous un même toit",
+      "story": "Une concession, ce sont quatre métiers dans un même bâtiment : le neuf, l’occasion, l’atelier et le magasin de pièces. Chacun a son stock, sa marge et ses écrans. Faites le tour."
+    },
+    "intro3": {
+      "title": "Une vente, tous les services",
+      "story": "Une voiture a été livrée récemment. Un clic sur Facturer, et le stock, le compte du client, la comptabilité et les registres ont bougé ensemble. Suivez cette vente dans le DMS pour voir comment."
+    },
+    "sales1": {
+      "title": "Un client sans rendez-vous",
+      "story": "Samedi matin, {name}. Un visiteur s’arrête dans le showroom neuf et demande un SUV familial. Avant toute chose, vérifiez que le DMS le connaît, puis notez ce qu’il cherche."
+    },
+    "sales2": {
+      "title": "Vendre une voiture neuve avec reprise",
+      "story": "Claire Moreau est passée hier. Elle cherche une voiture familiale, hybride si possible, et reprendrait sa Clio de 2017 (85 000 km). Le prospect est à vous : faites son offre, estimez sa voiture, faites valider votre remise et menez la vente jusqu’à la livraison."
+    },
+    "sales3": {
+      "title": "Vendre une voiture d’occasion",
+      "story": "Thomas Girard a appelé : il cherche une première voiture pour sa fille, autour de 15 000 €. Trouvez-lui une occasion en stock et menez la vente jusqu’au livre de police."
+    },
+    "service1": {
+      "title": "Du coup de fil à l’ordre de réparation",
+      "story": "Sophie Garnier appelle pour sa Peugeot 308 (58 000 km). Elle arrive à la révision des 60 000 km, et les freins grincent. Prenez son rendez-vous, réceptionnez la voiture, montez l’ordre de réparation et faites valider les travaux complémentaires."
+    },
+    "service2": {
+      "title": "Facturer et restituer",
+      "story": "Le technicien a terminé la 308 de Sophie Garnier et le contrôle qualité est passé. Facturez les travaux, encaissez et rendez-lui ses clés."
+    },
+    "service3": {
+      "title": "Une réparation sous garantie",
+      "story": "La voiture de Julien Petit a un an. Elle vient pour sa première révision, et il signale que l’écran s’éteint sans arrêt. Cette panne est à la charge du constructeur, au titre de la garantie."
+    },
+    "tech1": {
+      "title": "Votre ordre de réparation",
+      "story": "Bonjour {name}. La 208 de Marc Leroy est à l’atelier : ses freins avant grincent. Le réceptionnaire l’a réceptionnée, et le travail attend sur le tableau de pointage. Il est pour vous."
+    },
+    "counter1": {
+      "title": "Un garage au comptoir",
+      "story": "Bruno Lambert, du Garage des Lilas, est au comptoir. Son garage nous achète des pièces chaque semaine, en compte, payé à 30 jours. Aujourd’hui il lui faut une pièce pour une voiture de son atelier, et il vous lit la référence dans un vieux catalogue."
+    },
+    "stock1": {
+      "title": "Commander avant la rupture",
+      "story": "{name}, une pièce se vend régulièrement mais il n’en reste que quelques-unes en rayon. Un client qui attend une pièce, c’est une voiture qui reste à l’atelier. Réglez ses niveaux et laissez le DMS la recommander."
+    },
+    "stock2": {
+      "title": "Le stock dormant",
+      "story": "Certaines pièces n’ont pas bougé depuis des mois. Chacune, c’est de l’argent qui dort en rayon. Trouvez-les, et envoyez-en une à un site qui peut la vendre."
+    },
+    "acc1": {
+      "title": "Se faire payer",
+      "story": "Transports Ménard a fait entretenir ses trois utilitaires, et la facture est partie à 30 jours. Ce matin, {name}, leur virement apparaît sur le relevé bancaire."
+    },
+    "acc2": {
+      "title": "Payer un fournisseur",
+      "story": "Le magasin a réceptionné une commande, et la facture du fournisseur correspond. À vous, {name}, de la payer et de laisser le compte du fournisseur à jour."
+    },
+    "acc3": {
+      "title": "Corriger, jamais effacer",
+      "story": "Tout le monde passe un jour une écriture fausse, {name}. Ce qui compte, c’est la façon de la corriger : en comptabilité, rien ne s’efface."
+    },
+    "acc4": {
+      "title": "La fin de mois",
+      "story": "Le mois est terminé, {name}. Avant de le clôturer, le comptable vérifie que les comptes sont équilibrés, lit le résultat de chaque activité et prépare la déclaration de TVA."
+    },
+    "manager1": {
+      "title": "Protéger la marge",
+      "story": "Bonjour {name}. Antoine Rousseau veut une voiture neuve et demande une belle remise. Votre vendeur a proposé 8 % et attend votre accord : au-delà de 5 %, c’est le chef des ventes qui décide."
+    },
+    "manager2": {
+      "title": "Acheter une voiture d’occasion",
+      "story": "Nicolas Fabre veut vendre sa Peugeot 3008 : six ans, 78 000 km. Une bonne occasion se vend toute seule, si elle a été achetée au bon prix. Aujourd’hui, l’acheteur, c’est vous, {name}."
+    },
+    "manager3": {
+      "title": "Commander à l’usine",
+      "story": "{name}, votre stock de VN baisse. Vous allez commander une voiture pour le stock, puis suivre celle commandée il y a quelques semaines : l’usine l’a fabriquée, il ne reste qu’à l’expédier et la réceptionner."
+    },
+    "workshop1": {
+      "title": "Qualité et productivité",
+      "story": "Bonjour {name}. La Clio d’Élodie Marchand a eu sa révision des 40 000 km et le technicien a terminé. Rien ne sort de votre atelier avant votre contrôle."
+    },
+    "workshop2": {
+      "title": "Préparer une voiture d’occasion",
+      "story": "{name}, le chef des ventes vient d’acheter le Captur de Sylvie Bernard. Avant sa mise en vente, votre atelier le prépare, sur un ordre de réparation interne."
+    },
+    "workshop3": {
+      "title": "Les demandes de garantie",
+      "story": "{name}, la voiture de Camille Robin, à peine un an, avait un écran multimédia noir. Votre atelier l’a réparée sous garantie et la demande est partie chez le constructeur. Aujourd’hui, il répond."
+    },
+    "group1": {
+      "title": "Piloter le groupe",
+      "story": "Bonjour {name}. Trois sites, deux marques, quatre métiers : vous voyez tout. Aujourd’hui, un devis vous attend, le stock mérite un coup d’œil et le résultat du mois se dessine."
+    }
+  },
+  "steps": {
+    "intro1": {
+      "topBar": {
+        "title": "La barre du haut",
+        "why": "La <businessDate>date de gestion</businessDate> en haut est le jour de la concession dans le simulateur : chaque facture, rendez-vous et écriture porte cette date, qui avance d’un jour à la fois. Le sélecteur de <site>site</site> indique pour quelle concession vous travaillez : Nantes, Rennes ou Angers.",
+        "do": "Repérez la date et le site en haut de l’écran, puis cliquez sur <b>Suivant</b>."
+      },
+      "dashboard": {
+        "title": "Votre tableau de bord",
+        "why": "Chaque métier a son tableau de bord. Un vendeur voit ses prospects et ses commandes, un réceptionnaire l’atelier du jour, un comptable ce qui reste impayé. C’est le premier écran que vous ouvrez chaque matin.",
+        "do": "Ouvrez le <b>Tableau de bord</b> depuis le menu."
+      },
+      "menu": {
+        "title": "Votre menu, c’est votre métier",
+        "why": "Le menu de gauche n’affiche que ce que votre métier permet de voir et de faire. Un technicien n’ouvre pas la comptabilité ; un vendeur ne valide pas sa propre remise. Cette séparation des tâches protège l’entreprise et ses clients.",
+        "do": "Parcourez le menu de gauche, puis cliquez sur <b>Suivant</b>."
+      },
+      "account": {
+        "title": "Qui vous êtes",
+        "why": "Le DMS enregistre chaque action avec votre nom et l’heure : qui a créé le client, qui a validé la remise, qui a livré la voiture. Cette trace répond, des mois plus tard, à la question d’un client ou d’un auditeur.",
+        "do": "Repérez votre nom et votre métier en haut à droite, puis cliquez sur <b>Suivant</b>."
+      }
+    },
+    "intro2": {
+      "vnStock": {
+        "title": "Le neuf (VN)",
+        "why": "Les <vn>voitures neuves</vn> sont achetées au <oem>constructeur</oem> et payées, ou financées, dès leur arrivée. Chaque jour en stock coûte de l’argent : c’est pourquoi la liste affiche l’<stockAgeing>ancienneté en stock</stockAgeing> de chaque voiture.",
+        "do": "Ouvrez <b>Stock VN</b> et regardez les jours en stock."
+      },
+      "voStock": {
+        "title": "L’occasion (VO)",
+        "why": "La plupart des <vo>voitures d’occasion</vo> viennent des <tradeIn>reprises</tradeIn>. Chacune est unique : son prix dépend de son état et du marché. Celles achetées à des particuliers sont vendues sous le régime de la <marginVat>TVA sur marge</marginVat>.",
+        "do": "Ouvrez <b>Stock VO</b>."
+      },
+      "planner": {
+        "title": "L’atelier",
+        "why": "L’<afterSales>après-vente</afterSales> est le métier régulier : les clients reviennent pendant des années pour l’entretien et les réparations. Le planning réserve les heures des techniciens ; l’<ro>ordre de réparation</ro> enregistre les travaux, facturés en <labourTime>temps barème</labourTime>.",
+        "do": "Ouvrez le <b>Planning</b> de l’atelier."
+      },
+      "partsStock": {
+        "title": "Le magasin de pièces",
+        "why": "Le magasin de <parts>pièces</parts> fournit l’atelier, les garages du secteur et les clients au comptoir. Chaque pièce est valorisée à son <pmp>prix moyen pondéré (PMP)</pmp>, recalculé à chaque réception.",
+        "do": "Ouvrez <b>Stock</b> dans le menu Pièces."
+      },
+      "pnl": {
+        "title": "Qui gagne quoi",
+        "why": "Le résultat par activité montre la marge brute de chaque métier. Le neuf fait beaucoup de chiffre d’affaires avec une <frontEndMargin>marge</frontEndMargin> faible ; l’atelier et les pièces gagnent régulièrement. L’<absorption>absorption</absorption> mesure la part des frais fixes que l’après-vente couvre à elle seule.",
+        "do": "Ouvrez le rapport <b>Résultat par activité</b>."
+      }
+    },
+    "intro3": {
+      "order": {
+        "title": "Le bon de commande",
+        "why": "Le <orderForm>bon de commande</orderForm> est le contrat signé par le client : la voiture, le prix, la reprise, l’acompte. Ses étapes montrent où en est la vente, de la signature à la livraison.",
+        "do": "Ouvrez la commande et regardez ses étapes."
+      },
+      "behind": {
+        "title": "Dans les coulisses",
+        "why": "Quand la commande a été facturée, le DMS a émis une <invoice>facture</invoice> et passé les <journalEntry>écritures comptables</journalEntry> dans la même transaction. Le client doit le prix (un <debitCredit>débit</debitCredit> au 411), la vente est un produit, la <vat>TVA</vat> est due à l’État, et la voiture sort du stock à ce qu’elle a coûté (<costOfSale>coût de revient</costOfSale>).",
+        "do": "Lisez les écritures ci-dessous : chaque ligne est un compte au débit ou au crédit, et les deux totaux sont égaux. Puis cliquez sur <b>Suivant</b>."
+      },
+      "vehicle": {
+        "title": "La vie de la voiture",
+        "why": "L’historique d’une voiture enregistre tout ce qui lui est arrivé : entrée en stock, vente, livraison, puis ses passages à l’atelier. N’importe qui peut répondre à un client à partir de lui.",
+        "do": "Ouvrez la voiture et lisez son historique."
+      },
+      "customer": {
+        "title": "Le compte du client",
+        "why": "Les trois sites partagent une seule fiche client. Elle montre ses voitures, ses commandes et son <receivable>compte</receivable> : ce qui lui a été facturé et ce qu’il a payé.",
+        "do": "Ouvrez le client et regardez ses factures et ses règlements."
+      }
+    },
+    "sales1": {
+      "search": {
+        "title": "Chercher avant de créer",
+        "why": "Le groupe tient un seul fichier clients pour tous ses sites. Un client qui a déjà acheté à Rennes ne doit pas être recréé à Nantes : son historique, ses voitures et ses consentements seraient coupés en deux.",
+        "do": "Ouvrez <b>Clients</b> et cherchez par nom ou par téléphone."
+      },
+      "create": {
+        "title": "Créer le client",
+        "why": "Nom, téléphone, e-mail et consentements marketing sont le minimum. Choisissez particulier ou société : une société est facturée avec un délai de paiement, et le comptable suit son <receivable>compte</receivable>.",
+        "do": "Inventez un visiteur : saisissez son nom, son téléphone et ses consentements, puis enregistrez."
+      },
+      "lead": {
+        "title": "Enregistrer le prospect",
+        "why": "Un <lead>prospect</lead>, c’est une personne intéressée par une voiture. L’enregistrer avec son origine (passage, téléphone, site web) dit au chef des ventes d’où viennent les clients, et garantit que personne n’est oublié. Choisissez <vn>VN</vn> pour du neuf, <vo>VO</vo> pour de l’occasion.",
+        "do": "Créez un prospect pour ce client avec l’intérêt <b>Véhicule neuf (VN)</b>, puis enregistrez."
+      },
+      "pipeline": {
+        "title": "Votre pipeline",
+        "why": "Le <pipeline>pipeline</pipeline> montre tous les prospects ouverts par étape, du premier contact à la livraison. Votre chef des ventes le passe en revue chaque semaine : un prospect sans prochaine étape est une vente perdue.",
+        "do": "Ouvrez le <b>Pipeline</b> et retrouvez votre nouveau prospect."
+      }
+    },
+    "sales2": {
+      "openLead": {
+        "title": "Ouvrir la fiche de Claire",
+        "why": "Le <lead>prospect</lead> dit ce que Claire cherche et comment elle est venue. Vous construisez son offre à partir de lui, et il avance dans le pipeline au fil de la vente.",
+        "do": "Ouvrez la fiche prospect, puis cliquez sur <b>Nouvelle offre</b>."
+      },
+      "choose": {
+        "title": "Choisir la voiture",
+        "why": "Choisissez une voiture en stock, ou un modèle à commander à l’usine. L’offre part du <listPrice>prix catalogue</listPrice> plus les options. Une <vn>voiture neuve</vn> déjà en stock se livre plus vite.",
+        "do": "Dans l’offre, choisissez une voiture en stock qui convient à Claire (pas une voiture marquée <b>Commandé</b> ou <b>En transit</b> : elle ne peut pas être facturée avant son arrivée), ajoutez une option si vous le souhaitez, puis cliquez sur <b>Suivant</b>."
+      },
+      "tradeIn": {
+        "title": "Estimer sa Clio",
+        "why": "La <tradeIn>reprise</tradeIn> vaut sa <marketValue>valeur marché</marketValue> moins les frais de remise en état. Offrir davantage, c’est une <overAllowance>sur-reprise</overAllowance> : une remise déguisée qui ampute la marge autant qu’une baisse de prix.",
+        "do": "Cochez <b>Le client fait reprendre un véhicule</b>, choisissez sa Clio, cliquez sur <b>Cote du marché</b>, puis <b>Reprendre comme cote</b>. Saisissez votre offre, puis cliquez sur <b>Suivant</b>."
+      },
+      "save": {
+        "title": "Remise et enregistrement",
+        "why": "Claire veut un meilleur prix. Au-delà de 5 % du prix catalogue, la <discountApproval>validation du chef des ventes</discountApproval> est nécessaire ; au-delà de 10 %, celle du directeur de concession. Chaque euro de remise sort directement de la <frontEndMargin>marge véhicule</frontEndMargin>.",
+        "do": "Saisissez une remise d’environ 7 % du prix, puis cliquez sur <b>Enregistrer et demander la validation</b>."
+      },
+      "askApproval": {
+        "title": "Demander la validation",
+        "why": "Une <quote>offre</quote> n’engage rien : la voiture n’est pas bloquée pour Claire et aucun stock ne bouge. Tant qu’un responsable n’a pas validé la <discountApproval>remise</discountApproval>, l’offre ne peut pas lui être envoyée.",
+        "do": "Enregistré sans demander ? Ouvrez l’offre et cliquez sur <b>Envoyer au client</b> : avec cette remise, elle passe d’abord par votre chef des ventes."
+      },
+      "approved": {
+        "title": "Votre chef décide",
+        "why": "Le chef des ventes vérifie la marge qui reste une fois la remise et la reprise comptées. Vous ne pouvez pas valider votre propre demande : un deuxième regard protège la concession.",
+        "do": "Sollicitez votre chef des ventes avec le bouton ci-dessous. Une fois validée, l’offre part chez Claire."
+      },
+      "signs": {
+        "title": "Claire signe",
+        "why": "Sa signature transforme l’offre en <orderForm>bon de commande</orderForm>. Au même moment, la voiture est retirée de la vente (<reservation>réservée pour elle</reservation>), et sa Clio entre dans le stock VO et au <policeRegister>livre de police</policeRegister>.",
+        "do": "Sur l’offre, cliquez sur <b>Le client signe le bon de commande</b> et confirmez."
+      },
+      "invoice": {
+        "title": "Facturer la commande",
+        "why": "La <invoice>facture</invoice> est émise quand la voiture est prête. Elle passe les <journalEntry>écritures</journalEntry> : la vente, la TVA, la reprise déduite, et la sortie de stock de la voiture à son coût (<costOfSale>coût de revient</costOfSale>). Un vendeur ne facture pas : c’est votre chef qui le fait.",
+        "do": "Demandez à votre chef de facturer la commande, puis ouvrez <b>Dans les coulisses</b> pour voir les écritures."
+      },
+      "payment": {
+        "title": "Être payé",
+        "why": "Un particulier règle le solde avant de prendre la voiture. Le règlement solde le <receivable>compte</receivable> de Claire : sa facture est payée.",
+        "do": "Demandez à votre chef d’enregistrer le règlement de Claire."
+      },
+      "handOver": {
+        "title": "Livrer la voiture",
+        "why": "La livraison clôt la vente : immatriculation, kilométrage, clés. Votre <commission>commission</commission> se calcule sur la marge de la voiture et sur la <backEndMargin>marge annexe</backEndMargin> (financement et produits complémentaires).",
+        "do": "Sur la commande, saisissez l’immatriculation et le kilométrage, puis cliquez sur <b>Remettre le véhicule</b>."
+      }
+    },
+    "sales3": {
+      "openLead": {
+        "title": "Ouvrir la fiche de Thomas",
+        "why": "Thomas cherche une <vo>voiture d’occasion</vo>. Chacune est unique : partez de ce qui est en stock et de son budget.",
+        "do": "Ouvrez la fiche prospect, puis cliquez sur <b>Nouvelle offre</b>."
+      },
+      "quote": {
+        "title": "Faire une offre VO",
+        "why": "Le vieux stock coûte de l’argent chaque jour : les voitures au-delà de 60, 90 et 120 jours de stock sont signalées (<stockAgeing>ancienneté du stock</stockAgeing>). Proposez-les en premier.",
+        "do": "Choisissez une occasion en stock dans son budget, gardez une remise de 5 % au plus, et cliquez sur <b>Enregistrer et envoyer</b>."
+      },
+      "send": {
+        "title": "L’envoyer",
+        "why": "Jusqu’à 5 % de remise, vous envoyez l’offre vous-même, sans validation. Au-delà, votre chef la valide d’abord.",
+        "do": "Si l’offre n’est pas encore envoyée, ouvrez-la et cliquez sur <b>Envoyer au client</b>. Si elle attend une validation, sollicitez votre chef."
+      },
+      "signs": {
+        "title": "Thomas signe",
+        "why": "Le bon de commande réserve la voiture pour Thomas : personne d’autre ne peut la vendre.",
+        "do": "Sur l’offre, cliquez sur <b>Le client signe le bon de commande</b> et confirmez."
+      },
+      "invoice": {
+        "title": "La facturer",
+        "why": "La plupart des occasions ont été achetées à des particuliers et se vendent sous le régime de la <marginVat>TVA sur marge</marginVat> : la TVA n’est due que sur la marge du concessionnaire, et la facture ne montre pas de ligne de TVA.",
+        "do": "Demandez à votre chef de facturer la commande, puis ouvrez <b>Dans les coulisses</b> et regardez le compte de TVA."
+      },
+      "register": {
+        "title": "Le livre de police",
+        "why": "La loi impose un <policeRegister>livre de police</policeRegister> de chaque voiture d’occasion achetée et vendue, avec son vendeur et son acheteur. Le DMS le remplit à l’achat et à la vente ; la police peut le demander à tout moment.",
+        "do": "Ouvrez le <b>Livre de police</b> et retrouvez la voiture que vous avez vendue."
+      }
+    },
+    "service1": {
+      "book": {
+        "title": "Prendre le rendez-vous",
+        "why": "L’atelier vend du temps de technicien. Un <appointment>rendez-vous</appointment> réserve des heures avec un technicien, et le planning montre ainsi le taux de remplissage de chaque jour. Les travaux s’estiment en <labourTime>temps barème</labourTime>.",
+        "do": "Réservez la 308 de Sophie : choisissez un technicien, un jour et une heure, notez sa demande (révision 60 000 km, freins qui grincent) et cliquez sur <b>Réserver</b>."
+      },
+      "checkIn": {
+        "title": "Réceptionner la voiture",
+        "why": "La <checkIn>réception</checkIn> ouvre l’<ro>ordre de réparation</ro> : le kilométrage, les dégâts déjà présents et la signature du client. C’est le contrat des travaux, et il vous protège si une rayure est contestée plus tard.",
+        "do": "Saisissez le kilométrage, notez les dégâts éventuels, faites signer Sophie et cliquez sur <b>Réceptionner</b>."
+      },
+      "labour": {
+        "title": "Ajouter la main-d’œuvre",
+        "why": "La main-d’œuvre se facture en <labourTime>temps barème</labourTime> du catalogue constructeur, au <labourRate>taux horaire</labourRate> du site (95 € de l’heure pour les clients), quel que soit le temps réellement passé.",
+        "do": "Sur le premier travail, cliquez sur <b>Ajouter de la main-d’œuvre</b> et choisissez l’opération de révision."
+      },
+      "parts": {
+        "title": "Ajouter les pièces",
+        "why": "Les <parts>pièces</parts> sortent du stock vers l’ordre de réparation. Elles quittent le stock à leur <pmp>PMP</pmp> et sont vendues au prix client.",
+        "do": "Sur le premier travail, cliquez sur <b>Ajouter une pièce</b> et ajoutez le filtre à huile ou l’huile."
+      },
+      "extraJob": {
+        "title": "Les freins qui grincent",
+        "why": "Il faut des plaquettes neuves : ce sont des <additionalWork>travaux complémentaires</additionalWork>, hors rendez-vous, et rien de plus ne se fait sans l’accord du client. Chaque travail a aussi son <payer>payeur</payer> : ici, Sophie.",
+        "do": "Cliquez sur <b>Ajouter un travail</b>, décrivez les freins, cochez <b>Travaux complémentaires : accord du client requis</b> et enregistrez."
+      },
+      "approval": {
+        "title": "Sophie accepte",
+        "why": "Vous appelez Sophie avec le prix, elle est d’accord. Enregistrer son accord libère le travail pour le technicien et sort ses pièces.",
+        "do": "Sur le travail des freins, cliquez sur <b>Accepter</b>."
+      },
+      "work": {
+        "title": "Le technicien intervient",
+        "why": "Le technicien <clocking>pointe</clocking> au début et à la fin du travail. Les heures facturées rapportées aux heures pointées donnent l’<efficiency>efficacité</efficiency> de l’atelier.",
+        "do": "Sollicitez le technicien avec le bouton ci-dessous : il pointe, dépointe et termine les travaux."
+      },
+      "qc": {
+        "title": "Contrôle qualité",
+        "why": "Avant le retour du client, quelqu’un vérifie le travail : un essai routier, les freins, rien d’oublié dans la voiture. Le <qualityCheck>contrôle qualité</qualityCheck> évite les retours atelier.",
+        "do": "Dans <b>Contrôle qualité</b>, choisissez <b>Conforme — prêt</b> et cliquez sur <b>Enregistrer</b>."
+      }
+    },
+    "service2": {
+      "invoice": {
+        "title": "Facturer la réparation",
+        "why": "Le DMS émet une <invoice>facture</invoice> par <payer>payeur</payer> ; ici, seule Sophie paie. La main-d’œuvre et les pièces vont dans des comptes de produits distincts, pour que le compte de résultat montre ce que l’atelier et le magasin ont chacun gagné.",
+        "do": "Cliquez sur <b>Facturer</b>, vérifiez les lignes, puis cliquez sur <b>Émettre les factures</b>."
+      },
+      "payment": {
+        "title": "Encaisser",
+        "why": "Un particulier paie en reprenant sa voiture. Le règlement solde la facture sur le <receivable>compte</receivable> de Sophie.",
+        "do": "Enregistrez le règlement de Sophie par carte."
+      },
+      "handBack": {
+        "title": "Restituer la voiture",
+        "why": "La restitution clôt l’ordre de réparation. Prenez une minute pour expliquer les travaux et montrer les plaquettes usées.",
+        "do": "Cliquez sur <b>Restituer le véhicule</b>."
+      },
+      "history": {
+        "title": "L’historique d’entretien",
+        "why": "L’historique de la voiture inclut maintenant ce passage. La prochaine fois que Sophie appelle, n’importe qui, sur n’importe quel site, voit ce qui a été fait et quand.",
+        "do": "Ouvrez la 308 de Sophie et regardez son historique d’entretien."
+      }
+    },
+    "service3": {
+      "openRo": {
+        "title": "Ouvrir l’ordre de réparation",
+        "why": "La voiture de Julien est encore sous <warranty>garantie</warranty> constructeur : une panne dans ses premières années est réparée aux frais du constructeur, pas du client.",
+        "do": "Ouvrez l’ordre de réparation : le travail de révision y est déjà."
+      },
+      "warrantyJob": {
+        "title": "Un travail sous garantie",
+        "why": "Chaque travail a son propre <payer>payeur</payer>. Julien paie la révision ; le constructeur paie la panne d’écran au titre de la <warranty>garantie</warranty>. Un ordre de réparation, deux payeurs.",
+        "do": "Cliquez sur <b>Ajouter un travail</b>, décrivez la panne d’écran, choisissez le payeur <b>Garantie</b> et enregistrez."
+      },
+      "labour": {
+        "title": "La main-d’œuvre au taux garantie",
+        "why": "Le constructeur paie son propre <labourRate>taux horaire</labourRate> (80 € de l’heure ici), plus bas que le taux client. Le DMS le prend du payeur du travail.",
+        "do": "Sur le travail sous garantie, cliquez sur <b>Ajouter de la main-d’œuvre</b> et choisissez une opération."
+      },
+      "work": {
+        "title": "Le technicien répare",
+        "why": "Le technicien diagnostique et répare. Pour la garantie, le constructeur peut demander des preuves : le code défaut, la pièce remplacée.",
+        "do": "Sollicitez le technicien avec le bouton ci-dessous."
+      },
+      "qc": {
+        "title": "Contrôle qualité",
+        "why": "Même règle que pour tout travail : on vérifie avant le retour du client.",
+        "do": "Dans <b>Contrôle qualité</b>, choisissez <b>Conforme — prêt</b> et cliquez sur <b>Enregistrer</b>."
+      },
+      "invoice": {
+        "title": "Deux factures",
+        "why": "La facturation émet une facture à Julien pour la révision, et une au constructeur pour le travail sous garantie, avec une <warrantyClaim>demande de garantie</warrantyClaim>. La facture constructeur est une <receivable>créance</receivable>, payée sous 45 jours.",
+        "do": "Cliquez sur <b>Facturer</b>, puis sur <b>Émettre les factures</b>."
+      },
+      "claim": {
+        "title": "Suivre la demande",
+        "why": "La <warrantyClaim>demande</warrantyClaim> part chez le constructeur, qui l’accepte ou la refuse. Une demande refusée est une perte pour l’atelier : on suit donc les demandes jusqu’au paiement.",
+        "do": "Ouvrez <b>Garantie</b> et retrouvez la demande pour la voiture de Julien."
+      }
+    },
+    "tech1": {
+      "jobCard": {
+        "title": "Lire l’ordre de réparation",
+        "why": "L’<ro>ordre de réparation</ro> est votre feuille de travail : la demande du client, le travail, et l’opération choisie au catalogue avec son <labourTime>temps barème</labourTime>. Ici, plaquettes avant : 1,00 h. C’est ce que paie le client, quel que soit le temps réellement passé.",
+        "do": "Lisez l’ordre de réparation {roNumber} : la demande, le travail et son temps barème. Puis cliquez sur <b>Suivant</b>."
+      },
+      "clockOn": {
+        "title": "Pointer",
+        "why": "Le <clocking>pointage</clocking> enregistre le temps réellement passé sur chaque travail. Pointez quand vous commencez, dépointez quand vous arrêtez : le DMS fait les comptes pour vous, pour l’atelier et pour l’historique de la voiture.",
+        "do": "Ouvrez <b>Pointage</b>. Sur votre carte, choisissez le travail {roNumber} · 1, saisissez 09:00 comme heure et cliquez sur <b>Pointer</b>."
+      },
+      "clockOff": {
+        "title": "Dépointer",
+        "why": "Les plaquettes sont changées. Disons que le travail a pris 1 h 15 au lieu de l’heure du barème : le quart d’heure de plus est à la charge de l’atelier, pas du client.",
+        "do": "Sur votre carte, saisissez 10:15 comme heure et cliquez sur <b>Dépointer</b>."
+      },
+      "jobDone": {
+        "title": "Terminer le travail",
+        "why": "Un travail terminé passe au chef d’atelier pour le <qualityCheck>contrôle qualité</qualityCheck>, puis revient au réceptionnaire, qui facture et restitue la voiture.",
+        "do": "Ouvrez l’ordre de réparation {roNumber} et cliquez sur <b>Travail terminé</b> sur le travail."
+      },
+      "productivity": {
+        "title": "Votre productivité",
+        "why": "La <productivity>productivité</productivity> compare les heures pointées aux heures de présence. L’<efficiency>efficience</efficiency> compare les heures facturées aux heures pointées : 1,00 h facturée pour 1,25 h pointée, c’est 80 %. Les deux font la marge de l’atelier.",
+        "do": "Ouvrez <b>Productivité</b> et trouvez votre ligne."
+      }
+    },
+    "counter1": {
+      "create": {
+        "title": "Ouvrir une vente comptoir",
+        "why": "Le Garage des Lilas est un client professionnel : sa <priceClass>catégorie tarifaire</priceClass> lui donne une remise sur chaque pièce, et il paie en compte à 30 jours (ses <paymentTerms>conditions de paiement</paymentTerms>). Choisir le client fixe les deux.",
+        "do": "Ouvrez <b>Ventes comptoir</b> › <b>Nouvelle vente comptoir</b>, vérifiez que le Garage des Lilas est choisi, laissez la catégorie tarifaire par défaut du client et cliquez sur <b>Créer le devis</b>."
+      },
+      "addLine": {
+        "title": "L’ancienne référence",
+        "why": "Les constructeurs remplacent les références au fil du temps. Quand une référence est <supersession>remplacée</supersession>, le DMS vend la nouvelle et garde sur la ligne la référence demandée, pour que le client reconnaisse sa commande. La remise vient de la <priceClass>catégorie tarifaire</priceClass> du client.",
+        "do": "Bruno demande 2 × {oldNumber}. Saisissez cette référence avec la quantité 2 et cliquez sur <b>Ajouter une ligne</b> : la ligne affiche {newNumber}."
+      },
+      "confirm": {
+        "title": "Confirmer et réserver",
+        "why": "Confirmer transforme le devis en vente et <reservation>réserve</reservation> les pièces : elles restent en rayon, mais personne d’autre ne peut les vendre avant que Bruno les emporte.",
+        "do": "Cliquez sur <b>Confirmer et réserver</b>."
+      },
+      "invoice": {
+        "title": "Facturer en compte",
+        "why": "La <invoice>facture</invoice> va au <receivable>compte</receivable> du Garage des Lilas, payable à 30 jours. Au même moment, les pièces sortent du stock à leur <pmp>PMP</pmp> : le chiffre d’affaires d’un côté, le coût de revient de l’autre.",
+        "do": "Laissez le règlement sur <b>En compte</b> et cliquez sur <b>Émettre la facture</b>."
+      },
+      "stock": {
+        "title": "La fiche de stock",
+        "why": "La fiche de stock montre chaque mouvement d’une pièce : entrées des livraisons, sorties des ventes, toutes valorisées au <pmp>PMP</pmp>. La réservation a disparu et 2 unités sont sorties.",
+        "do": "Ouvrez la fiche de stock de {newNumber} et lisez son dernier mouvement."
+      }
+    },
+    "stock1": {
+      "levels": {
+        "title": "Régler les niveaux",
+        "why": "Le <minMax>mini</minMax> est le stock sous lequel on recommande ; le maxi, le niveau jusqu’auquel on recommande. Trop bas, les clients attendent ; trop haut, l’argent dort en rayon.",
+        "do": "Sur la fiche de stock de {partNumber}, mettez <b>Mini</b> à 4 et <b>Maxi</b> à 8, puis cliquez sur <b>Enregistrer</b>."
+      },
+      "suggest": {
+        "title": "Les propositions de commande",
+        "why": "Chaque jour, le DMS liste les pièces sous leur mini, moins ce qui est déjà en commande, et propose la quantité qui les ramène au maxi. Chaque <purchaseOrder>commande fournisseur</purchaseOrder> va à un seul fournisseur.",
+        "do": "Ouvrez <b>Achats</b> › <b>Propositions</b>, trouvez {partNumber} et cliquez sur <b>Commander cette pièce</b>."
+      },
+      "send": {
+        "title": "Envoyer la commande",
+        "why": "Un brouillon n’engage à rien. Envoyer la commande dit au fournisseur, souvent le <oem>constructeur</oem>, quoi livrer : dès lors, ses quantités comptent comme en commande.",
+        "do": "Ouvrez la commande brouillon et cliquez sur <b>Envoyer la commande</b>."
+      },
+      "receive": {
+        "title": "Réceptionner la livraison",
+        "why": "Les pièces arrivent avant la facture du fournisseur. La <goodsReceipt>réception</goodsReceipt> les met en stock et recalcule le <pmp>PMP</pmp> ; ce que nous devons est comptabilisé en <accrual>facture non parvenue</accrual>.",
+        "do": "Vérifiez la quantité reçue et cliquez sur <b>Réceptionner</b>."
+      },
+      "invoice": {
+        "title": "Rapprocher la facture du fournisseur",
+        "why": "La facture du fournisseur est comparée à la commande et à la réception : c’est le <threeWayMatch>rapprochement à trois</threeWayMatch>. Quand quantités et prix concordent, elle solde la facture non parvenue et devient une dette au <payable>compte</payable> du fournisseur, que le comptable paiera.",
+        "do": "Sur <b>Nouvelle facture fournisseur</b>, saisissez un numéro de facture, ne laissez cochée que la ligne de {partNumber} et cliquez sur <b>Enregistrer la facture</b>."
+      }
+    },
+    "stock2": {
+      "obsolete": {
+        "title": "Trouver le stock dormant",
+        "why": "Le <obsolescence>stock dormant</obsolescence>, ce sont les pièces qui ne se sont pas vendues depuis des mois. Elles immobilisent de la trésorerie, prennent de la place et perdent de la valeur à mesure que les voitures qu’elles équipent vieillissent.",
+        "do": "Lisez la liste du stock dormant : quelles pièces n’ont pas bougé, et depuis combien de temps. Puis cliquez sur <b>Suivant</b>."
+      },
+      "transfer": {
+        "title": "L’envoyer là où elle se vend",
+        "why": "Un autre site vend peut-être cette pièce chaque semaine. Un transfert l’y envoie à son <pmp>PMP</pmp> : chaque site passe son stock contre le <liaison>compte de liaison</liaison>, donc les comptes du groupe ne changent pas.",
+        "do": "Ouvrez <b>Nouveau transfert</b>, choisissez un autre site, saisissez la référence d’une pièce de la liste avec la quantité 1 et cliquez sur <b>Transfert</b>."
+      },
+      "sent": {
+        "title": "Le transfert",
+        "why": "Le transfert liste ce qui est parti et pour quelle valeur. Le stock du site qui reçoit a augmenté du même montant : rien n’a été acheté ni vendu.",
+        "do": "Lisez le transfert : pièces, quantités et valeur. Puis cliquez sur <b>Suivant</b>."
+      }
+    },
+    "acc1": {
+      "invoice": {
+        "title": "La facture",
+        "why": "Transports Ménard est une société payée à 30 jours (<paymentTerms>conditions de paiement</paymentTerms>) : sa <invoice>facture</invoice> est due 30 jours après sa date. Tant qu’elle n’est pas payée, son total reste dû.",
+        "do": "Lisez la facture : sa date, son échéance et le reste dû. Puis cliquez sur <b>Suivant</b>."
+      },
+      "entry": {
+        "title": "Son écriture comptable",
+        "why": "L’émission de la facture a passé une <journalEntry>écriture</journalEntry> : le <receivable>compte</receivable> du client (411) est débité du total, le chiffre d’affaires (706) et la <vat>TVA</vat> collectée (4457) sont crédités.",
+        "do": "Ouvrez l’écriture de la facture et vérifiez que les débits égalent les crédits."
+      },
+      "payment": {
+        "title": "Enregistrer le virement",
+        "why": "Le relevé de <bank>banque</bank> montre le virement de Transports Ménard. L’enregistrer débite la banque (512) et crédite leur compte. L’affecter à la facture <lettering>lettre</lettering> les deux : la facture est soldée.",
+        "do": "Ouvrez <b>Nouveau règlement</b> pour Transports Ménard, choisissez le mode Virement, affectez tout le montant à la facture et cliquez sur <b>Enregistrer un règlement</b>."
+      },
+      "ledger": {
+        "title": "Le compte du client",
+        "why": "Le compte du client montre chaque facture et chaque règlement de Transports Ménard. Les lignes qui se soldent portent le même code de <lettering>lettrage</lettering> ; ce qui reste non lettré, c’est ce qu’ils doivent encore.",
+        "do": "Ouvrez le compte de Transports Ménard et trouvez la facture et le règlement qui portent le même code."
+      },
+      "ageing": {
+        "title": "Qui doit quoi",
+        "why": "La <ageing>balance âgée</ageing> trie ce que doivent les clients selon l’ancienneté de leurs échéances. Elle dit qui relancer en premier.",
+        "do": "Ouvrez la balance âgée clients."
+      }
+    },
+    "acc2": {
+      "match": {
+        "title": "Une facture rapprochée",
+        "why": "Cette facture fournisseur a été comparée à sa commande et à sa réception : le <threeWayMatch>rapprochement à trois</threeWayMatch> est bon. Son enregistrement a soldé la <accrual>facture non parvenue</accrual> passée à la réception et créé la dette au compte du fournisseur.",
+        "do": "Lisez la facture : ses lignes, la valeur réceptionnée, l’écart et le total. Puis cliquez sur <b>Suivant</b>."
+      },
+      "pay": {
+        "title": "Payer le fournisseur",
+        "why": "Payer débite le <payable>compte</payable> du fournisseur (401) et crédite la <bank>banque</bank>. Le DMS lettre aussitôt la facture et le règlement.",
+        "do": "Gardez le mode Virement et cliquez sur <b>Payer</b>."
+      },
+      "ledger": {
+        "title": "Le compte du fournisseur",
+        "why": "Le compte du fournisseur montre la facture et le règlement avec le même code de <lettering>lettrage</lettering> : plus rien n’est dû sur eux.",
+        "do": "Ouvrez le compte du fournisseur et trouvez les deux lignes lettrées."
+      }
+    },
+    "acc3": {
+      "post": {
+        "title": "Passer une écriture manuelle",
+        "why": "Certaines opérations ne viennent d’aucun autre écran, comme la facture de téléphone du mois prélevée par la banque. Le comptable les saisit dans le journal des opérations diverses (<od>OD</od>). Une écriture n’est acceptée que si ses <debitCredit>débits égalent ses crédits</debitCredit>.",
+        "do": "Ouvrez <b>Nouvelle écriture (OD)</b>, libellé Facture téléphone, et passez : 626000 au débit 80,00 (activité Frais généraux), 445660 au débit 16,00 (<vat>TVA</vat> déductible), 512100 au crédit 96,00."
+      },
+      "reverse": {
+        "title": "Corriger par une extourne",
+        "why": "La facture de téléphone était déjà comptabilisée depuis la facture du fournisseur : vous l’avez passée deux fois. Une écriture passée ne se modifie ni ne se supprime. On passe son <reversal>extourne</reversal>, qui l’annule ligne à ligne et garde les deux dans les comptes.",
+        "do": "Sur votre écriture, saisissez le motif Passée deux fois et cliquez sur <b>Extourner</b>."
+      }
+    },
+    "acc4": {
+      "trialBalance": {
+        "title": "La balance",
+        "why": "La <trialBalance>balance</trialBalance> liste chaque compte avec ses débits, ses crédits et son solde. Si les totaux différaient, une écriture serait fausse ; dans le DMS ils concordent toujours, car chaque écriture est équilibrée.",
+        "do": "Ouvrez la <b>Balance</b> et comparez le total des débits au total des crédits."
+      },
+      "pnl": {
+        "title": "Le résultat par activité",
+        "why": "Le résultat par activité montre ce qu’ont gagné le neuf, l’occasion, l’atelier et les pièces. En concession, les marges de l’après-vente paient une grande part des frais fixes : c’est l’<absorption>absorption</absorption>.",
+        "do": "Ouvrez <b>États</b> › <b>Résultat par activité</b> et comparez la marge brute de chaque activité."
+      },
+      "vat": {
+        "title": "La déclaration de TVA",
+        "why": "Chaque mois, la concession reverse à l’État la <vat>TVA</vat> collectée, moins la TVA payée sur ses achats. La <vatReturn>déclaration de TVA</vatReturn> les totalise à partir des écritures.",
+        "do": "Ouvrez <b>États</b> › <b>Déclaration de TVA</b> et trouvez la TVA à payer."
+      },
+      "periods": {
+        "title": "La liste de clôture",
+        "why": "Avant de clôturer un mois, sa liste de contrôle montre ce qui reste ouvert : factures fournisseurs en attente, documents non comptabilisés, stock à compter. Chaque point restant est un chiffre qui peut encore bouger.",
+        "do": "Ouvrez <b>Périodes</b> et lisez la liste de contrôle du dernier mois."
+      },
+      "lock": {
+        "title": "Clôturer un mois",
+        "why": "Une fois la TVA déclarée et les chiffres publiés, le mois est <periodLock>clôturé</periodLock> : plus rien ne peut y être passé. Le <fec>FEC</fec>, le fichier de toutes les écritures que l’administration fiscale peut demander, correspond alors à ce qui a été déclaré.",
+        "do": "Ne clôturez pas de mois maintenant : il le serait pour tout le monde. Cliquez sur <b>Suivant</b>."
+      }
+    },
+    "manager1": {
+      "pipeline": {
+        "title": "Trouver l’affaire dans le pipeline",
+        "why": "Le <pipeline>pipeline</pipeline> montre toutes les affaires en cours du site, par étape. Votre matinée commence ici : celles qui avancent, celles qui piétinent, et celles qui vous attendent.",
+        "do": "Ouvrez <b>Pipeline</b> et trouvez la carte d’Antoine Rousseau, avec le devis {quoteNumber}."
+      },
+      "margin": {
+        "title": "Lire la marge avant de décider",
+        "why": "Une remise se prend sur la <frontEndMargin>marge véhicule</frontEndMargin>, la marge sur la voiture elle-même. Le financement et les produits complémentaires apportent une <backEndMargin>marge annexe</backEndMargin> qui peut compenser. La <commission>commission</commission> du vendeur suit aussi la marge.",
+        "do": "Ouvrez le devis {quoteNumber} et lisez la <b>Vue concession</b> : la remise, les deux marges et la commission."
+      },
+      "decide": {
+        "title": "Valider ou refuser",
+        "why": "La <discountApproval>validation des remises</discountApproval> tient la marge : au-delà de 5 % du prix catalogue le chef des ventes décide, au-delà de 10 % le directeur. Validé, le devis part chez le client ; refusé, il revient au vendeur en brouillon.",
+        "do": "Sous <b>Validation de remise</b>, cliquez sur <b>Valider</b>, ou sur <b>Refuser</b> avec un motif utile au vendeur."
+      }
+    },
+    "manager2": {
+      "buy": {
+        "title": "Acheter au bon prix",
+        "why": "La marge d’une occasion se fait à l’achat. La <marketValue>cote du marché</marketValue> dit ce que vaut la voiture aujourd’hui. Achetée à un particulier, elle sera revendue sous le régime de la <marginVat>TVA sur marge</marginVat>, et elle entre au <policeRegister>livre de police</policeRegister>.",
+        "do": "Ouvrez le formulaire d’achat : Nicolas Fabre et sa 3008 sont déjà saisis. Cliquez sur <b>Cote du marché</b>, puis sur <b>Reprendre comme prix d’achat</b>, et cliquez sur <b>Enregistrer l’achat</b>."
+      },
+      "cost": {
+        "title": "Ajouter les frais de préparation",
+        "why": "Avant sa mise en vente, la voiture reçoit deux pneus neufs et un nettoyage complet. Cette <reconditioning>préparation</reconditioning> s’ajoute à la valeur de la voiture en stock, ce n’est pas une charge : elle ne sort de la marge qu’à la vente.",
+        "do": "Sur la fiche de la voiture, dans le formulaire des frais, gardez <b>Préparation</b>, saisissez « Pneus et nettoyage » et 450 €, choisissez un fournisseur et cliquez sur <b>Ajouter un frais</b>."
+      },
+      "onSale": {
+        "title": "La mettre en vente",
+        "why": "Chaque jour de stock coûte : la voiture immobilise de l’argent et perd de la valeur. Le DMS compte son <stockAgeing>ancienneté en stock</stockAgeing> et alerte à 60, 90 et 120 jours. Le prix affiché doit laisser une marge sur le prix d’achat plus les frais.",
+        "do": "Saisissez un prix affiché, par exemple le prix de vente du marché, et cliquez sur <b>Mettre en vente</b>."
+      },
+      "register": {
+        "title": "Vérifier le livre de police",
+        "why": "Le <policeRegister>livre de police</policeRegister> est une obligation légale : chaque occasion achetée y figure avec son vendeur, puis avec son acheteur à la vente. Le DMS le tient au fil de l’eau.",
+        "do": "Ouvrez <b>Livre de police</b> et trouvez la 3008 achetée à Nicolas Fabre."
+      }
+    },
+    "manager3": {
+      "order": {
+        "title": "Commander une voiture pour le stock",
+        "why": "Les voitures neuves viennent du <oem>constructeur</oem>. Une <factoryOrder>commande usine</factoryOrder> pour le stock permet au showroom de vendre la voiture avant son arrivée. Rien n’est encore comptabilisé : la voiture appartient au concessionnaire à son arrivée.",
+        "do": "Ouvrez <b>Stock VN</b>, puis <b>Commande pour stock</b>. Choisissez une version et cliquez sur <b>Passer la commande usine</b>."
+      },
+      "portal": {
+        "title": "La suivre chez le constructeur",
+        "why": "Le portail du <oem>constructeur</oem> montre où en est chaque commande : reçue, planifiée, en fabrication, terminée, expédiée. Celle que vous venez de passer démarre à peine ; la commande {foNumber}, passée il y a plusieurs semaines, est terminée.",
+        "do": "Ouvrez <b>Portail constructeur</b> et trouvez la commande {foNumber}."
+      },
+      "ship": {
+        "title": "Expédier la voiture",
+        "why": "Dans la réalité, c’est le constructeur qui expédie ; ici, vous jouez son rôle. Une fois expédiée, la voiture apparaît en transit dans votre stock, et le showroom peut promettre une date.",
+        "do": "Sur la commande {foNumber}, cliquez sur <b>Expédier</b>."
+      },
+      "receive": {
+        "title": "La réceptionner en stock",
+        "why": "À l’arrivée, la facture du constructeur est comptabilisée et la voiture entre en stock à son coût. Son <stockAgeing>ancienneté en stock</stockAgeing> démarre aujourd’hui : un <vn>VN</vn> en stock coûte du financement chaque jour d’attente.",
+        "do": "Ouvrez la fiche de la voiture et cliquez sur <b>Entrer en stock</b>, puis ouvrez <b>Dans les coulisses</b>."
+      }
+    },
+    "workshop1": {
+      "qc": {
+        "title": "Faire le contrôle qualité",
+        "why": "Le <qualityCheck>contrôle qualité</qualityCheck> est le dernier regard avant de rendre la voiture : le travail est fait, rien n’est oublié dans l’habitacle, l’essai routier est bon. Une voiture qui revient pour la même panne coûte deux fois : le travail à refaire, et la confiance du client.",
+        "do": "Ouvrez l’ordre de réparation {roNumber}. Sous <b>Contrôle qualité</b>, gardez <b>Conforme — prêt</b> et cliquez sur <b>Enregistrer</b>."
+      },
+      "productivity": {
+        "title": "Lire les chiffres de l’atelier",
+        "why": "La <productivity>productivité</productivity> est la part des heures payées que les techniciens pointent sur des travaux. L’<efficiency>efficience</efficiency> compare les heures facturées aux heures pointées. Productivité faible : pas assez de travail, ou du temps perdu. Efficience faible : les travaux prennent plus que leur temps barème.",
+        "do": "Ouvrez <b>Productivité</b> et comparez les techniciens."
+      },
+      "rates": {
+        "title": "Le barème de main-d’œuvre",
+        "why": "Chaque opération a son <labourTime>temps barème</labourTime>, et chaque payeur son <labourRate>taux horaire</labourRate> : 95 €/h pour les clients, le taux du constructeur pour la garantie, 60 €/h pour l’interne. Ensemble, ils font ce que gagne l’atelier.",
+        "do": "Ouvrez <b>Barème main-d’œuvre</b> : regardez les opérations, leurs temps et les taux de chaque site."
+      }
+    },
+    "workshop2": {
+      "checkIn": {
+        "title": "Ouvrir un OR interne",
+        "why": "Un <internalRo>OR interne</internalRo> est un travail que la concession commande à son propre atelier : ici, préparer une occasion pour la vente. Personne ne signe, personne ne paie au comptoir.",
+        "do": "Ouvrez l’OR interne du Captur {plate}, gardez la demande et cliquez sur <b>Ouvrir l’OR</b>."
+      },
+      "labour": {
+        "title": "Ajouter le travail",
+        "why": "Le travail interne est facturé au <labourRate>taux horaire</labourRate> interne, 60 €/h : l’atelier le gagne, et le coût de la voiture augmente d’autant.",
+        "do": "Dans le travail 1, ajoutez l’opération OIL-SVC et cliquez sur <b>Ajouter de la main-d’œuvre</b>."
+      },
+      "work": {
+        "title": "Le technicien fait le travail",
+        "why": "Le technicien pointe son temps et termine le travail, comme sur une voiture client. Le <clocking>pointage</clocking> compte dans la productivité de l’atelier, quel que soit le payeur.",
+        "do": "Demandez au technicien, ou faites-le vous-même à sa place."
+      },
+      "qc": {
+        "title": "Contrôler le travail",
+        "why": "Le même <qualityCheck>contrôle qualité</qualityCheck> que pour un client : le prochain propriétaire roulera avec cette voiture.",
+        "do": "Sous <b>Contrôle qualité</b>, gardez <b>Conforme — prêt</b> et cliquez sur <b>Enregistrer</b>."
+      },
+      "invoice": {
+        "title": "Le facturer au service VO",
+        "why": "Aucune facture ne part chez un client : le DMS passe une <journalEntry>écriture</journalEntry> entre services et ajoute le coût à la valeur de la voiture, comme <reconditioning>préparation</reconditioning>. L’atelier montre son chiffre d’affaires, l’occasion son vrai coût.",
+        "do": "Cliquez sur <b>Émettre les factures</b>, puis ouvrez <b>Dans les coulisses</b>."
+      }
+    },
+    "workshop3": {
+      "claims": {
+        "title": "Suivre les demandes",
+        "why": "Une <warrantyClaim>demande de garantie</warrantyClaim> est la facture au constructeur pour une réparation sous <warranty>garantie</warranty>. Tant qu’il ne l’a pas acceptée, c’est de l’argent que l’atelier n’a pas reçu.",
+        "do": "Ouvrez <b>Garantie</b> et trouvez la demande {claimNumber}."
+      },
+      "decide": {
+        "title": "Enregistrer la décision du constructeur",
+        "why": "Le constructeur vérifie chaque demande : la panne, l’opération, le temps. Acceptée, il paie à son taux garantie. Rejetée, le DMS annule la demande par un avoir, et la réparation devient un coût pour l’atelier.",
+        "do": "Sur la demande {claimNumber}, cliquez sur <b>Accepter</b>, ou sur <b>Rejeter</b> pour voir l’avoir."
+      },
+      "paid": {
+        "title": "Être payé",
+        "why": "Le constructeur paie les demandes acceptées selon ses <paymentTerms>conditions de paiement</paymentTerms>, 45 jours ici, en un seul règlement pour plusieurs demandes. Enregistrer ce règlement solde le compte du constructeur.",
+        "do": "Regardez le formulaire <b>Paiement constructeur</b> sous les demandes, puis cliquez sur <b>Suivant</b>."
+      }
+    },
+    "group1": {
+      "dashboard": {
+        "title": "Votre tableau de bord",
+        "why": "Votre tableau de bord résume le groupe : ventes, marges, stock et atelier. La <frontEndMargin>marge véhicule</frontEndMargin> et la <backEndMargin>marge annexe</backEndMargin> disent si le showroom gagne de l’argent, pas seulement s’il vend des voitures.",
+        "do": "Ouvrez <b>Tableau de bord</b> et lisez les chiffres du groupe."
+      },
+      "approve": {
+        "title": "La remise que vous seul pouvez valider",
+        "why": "Au-delà de 10 %, la <discountApproval>validation de la remise</discountApproval> vous revient. Isabelle Perrin compare avec un concurrent : l’affaire vaut-elle la marge qu’elle coûte ? La vue concession vous le dit.",
+        "do": "Ouvrez le devis {quoteNumber}, lisez la <b>Vue concession</b>, puis cliquez sur <b>Valider</b> ou <b>Refuser</b>."
+      },
+      "stock": {
+        "title": "Valeur et ancienneté du stock",
+        "why": "Chaque voiture en stock, c’est de l’argent immobilisé, souvent financé par la banque du constructeur. Les <vn>VN</vn> et les <vo>VO</vo> au-delà de 90 jours d’<stockAgeing>ancienneté en stock</stockAgeing> doivent partir, même avec moins de marge.",
+        "do": "Ouvrez <b>États</b>, puis <b>Valeur du stock</b>."
+      },
+      "pnl": {
+        "title": "Le résultat par activité",
+        "why": "Le résultat par activité montre qui gagne quoi. Les voitures font le chiffre d’affaires ; l’<afterSales>après-vente</afterSales> apporte une marge régulière. L’<absorption>absorption</absorption> mesure la part des frais fixes que cette marge couvre.",
+        "do": "Ouvrez <b>États</b>, puis <b>Résultat par activité</b>."
+      }
+    }
+  },
+  "quiz": {
+    "intro1": {
+      "date": {
+        "question": "Qu’est-ce que la date de gestion en haut de l’écran ?",
+        "a": "La date du jour sur votre ordinateur",
+        "b": "Le jour de la concession dans le simulateur : chaque document porte cette date",
+        "c": "La date de la dernière facture",
+        "explain": "Le simulateur a sa propre horloge. Factures, rendez-vous et écritures prennent la date de gestion, qui avance d’un jour à la fois."
+      },
+      "menu": {
+        "question": "Pourquoi ne voyez-vous pas tous les écrans dans le menu ?",
+        "a": "Les autres écrans sont encore en construction",
+        "b": "Vous les débloquez en terminant des missions",
+        "c": "Chaque métier ne voit que ce dont il a besoin : c’est la séparation des tâches",
+        "explain": "Les accès suivent le métier. Un vendeur ne peut pas valider sa propre remise ni passer une écriture comptable."
+      },
+      "sites": {
+        "question": "Le groupe a trois sites. Que partagent-ils ?",
+        "a": "Un seul fichier clients : un client est connu sur tous les sites",
+        "b": "Un seul stock de voitures, que n’importe quel site peut vendre",
+        "c": "Rien : chaque site est une société distincte",
+        "explain": "Les clients sont communs au groupe. Les voitures en stock appartiennent à un site, et chaque site a sa propre série de factures."
+      }
+    },
+    "intro2": {
+      "steady": {
+        "question": "Quel métier apporte des revenus réguliers année après année ?",
+        "a": "La vente de voitures neuves",
+        "b": "La vente de voitures d’occasion",
+        "c": "L’après-vente : l’atelier et les pièces",
+        "explain": "Les ventes de voitures suivent le marché ; les clients de l’après-vente reviennent pendant des années. D’où l’importance de l’<absorption>absorption</absorption>."
+      },
+      "vo": {
+        "question": "D’où viennent la plupart des voitures d’occasion ?",
+        "a": "Des reprises de clients qui achètent une voiture",
+        "b": "Du constructeur",
+        "c": "Du stock neuf d’autres concessions",
+        "explain": "La plupart des <vo>occasions</vo> sont des <tradeIn>reprises</tradeIn> ; les autres viennent des enchères et de particuliers."
+      },
+      "pmp": {
+        "question": "Qu’est-ce que le PMP d’une pièce ?",
+        "a": "Le prix catalogue du constructeur",
+        "b": "Son prix moyen pondéré, recalculé à chaque réception",
+        "c": "Le prix pour les clients professionnels",
+        "explain": "Le <pmp>PMP</pmp> fait la moyenne de ce qu’ont coûté les pièces en stock. Le stock et le coût des ventes sont valorisés avec lui."
+      }
+    },
+    "intro3": {
+      "effects": {
+        "question": "Quand une commande est facturée, que change le DMS ?",
+        "a": "Seulement la facture : le comptable passe les écritures plus tard",
+        "b": "Tout à la fois : la facture, les écritures, le stock de la voiture et le compte du client",
+        "c": "Le stock, en fin de mois",
+        "explain": "Chaque action porte tous ses effets dans une seule transaction. Si une partie échoue, rien n’est enregistré."
+      },
+      "debit": {
+        "question": "Quel compte est débité quand un client est facturé ?",
+        "a": "Le compte du client (411) : il doit l’argent",
+        "b": "La banque (512)",
+        "c": "Les ventes (707)",
+        "explain": "Le client doit le prix : le 411 est débité ; les ventes et la TVA sont créditées. L’argent n’arrive au 512 qu’au règlement."
+      },
+      "cost": {
+        "question": "Qu’est-ce que le coût de revient d’une voiture vendue ?",
+        "a": "Son prix de vente",
+        "b": "La remise accordée",
+        "c": "Ce que la voiture a coûté au concessionnaire, sorti du stock à la vente",
+        "explain": "À la facturation, la valeur de stock de la voiture quitte le 37x et devient un coût (603x). Prix moins coût, c’est la marge."
+      }
+    },
+    "sales1": {
+      "search": {
+        "question": "Pourquoi chercher avant de créer un client ?",
+        "a": "Tous les sites partagent un fichier : un doublon coupe l’historique du client",
+        "b": "Le DMS facture chaque client créé",
+        "c": "Seuls les responsables peuvent créer des clients",
+        "explain": "Un client qui a acheté à Rennes est la même personne à Nantes. Une seule fiche garde ensemble ses voitures, ses commandes et ses consentements."
+      },
+      "lead": {
+        "question": "Qu’est-ce qu’un prospect ?",
+        "a": "Une commande signée",
+        "b": "Une personne intéressée par une voiture, enregistrée avec son origine",
+        "c": "Une voiture réservée pour un client",
+        "explain": "Un <lead>prospect</lead> est une opportunité. Son origine dit au chef des ventes quels canaux amènent des clients."
+      },
+      "shared": {
+        "question": "Un collègue de Rennes ouvre le client que vous avez créé. Que voit-il ?",
+        "a": "Rien : les clients appartiennent à un site",
+        "b": "Seulement le nom du client",
+        "c": "Le même client, avec ses voitures et son historique",
+        "explain": "Les clients sont communs au groupe. Les voitures en stock, elles, appartiennent à un site."
+      }
+    },
+    "sales2": {
+      "approval": {
+        "question": "Vous accordez 7 % sur le prix catalogue. Qui doit valider ?",
+        "a": "Personne : jusqu’à 10 %, c’est permis",
+        "b": "Le chef des ventes",
+        "c": "Le directeur de concession",
+        "explain": "Au-delà de 5 %, le chef des ventes valide ; au-delà de 10 %, le directeur de concession. La sur-reprise compte aussi comme remise."
+      },
+      "overAllowance": {
+        "question": "Vous offrez 1 000 € de plus que la valeur marché de la reprise. Qu’est-ce que c’est ?",
+        "a": "Une bonne affaire pour la concession",
+        "b": "Un coût que le constructeur rembourse",
+        "c": "Une remise déguisée : elle ampute la marge comme une baisse de prix",
+        "explain": "La concession revendra la voiture à peu près à sa valeur marché. Chaque euro payé au-delà sort de la marge."
+      },
+      "signature": {
+        "question": "Que se passe-t-il quand le client signe la commande ?",
+        "a": "La voiture lui est réservée et la reprise entre dans le stock VO",
+        "b": "La facture est émise",
+        "c": "Rien jusqu’à la livraison",
+        "explain": "La signature crée le bon de commande : la voiture est retirée de la vente, et la reprise entre dans le stock VO et au livre de police. La facture vient plus tard."
+      },
+      "commission": {
+        "question": "Sur quoi se calcule votre commission ?",
+        "a": "Sur le prix catalogue de la voiture",
+        "b": "Sur la marge de la voiture, plus le financement et les produits complémentaires",
+        "c": "Sur le nombre d’offres envoyées",
+        "explain": "La commission récompense la marge, pas le volume : 10 % de la marge véhicule, plus une part de la marge annexe."
+      }
+    },
+    "sales3": {
+      "marginVat": {
+        "question": "Une voiture achetée à un particulier est revendue. La TVA est due sur…",
+        "a": "La seule marge du concessionnaire",
+        "b": "Le prix de vente total",
+        "c": "Rien : les occasions ne supportent pas de TVA",
+        "explain": "Sous le régime de la <marginVat>TVA sur marge</marginVat>, la TVA est due sur le prix de vente moins le prix d’achat, et la facture ne montre pas de TVA."
+      },
+      "register": {
+        "question": "Qu’est-ce que le livre de police ?",
+        "a": "La liste des clients qui n’ont pas payé",
+        "b": "Le registre des amendes de stationnement",
+        "c": "Un registre légal de chaque voiture d’occasion achetée et vendue",
+        "explain": "Chaque occasion achetée puis vendue y est inscrite avec son vendeur et son acheteur. Le DMS le remplit à l’achat et à la vente."
+      },
+      "ageing": {
+        "question": "Pourquoi pousser les voitures en stock depuis 90 jours ?",
+        "a": "Le constructeur les reprend après 120 jours",
+        "b": "Chaque jour en stock coûte de l’argent, et la voiture perd de la valeur",
+        "c": "Elles ne peuvent plus être immatriculées",
+        "explain": "Le stock est financé, et les voitures perdent de la valeur avec le temps. Les alertes à 60, 90 et 120 jours aident à vendre les plus anciennes d’abord."
+      }
+    },
+    "service1": {
+      "checkIn": {
+        "question": "Pourquoi noter les dégâts à la réception ?",
+        "a": "Pour les facturer au client",
+        "b": "Le constructeur l’exige pour la garantie",
+        "c": "Pour prouver ce qui était déjà là si une rayure est contestée",
+        "explain": "Le procès-verbal de réception, signé par le client, protège les deux parties."
+      },
+      "labourTime": {
+        "question": "Une révision a un temps barème de 1,0 h. Le technicien met 1,5 h. Que facture-t-on ?",
+        "a": "1,0 h : le temps barème",
+        "b": "1,5 h : le temps réellement passé",
+        "c": "Rien de plus : les révisions sont au forfait",
+        "explain": "Le client paie le <labourTime>temps barème</labourTime>. Mettre plus longtemps baisse l’efficacité de l’atelier, pas la facture du client."
+      },
+      "approval": {
+        "question": "Le technicien trouve des plaquettes usées. Que faites-vous ?",
+        "a": "Les remplacer : c’est une question de sécurité",
+        "b": "Ajouter un travail en attente d’accord et appeler le client",
+        "c": "Le noter pour la prochaine révision",
+        "explain": "Pas de travaux complémentaires sans l’accord du client. Une fois qu’il accepte, le travail est libéré et ses pièces sont sorties."
+      }
+    },
+    "service2": {
+      "revenue": {
+        "question": "Pourquoi la main-d’œuvre et les pièces vont-elles dans des comptes de produits distincts ?",
+        "a": "Leurs taux de TVA diffèrent",
+        "b": "Pour que le compte de résultat montre ce que l’atelier et le magasin ont chacun gagné",
+        "c": "La loi impose deux factures",
+        "explain": "Les produits de main-d’œuvre (706100) reviennent à l’atelier, ceux des pièces (707300) au magasin. Chacun est mesuré sur sa propre marge."
+      },
+      "partsCost": {
+        "question": "À quel coût les pièces sortent-elles du stock ?",
+        "a": "À leur PMP",
+        "b": "À leur prix de vente",
+        "c": "Au dernier prix d’achat",
+        "explain": "Le stock et le coût des ventes utilisent le <pmp>prix moyen pondéré</pmp> : la marge pièces est le prix de vente moins le PMP."
+      },
+      "history": {
+        "question": "L’an prochain, Sophie appelle le site de Rennes. Que peut-on y voir ?",
+        "a": "Rien : la voiture a été entretenue à Nantes",
+        "b": "Seulement la facture",
+        "c": "Tout l’historique d’entretien de la voiture",
+        "explain": "Les voitures des clients sont visibles de tous les sites, avec leur historique."
+      }
+    },
+    "service3": {
+      "payer": {
+        "question": "Un ordre de réparation contient une révision et une réparation sous garantie. Combien de payeurs ?",
+        "a": "Deux : Julien pour la révision, le constructeur pour la garantie",
+        "b": "Un : le client paie tout et se fait rembourser ensuite",
+        "c": "Un : le constructeur paie tout",
+        "explain": "Chaque travail a son propre payeur, et le DMS émet une facture par payeur."
+      },
+      "rate": {
+        "question": "Quel taux horaire le constructeur paie-t-il pour la garantie ?",
+        "a": "Le taux client",
+        "b": "Rien : la garantie est gratuite",
+        "c": "Son propre taux garantie, en général plus bas",
+        "explain": "Chaque marque fixe son taux garantie : ici 80 € de l’heure, contre 95 € pour les clients."
+      },
+      "claim": {
+        "question": "Que devient la facture adressée au constructeur ?",
+        "a": "Le client la paie si la demande est refusée",
+        "b": "Elle devient une demande de garantie, que le constructeur accepte ou refuse",
+        "c": "Elle est annulée en fin de mois",
+        "explain": "La demande est suivie jusqu’au paiement du constructeur, en général sous 45 jours. Un refus est une perte pour l’atelier."
+      }
+    },
+    "tech1": {
+      "clocking": {
+        "question": "Pourquoi pointer et dépointer chaque travail ?",
+        "a": "Pour que la paie règle les heures supplémentaires",
+        "b": "Pour que le DMS connaisse le temps réellement passé sur chaque travail et le compare au temps facturé",
+        "c": "Parce que le client paie le temps pointé",
+        "explain": "Le client paie le temps barème ; le pointage mesure le temps réel. L’écart entre les deux, c’est l’efficience de l’atelier."
+      },
+      "billed": {
+        "question": "Que paie le client pour la main-d’œuvre ?",
+        "a": "Le temps barème de l’opération, au taux horaire",
+        "b": "Le temps pointé par le technicien",
+        "c": "Un forfait par passage",
+        "explain": "Le catalogue fixe un temps barème par opération. Le client le paie au taux du payeur du travail (95 €/h pour un client), quel que soit le temps réellement passé."
+      },
+      "efficiency": {
+        "question": "Vous avez pointé 1,25 h sur un travail facturé 1,00 h. Votre efficience est de…",
+        "a": "125 %",
+        "b": "100 %",
+        "c": "80 %",
+        "explain": "Efficience = heures facturées ÷ heures pointées = 1,00 ÷ 1,25 = 80 %. Au-dessus de 100 %, le technicien bat les temps barème."
+      }
+    },
+    "counter1": {
+      "price": {
+        "question": "Pourquoi le Garage des Lilas paie-t-il la même pièce moins cher qu’un particulier ?",
+        "a": "Le magasinier négocie chaque vente",
+        "b": "Sa catégorie tarifaire professionnelle obtient la remise que la matrice donne au code remise de la pièce",
+        "c": "Les sociétés ne paient pas de TVA",
+        "explain": "La matrice de remises croise le code remise de chaque pièce avec la catégorie tarifaire du client. Personne ne négocie : tous les professionnels paient le même prix."
+      },
+      "supersession": {
+        "question": "Un client donne une ancienne référence. Que vend le DMS ?",
+        "a": "La nouvelle référence, et la ligne garde celle demandée",
+        "b": "Rien : l’ancienne référence est refusée",
+        "c": "L’ancienne pièce, prise sur un autre site",
+        "explain": "Une référence remplacée renvoie vers la pièce qui la remplace. La ligne montre les deux, pour que le client reconnaisse sa demande."
+      },
+      "confirm": {
+        "question": "Que fait la confirmation de la vente ?",
+        "a": "Elle émet la facture",
+        "b": "Elle réserve les pièces pour que personne d’autre ne les vende",
+        "c": "Elle commande les pièces au fournisseur",
+        "explain": "Les pièces restent en rayon, mais personne d’autre ne peut les vendre. La facture vient quand le client les emporte."
+      },
+      "cost": {
+        "question": "À quel coût les pièces sortent-elles du stock ?",
+        "a": "Au dernier prix d’achat",
+        "b": "Au prix de vente moins la remise",
+        "c": "Au PMP",
+        "explain": "Le stock est valorisé au prix moyen pondéré (PMP). Le coût de revient est le PMP fois la quantité ; la marge, c’est le chiffre d’affaires moins ce coût."
+      }
+    },
+    "stock1": {
+      "min": {
+        "question": "Qu’est-ce que le stock mini ?",
+        "a": "Le stock sous lequel le DMS propose de recommander",
+        "b": "La plus petite commande qu’accepte le fournisseur",
+        "c": "Le stock réservé à l’atelier",
+        "explain": "Sous le mini, la pièce apparaît dans les propositions, avec la quantité qui la ramène au maxi."
+      },
+      "receipt": {
+        "question": "Les pièces arrivent avant la facture. Que comptabilise la réception ?",
+        "a": "Rien avant la facture",
+        "b": "Le stock de pièces (373000) contre les factures non parvenues (408100)",
+        "c": "Le paiement du fournisseur",
+        "explain": "L’inventaire est permanent : le stock augmente dès que les pièces sont en rayon. La dette attend au 408100 l’arrivée de la facture du fournisseur."
+      },
+      "pmp": {
+        "question": "Après la réception, le PMP de la pièce…",
+        "a": "devient le nouveau prix d’achat",
+        "b": "ne change pas",
+        "c": "est la moyenne du stock détenu et des unités reçues, pondérée par les quantités",
+        "explain": "PMP = (valeur détenue + valeur reçue) ÷ (unités détenues + unités reçues). Une livraison plus chère le fait bouger un peu, pas complètement."
+      },
+      "match": {
+        "question": "Qu’est-ce que le rapprochement à trois ?",
+        "a": "La commande, la réception et la facture du fournisseur concordent en quantités et en prix",
+        "b": "Trois personnes signent la facture",
+        "c": "Le fournisseur envoie trois exemplaires",
+        "explain": "On paie ce qu’on a commandé, au prix convenu, pour ce qu’on a reçu. Un écart au-delà de la tolérance attend la décision du chef magasin."
+      }
+    },
+    "stock2": {
+      "cost": {
+        "question": "Pourquoi le stock dormant coûte-t-il de l’argent ?",
+        "a": "Il immobilise de la trésorerie, prend de la place et perd de la valeur",
+        "b": "Les fournisseurs le facturent",
+        "c": "Il est taxé chaque année",
+        "explain": "Chaque pièce en rayon a été payée. Si elle ne se vend jamais, l’argent est perdu ; plus vite elle part, moins elle coûte."
+      },
+      "liaison": {
+        "question": "Comment comptabilise-t-on un transfert entre deux sites ?",
+        "a": "Comme une vente avec TVA à l’autre site",
+        "b": "Chaque site passe son stock contre le compte de liaison 181000, qui s’annule pour le groupe",
+        "c": "On ne le comptabilise pas",
+        "explain": "Les sites forment une seule société : un transfert n’est pas une vente. Le compte de liaison s’équilibre à l’échelle du groupe."
+      },
+      "value": {
+        "question": "À quelle valeur la pièce entre-t-elle sur l’autre site ?",
+        "a": "À son prix de vente",
+        "b": "Au PMP du site qui la reçoit",
+        "c": "Au PMP du site qui l’envoie",
+        "explain": "La pièce garde sa valeur : elle sort au PMP du site d’origine et entre à cette valeur, qui rejoint ensuite le PMP du site de destination."
+      }
+    },
+    "acc1": {
+      "due": {
+        "question": "Transports Ménard paie à 30 jours. Quand sa facture est-elle due ?",
+        "a": "À l’enlèvement des utilitaires",
+        "b": "30 jours après la date de la facture",
+        "c": "En fin de mois",
+        "explain": "Les conditions de paiement courent à partir de la date de la facture. Les particuliers paient à l’enlèvement ; les sociétés en compte paient plus tard, et la balance âgée les suit."
+      },
+      "receivable": {
+        "question": "Avant le règlement, où se trouve le montant dû ?",
+        "a": "Au 411000, le compte du client",
+        "b": "Au 512100, la banque",
+        "c": "Au 706100, le chiffre d’affaires main-d’œuvre",
+        "explain": "La facture débite le compte du client du total TTC. Le règlement le crédite et le ramène à zéro."
+      },
+      "lettering": {
+        "question": "À quoi sert le lettrage ?",
+        "a": "À imprimer une lettre de relance",
+        "b": "À supprimer la facture payée",
+        "c": "À associer la facture au règlement qui la solde",
+        "explain": "Les lignes lettrées s’annulent. Ce qui reste non lettré au compte d’un client, c’est exactement ce qu’il doit encore."
+      }
+    },
+    "acc2": {
+      "accrual": {
+        "question": "Quand la facture du fournisseur est enregistrée, quel compte solde-t-elle ?",
+        "a": "Le 408100, factures non parvenues, passé à la réception",
+        "b": "Le 373000, stock de pièces",
+        "c": "Le 512100, la banque",
+        "explain": "La réception a comptabilisé la dette au 408100 avant la facture. La facture la transfère au compte du fournisseur, le 401."
+      },
+      "balance": {
+        "question": "Après le règlement, que montre le compte du fournisseur pour cette facture ?",
+        "a": "Le total de la facture, toujours dû",
+        "b": "Plus rien de dû : la facture et le règlement sont lettrés",
+        "c": "Le double du total",
+        "explain": "Le règlement débite le 401 du montant que la facture avait crédité. Lettrés ensemble, ils s’annulent."
+      },
+      "match": {
+        "question": "Pourquoi ne payer que les factures rapprochées ?",
+        "a": "Le DMS ne peut pas payer les autres",
+        "b": "Les fournisseurs le préfèrent",
+        "c": "Commande, réception et facture concordent : on paie ce qu’on a commandé et reçu, au prix convenu",
+        "explain": "Une facture dont l’écart dépasse la tolérance attend la décision du chef magasin avant que quiconque la paie."
+      }
+    },
+    "acc3": {
+      "balance": {
+        "question": "Quand une écriture peut-elle être passée ?",
+        "a": "Quand ses débits égalent ses crédits",
+        "b": "Quand elle nomme un client",
+        "c": "Quand un responsable l’approuve",
+        "explain": "La partie double : tout montant débité quelque part est crédité ailleurs. Le DMS et la base de données refusent tous deux une écriture déséquilibrée."
+      },
+      "mistake": {
+        "question": "Vous avez passé une écriture fausse. Que faites-vous ?",
+        "a": "Je la supprime",
+        "b": "Je modifie ses montants",
+        "c": "Je passe son extourne, puis la bonne écriture",
+        "explain": "Les comptes gardent l’erreur et sa correction. Chacun peut voir ce qui s’est passé, quand, et qui l’a fait."
+      },
+      "why": {
+        "question": "Pourquoi une écriture passée ne peut-elle jamais être supprimée ?",
+        "a": "Pour gagner de la place",
+        "b": "Pour que chaque chiffre des comptes soit traçable, par les commissaires aux comptes et l’administration fiscale",
+        "c": "Parce que la banque en garde une copie",
+        "explain": "La piste d’audit est une obligation légale : le FEC remis à l’administration fiscale montre chaque écriture, corrections comprises."
+      }
+    },
+    "acc4": {
+      "trial": {
+        "question": "La balance est équilibrée quand…",
+        "a": "chaque compte a un solde nul",
+        "b": "le total des débits égale le total des crédits",
+        "c": "le chiffre d’affaires dépasse les charges",
+        "explain": "Chaque écriture est équilibrée, donc la somme des débits égale toujours celle des crédits. Un écart trahirait une écriture fausse."
+      },
+      "vat": {
+        "question": "La TVA à payer pour le mois, c’est…",
+        "a": "la TVA collectée moins la TVA déductible",
+        "b": "20 % du chiffre d’affaires",
+        "c": "la TVA sur les encaissements",
+        "explain": "La concession collecte la TVA sur ses ventes et paie la TVA sur ses achats. Elle reverse la différence à l’État."
+      },
+      "lock": {
+        "question": "Pourquoi clôturer un mois ?",
+        "a": "Pour empêcher les utilisateurs de se connecter",
+        "b": "Pour supprimer les brouillons du mois",
+        "c": "Pour que plus rien n’y soit passé : les comptes restent tels que déclarés",
+        "explain": "Un mois clôturé ne se rouvre qu’à titre exceptionnel, avec un motif enregistré dans le journal d’audit."
+      }
+    },
+    "manager1": {
+      "level": {
+        "question": "Un vendeur propose 12 % de remise sur le prix catalogue. Qui doit valider ?",
+        "a": "Personne : le vendeur décide",
+        "b": "Le chef des ventes",
+        "c": "Le directeur de concession",
+        "explain": "Jusqu’à 5 %, le vendeur décide ; au-delà de 5 %, le chef des ventes ; au-delà de 10 %, le directeur."
+      },
+      "margin": {
+        "question": "Que réduit d’abord une remise ?",
+        "a": "La marge véhicule, sur la voiture elle-même",
+        "b": "La marge annexe, sur le financement et les produits complémentaires",
+        "c": "La TVA payée par la concession",
+        "explain": "La remise se prend sur le prix de la voiture, donc sur la marge véhicule. La commission de financement et les produits complémentaires (marge annexe) peuvent compenser."
+      },
+      "self": {
+        "question": "Un chef des ventes peut-il valider la remise de son propre devis ?",
+        "a": "Oui, il a la permission",
+        "b": "Oui, si elle est sous 10 %",
+        "c": "Non : celui qui demande une validation ne peut pas la donner",
+        "explain": "Le DMS refuse la validation de celui qui l’a demandée : une remise passe toujours sous un second regard."
+      }
+    },
+    "manager2": {
+      "price": {
+        "question": "Où se fait la marge d’une occasion ?",
+        "a": "À l’achat : au bon prix par rapport au marché",
+        "b": "À la vente, par la remise",
+        "c": "À l’atelier",
+        "explain": "Le marché plafonne le prix de vente. Ce que la concession maîtrise, c’est le prix d’achat : bien acheter fait la marge."
+      },
+      "cost": {
+        "question": "Que deviennent les 450 € de préparation ?",
+        "a": "Une charge du mois",
+        "b": "Ils s’ajoutent à la valeur de la voiture en stock et sortent de la marge à la vente",
+        "c": "Le client les paie en plus du prix",
+        "explain": "La préparation s’ajoute à la valeur de la voiture en stock (372) : le coût de revient des ventes l’inclut à la vente."
+      },
+      "vat": {
+        "question": "La 3008 a été achetée à un particulier. À la revente, la TVA porte sur…",
+        "a": "Tout le prix de vente",
+        "b": "La marge seulement : prix de vente moins prix d’achat",
+        "c": "Rien : les occasions ne portent pas de TVA",
+        "explain": "Un particulier ne facture pas de TVA : le concessionnaire revend sous le régime de la marge, la TVA ne porte que sur la marge."
+      }
+    },
+    "manager3": {
+      "why": {
+        "question": "Pourquoi commander des voitures pour le stock, et pas seulement pour des clients ?",
+        "a": "Pour que le showroom ait des voitures à montrer et à livrer tout de suite",
+        "b": "Parce que le constructeur les paie",
+        "c": "Parce que les voitures de stock ne portent pas de TVA",
+        "explain": "Les clients pressés achètent dans le stock. Le prix à payer : des voitures qui attendent, et l’argent qu’elles immobilisent."
+      },
+      "books": {
+        "question": "Que comptabilise une commande usine ?",
+        "a": "La facture du constructeur, dès la commande",
+        "b": "Rien jusqu’à l’arrivée de la voiture",
+        "c": "Un acompte versé au constructeur",
+        "explain": "Une commande est un engagement, pas encore une opération. La facture et l’entrée en stock sont comptabilisées à la réception."
+      },
+      "ageing": {
+        "question": "Quand démarre l’ancienneté en stock d’un VN ?",
+        "a": "À la commande",
+        "b": "À son arrivée en stock",
+        "c": "À sa mise en ligne sur le site web",
+        "explain": "Le DMS date l’entrée en stock d’un VN à son arrivée ; à partir de là, chaque jour compte pour les alertes à 60, 90 et 120 jours."
+      }
+    },
+    "workshop1": {
+      "qc": {
+        "question": "Qui fait le contrôle qualité ?",
+        "a": "Le chef d’atelier (ou un technicien confirmé), avant la facturation",
+        "b": "Le client, à la restitution",
+        "c": "Le technicien qui a fait le travail",
+        "explain": "Une seconde personne contrôle le travail : seule une voiture contrôlée conforme peut être facturée et rendue."
+      },
+      "productivity": {
+        "question": "Un technicien est payé 8 h et pointe 6 h sur des travaux. Sa productivité est de…",
+        "a": "75 %",
+        "b": "133 %",
+        "c": "6 h",
+        "explain": "Productivité = heures pointées sur travaux ÷ heures disponibles = 6 ÷ 8 = 75 %."
+      },
+      "efficiency": {
+        "question": "Des travaux facturés 7 h ont pris 6 h pointées. L’efficience est de…",
+        "a": "86 %",
+        "b": "117 %",
+        "c": "100 %",
+        "explain": "Efficience = heures facturées ÷ heures pointées = 7 ÷ 6 = 117 % : les techniciens ont battu les temps barème."
+      }
+    },
+    "workshop2": {
+      "rate": {
+        "question": "Quel taux horaire s’applique à un OR interne ?",
+        "a": "Le taux client, 95 €/h",
+        "b": "Le taux interne, 60 €/h",
+        "c": "Aucun : le travail interne est gratuit",
+        "explain": "Chaque site fixe son taux interne. L’atelier le gagne, et le service VO le paie à travers le coût de la voiture."
+      },
+      "cost": {
+        "question": "Où finit le coût de la préparation ?",
+        "a": "Dans la valeur de l’occasion en stock, puis dans son coût de revient à la vente",
+        "b": "Dans les charges de l’atelier",
+        "c": "Sur la facture du prochain client",
+        "explain": "La facture interne s’ajoute à la valeur de la voiture (372) : elle ne sort de la marge qu’à la vente."
+      },
+      "why": {
+        "question": "Pourquoi facturer le travail interne ?",
+        "a": "Parce que le fisc exige une facture",
+        "b": "Pour que le technicien soit payé",
+        "c": "Pour que chaque service montre son vrai résultat : l’atelier son chiffre d’affaires, l’occasion son vrai coût",
+        "explain": "Sans cela, l’atelier travaillerait pour rien et les occasions sembleraient plus rentables qu’elles ne le sont."
+      }
+    },
+    "workshop3": {
+      "who": {
+        "question": "Qui paie une réparation sous garantie ?",
+        "a": "Le client, remboursé plus tard",
+        "b": "Le constructeur, par la demande de garantie",
+        "c": "La concession",
+        "explain": "Le payeur du travail est la Garantie : sa facture part chez le constructeur sous forme de demande, et le client ne paie rien pour elle."
+      },
+      "rate": {
+        "question": "À quel taux est facturée la main-d’œuvre sous garantie ?",
+        "a": "Le taux garantie du constructeur, fixé par marque",
+        "b": "Le taux client",
+        "c": "Le taux interne",
+        "explain": "Chaque marque fixe son taux garantie (80 €/h ici), sous le taux client : la garantie rapporte moins."
+      },
+      "reject": {
+        "question": "Le constructeur rejette une demande. Que se passe-t-il ?",
+        "a": "Le client est facturé à sa place",
+        "b": "Un avoir annule la demande, et la réparation devient un coût pour l’atelier",
+        "c": "La demande est supprimée",
+        "explain": "Une facture ne se supprime jamais : un avoir annule la demande, et le travail devient un coût (ou un geste commercial) pour l’atelier."
+      }
+    },
+    "group1": {
+      "level": {
+        "question": "Quelles remises remontent au directeur de concession ?",
+        "a": "Toutes",
+        "b": "Celles au-delà de 5 %",
+        "c": "Celles au-delà de 10 % du prix catalogue",
+        "explain": "Au-delà de 5 %, le chef des ventes décide ; au-delà de 10 %, le directeur."
+      },
+      "stock": {
+        "question": "Pourquoi pousser dehors les voitures de plus de 90 jours de stock ?",
+        "a": "Elles immobilisent de l’argent et perdent de la valeur chaque jour",
+        "b": "La loi interdit de les garder plus longtemps",
+        "c": "Le constructeur les reprend",
+        "explain": "Une voiture qui vieillit coûte du financement et perd de la valeur : la vendre avec moins de marge vaut souvent mieux que la garder."
+      },
+      "absorption": {
+        "question": "Une absorption de 80 % signifie…",
+        "a": "80 % des voitures sont vendues dans le mois",
+        "b": "La marge après-vente couvre 80 % des frais fixes de la concession",
+        "c": "L’atelier est plein à 80 %",
+        "explain": "Absorption = marge brute après-vente ÷ frais fixes. À 100 %, la concession couvre ses frais avant d’avoir vendu une seule voiture."
+      }
+    }
+  },
+  "glossary": {
+    "vn": {
+      "term": "VN (véhicule neuf)",
+      "definition": "Une voiture neuve, commandée au constructeur ou vendue sur stock."
+    },
+    "vo": {
+      "term": "VO (véhicule d’occasion)",
+      "definition": "Une voiture d’occasion, issue d’une reprise, d’une enchère ou d’un particulier."
+    },
+    "oem": {
+      "term": "Constructeur (OEM)",
+      "definition": "La marque automobile. Elle fournit les voitures neuves et les pièces, fixe les prix et paie les réparations sous garantie."
+    },
+    "site": {
+      "term": "Site",
+      "definition": "Une concession du groupe. Chaque site a son stock, son atelier et sa série de factures."
+    },
+    "businessDate": {
+      "term": "Date de gestion",
+      "definition": "Le jour du simulateur. Chaque document porte cette date, qui avance d’un jour à la fois."
+    },
+    "lead": {
+      "term": "Prospect",
+      "definition": "Une personne intéressée par une voiture, enregistrée avec son origine et ce qu’elle cherche."
+    },
+    "pipeline": {
+      "term": "Pipeline",
+      "definition": "Tous les prospects ouverts, par étape, du premier contact à la livraison."
+    },
+    "quote": {
+      "term": "Offre (devis)",
+      "definition": "Une offre chiffrée au client. Elle n’engage rien tant que le client n’a pas signé."
+    },
+    "listPrice": {
+      "term": "Prix catalogue",
+      "definition": "Le prix tarif d’un modèle et de ses options, avant toute remise."
+    },
+    "discountApproval": {
+      "term": "Validation de remise",
+      "definition": "Au-delà de 5 % du prix catalogue, le chef des ventes valide ; au-delà de 10 %, le directeur de concession."
+    },
+    "tradeIn": {
+      "term": "Reprise",
+      "definition": "La voiture du client, reprise en paiement partiel de celle qu’il achète."
+    },
+    "marketValue": {
+      "term": "Valeur marché",
+      "definition": "Ce qu’une voiture vaudrait aujourd’hui auprès des acheteurs professionnels, selon son âge, son kilométrage et son état."
+    },
+    "overAllowance": {
+      "term": "Sur-reprise",
+      "definition": "Payer une reprise plus cher que sa valeur marché : une remise déguisée."
+    },
+    "reservation": {
+      "term": "Réservation",
+      "definition": "Une voiture bloquée pour un client, que personne d’autre ne peut vendre. Elle expire au bout de 7 jours sans confirmation."
+    },
+    "orderForm": {
+      "term": "Bon de commande",
+      "definition": "Le contrat signé par le client : voiture, prix, reprise, acompte, date de livraison."
+    },
+    "frontEndMargin": {
+      "term": "Marge véhicule",
+      "definition": "La marge sur la voiture elle-même : prix de vente moins coût, après remises et sur-reprise."
+    },
+    "backEndMargin": {
+      "term": "Marge annexe",
+      "definition": "La marge sur ce qui accompagne la voiture : commission de financement et produits complémentaires."
+    },
+    "commission": {
+      "term": "Commission",
+      "definition": "La rémunération du vendeur sur une vente : 10 % de la marge véhicule, 50 € par produit complémentaire et 20 % de la commission de financement."
+    },
+    "costOfSale": {
+      "term": "Coût de revient",
+      "definition": "Ce qu’ont coûté au concessionnaire les biens vendus. Il quitte le stock (37x) pour le 603x à la facturation."
+    },
+    "marginVat": {
+      "term": "TVA sur marge",
+      "definition": "Pour les occasions achetées à des particuliers : la TVA n’est due que sur la marge du concessionnaire, pas sur le prix total."
+    },
+    "policeRegister": {
+      "term": "Livre de police",
+      "definition": "Le registre légal de chaque voiture d’occasion achetée et vendue, avec son vendeur et son acheteur."
+    },
+    "stockAgeing": {
+      "term": "Ancienneté du stock",
+      "definition": "Le nombre de jours qu’une voiture a passés en stock. Alertes à 60, 90 et 120 jours : le vieux stock coûte de l’argent et perd de la valeur."
+    },
+    "afterSales": {
+      "term": "Après-vente",
+      "definition": "L’atelier et les pièces : tout ce qui se passe une fois la voiture vendue."
+    },
+    "absorption": {
+      "term": "Absorption",
+      "definition": "La part des frais fixes de la concession couverte par la marge brute de l’après-vente."
+    },
+    "appointment": {
+      "term": "Rendez-vous",
+      "definition": "Du temps de technicien réservé au planning pour la voiture d’un client."
+    },
+    "checkIn": {
+      "term": "Réception",
+      "definition": "L’accueil de la voiture : kilométrage, dégâts, demande du client et signature. Elle ouvre l’ordre de réparation."
+    },
+    "ro": {
+      "term": "Ordre de réparation (OR)",
+      "definition": "La fiche de travaux : client, voiture, travaux, main-d’œuvre et pièces. C’est le contrat des travaux."
+    },
+    "labourTime": {
+      "term": "Temps barème",
+      "definition": "Le temps prévu par le constructeur pour une opération. Le client paie ce temps, quel que soit le temps réellement passé."
+    },
+    "labourRate": {
+      "term": "Taux horaire",
+      "definition": "Le prix de l’heure de main-d’œuvre, par site et par payeur (client, garantie, interne)."
+    },
+    "payer": {
+      "term": "Payeur",
+      "definition": "Qui paie un travail : le client, un assureur, le constructeur (garantie) ou la concession elle-même (interne)."
+    },
+    "additionalWork": {
+      "term": "Travaux complémentaires",
+      "definition": "Des travaux découverts pendant la réparation et non prévus. Le client doit d’abord les accepter."
+    },
+    "clocking": {
+      "term": "Pointage",
+      "definition": "Les techniciens pointent au début et à la fin de chaque travail : on connaît ainsi le temps réellement passé."
+    },
+    "productivity": {
+      "term": "Productivité",
+      "definition": "Les heures pointées divisées par les heures de présence du technicien."
+    },
+    "efficiency": {
+      "term": "Efficacité",
+      "definition": "Les heures facturées divisées par les heures pointées. Au-delà de 100 %, le technicien bat les temps barème."
+    },
+    "qualityCheck": {
+      "term": "Contrôle qualité",
+      "definition": "La vérification des travaux avant de rendre la voiture au client."
+    },
+    "warranty": {
+      "term": "Garantie",
+      "definition": "L’engagement du constructeur à réparer à ses frais les pannes des premières années."
+    },
+    "warrantyClaim": {
+      "term": "Demande de garantie",
+      "definition": "La demande du concessionnaire au constructeur de payer une réparation sous garantie."
+    },
+    "parts": {
+      "term": "Pièces de rechange (PR)",
+      "definition": "Les pièces et accessoires, vendus au comptoir et montés à l’atelier."
+    },
+    "pmp": {
+      "term": "PMP (prix moyen pondéré)",
+      "definition": "Le coût moyen d’une pièce en stock, recalculé à chaque réception. Le stock et le coût des ventes sont valorisés au PMP."
+    },
+    "invoice": {
+      "term": "Facture",
+      "definition": "Le document légal qui dit ce que le client doit. Une fois émise, seul un avoir peut la corriger."
+    },
+    "journalEntry": {
+      "term": "Écriture comptable",
+      "definition": "Un enregistrement en comptabilité : des lignes au débit et au crédit dont les totaux sont toujours égaux."
+    },
+    "debitCredit": {
+      "term": "Débit et crédit",
+      "definition": "Les deux côtés de chaque écriture. Un débit augmente ce que l’entreprise possède ou dépense ; un crédit augmente ce qu’elle doit ou gagne."
+    },
+    "pcg": {
+      "term": "PCG",
+      "definition": "Le plan comptable général : 411 clients, 401 fournisseurs, 512 banque, 37x stocks, 6xx charges, 7xx produits."
+    },
+    "receivable": {
+      "term": "Compte client (créance)",
+      "definition": "Ce que les clients doivent à l’entreprise, au compte 411. Une facture l’augmente ; un règlement le solde."
+    },
+    "vat": {
+      "term": "TVA",
+      "definition": "La taxe collectée sur les ventes pour l’État (20 % au taux normal en France). La concession la reverse, moins la TVA de ses propres achats."
+    },
+    "fec": {
+      "term": "FEC",
+      "definition": "Le fichier des écritures comptables, l’export standard que l’administration fiscale peut demander."
+    },
+    "od": {
+      "term": "OD (opérations diverses)",
+      "definition": "Le journal des écritures qui ne sont ni des ventes, ni des achats, ni de la banque : corrections, virements internes, écritures de clôture."
+    },
+    "supersession": {
+      "term": "Référence remplacée",
+      "definition": "Une référence de pièce remplacée par une plus récente. Le DMS vend la nouvelle et garde sur la ligne la référence demandée par le client."
+    },
+    "priceClass": {
+      "term": "Catégorie tarifaire",
+      "definition": "Particulier, professionnel, interne ou garantie. Croisée avec le code remise de chaque pièce dans la matrice de remises, elle fixe la remise du client."
+    },
+    "paymentTerms": {
+      "term": "Conditions de paiement",
+      "definition": "Le moment où une facture est due. Les particuliers paient à la livraison ou à l’enlèvement ; les sociétés souvent à 30 jours ; le constructeur paie la garantie à 45 jours."
+    },
+    "minMax": {
+      "term": "Niveaux mini / maxi",
+      "definition": "Sous le mini, le DMS propose de recommander une pièce, jusqu’au maxi. Ils arbitrent entre le service aux clients et l’argent immobilisé en stock."
+    },
+    "purchaseOrder": {
+      "term": "Commande fournisseur",
+      "definition": "Une commande passée à un fournisseur. Un brouillon n’engage à rien ; une fois envoyée, ses quantités comptent comme en commande."
+    },
+    "goodsReceipt": {
+      "term": "Réception",
+      "definition": "Des pièces livrées par un fournisseur : elles entrent en stock au prix de la commande, et le PMP est recalculé."
+    },
+    "accrual": {
+      "term": "Facture non parvenue (408)",
+      "definition": "Une dette comptabilisée à la réception, avant l’arrivée de la facture du fournisseur. La facture la solde."
+    },
+    "threeWayMatch": {
+      "term": "Rapprochement à trois",
+      "definition": "Vérifier que la commande, la réception et la facture du fournisseur concordent en quantités et en prix avant de payer."
+    },
+    "payable": {
+      "term": "Compte fournisseur (dette)",
+      "definition": "Ce que l’entreprise doit à ses fournisseurs, au compte 401. Une facture l’augmente ; un règlement le solde."
+    },
+    "obsolescence": {
+      "term": "Stock dormant",
+      "definition": "Des pièces qui ne se sont pas vendues depuis longtemps. Elles immobilisent de la trésorerie et perdent de la valeur ; le chef magasin les retourne, les transfère ou les déprécie."
+    },
+    "liaison": {
+      "term": "Compte de liaison (181)",
+      "definition": "Le compte contre lequel chaque site passe le stock qui circule entre sites de la même société. Il s’annule à l’échelle du groupe."
+    },
+    "bank": {
+      "term": "Banque (512)",
+      "definition": "Le compte bancaire de l’entreprise. Les règlements des clients le débitent ; les paiements aux fournisseurs le créditent."
+    },
+    "lettering": {
+      "term": "Lettrage",
+      "definition": "Associer les lignes d’un compte client ou fournisseur qui se soldent, comme une facture et son règlement. Les lignes lettrées s’annulent."
+    },
+    "ageing": {
+      "term": "Balance âgée",
+      "definition": "Ce que doivent les clients, trié selon l’ancienneté des échéances. Elle montre qui relancer en premier."
+    },
+    "reversal": {
+      "term": "Extourne",
+      "definition": "Une écriture qui en annule une autre ligne à ligne. Une écriture passée ne se modifie ni ne se supprime : on l’extourne."
+    },
+    "trialBalance": {
+      "term": "Balance",
+      "definition": "La liste de tous les comptes avec leurs débits, leurs crédits et leurs soldes. Son total des débits égale son total des crédits."
+    },
+    "vatReturn": {
+      "term": "Déclaration de TVA",
+      "definition": "La déclaration mensuelle à l’administration fiscale : la TVA collectée sur les ventes moins la TVA payée sur les achats."
+    },
+    "periodLock": {
+      "term": "Clôture de période",
+      "definition": "Fermer un mois pour que plus rien ne puisse y être passé. Le rouvrir est exceptionnel et tracé."
+    },
+    "reconditioning": {
+      "term": "Préparation (VO)",
+      "definition": "Le travail fait sur une occasion avant sa mise en vente. Son coût s’ajoute à la valeur de la voiture en stock."
+    },
+    "internalRo": {
+      "term": "OR interne",
+      "definition": "Un travail que la concession commande à son propre atelier, comme la préparation d’une occasion, facturé entre services au taux interne."
+    },
+    "factoryOrder": {
+      "term": "Commande usine",
+      "definition": "Une commande de voiture neuve au constructeur, pour un client ou pour le stock. Elle n’est comptabilisée qu’à l’arrivée de la voiture."
+    }
+  }
+}

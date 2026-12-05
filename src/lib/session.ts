@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
 // Registers every module's domain-event handlers before any command runs (D-031).
 import "@/modules/register";
@@ -9,7 +9,7 @@ import { translateActionResult } from "@/i18n/server-messages";
 import { db } from "./db";
 import { loadActor } from "./actor";
 import { runCommand, runQuery, type Actor, type CommandOptions, type ServiceContext } from "./context";
-import { ForbiddenError, toActionError, type ActionResult } from "./errors";
+import { ForbiddenError, NotFoundError, toActionError, type ActionResult } from "./errors";
 
 export const SITE_COOKIE = "dms_site";
 
@@ -36,13 +36,14 @@ export const getRequestContext = cache(async (): Promise<RequestContext> => {
   return { actor, siteId, sites };
 });
 
-/** Run a read query as the current user. */
+/** Run a read query as the current user. A record that does not exist shows the not-found page (404). */
 export async function query<T>(fn: (ctx: ServiceContext) => Promise<T>, permission?: CommandOptions["permission"]) {
   const { actor, siteId } = await getRequestContext();
   try {
     return await runQuery({ actor, siteId, permission }, fn);
   } catch (err) {
     if (err instanceof ForbiddenError) redirect("/forbidden");
+    if (err instanceof NotFoundError) notFound();
     throw err;
   }
 }

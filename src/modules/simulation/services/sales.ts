@@ -105,7 +105,7 @@ async function buyVo(sim: Sim, site: SiteCast) {
   const fromPrivate = chance(sim.rng, sim.rates.privateVoShare);
   const [past, privates, total] = await Promise.all([
     db.voPurchase.findMany({ where: { source: "PROFESSIONAL", supplierId: { not: null } }, select: { supplierId: true, vatRegime: true }, distinct: ["supplierId"] }),
-    fromPrivate ? db.customer.findMany({ where: { homeSiteId: site.id, kind: "INDIVIDUAL" }, select: { id: true }, orderBy: { number: "asc" } }) : Promise.resolve([]),
+    fromPrivate ? db.customer.findMany({ where: { homeSiteId: site.id, kind: "INDIVIDUAL", isTraining: false }, select: { id: true }, orderBy: { number: "asc" } }) : Promise.resolve([]),
     db.vehicle.count({ where: { stockType: "VO" } }),
   ]);
   if (!total || (fromPrivate ? !privates.length : !past.length)) return;
@@ -156,7 +156,11 @@ async function buyVo(sim: Sim, site: SiteCast) {
 /** Used cars in intake go to the bodyshop a few days later, then on sale about a week after. */
 async function prepareUsedCars(sim: Sim, site: SiteCast) {
   const bodyshop = (await db.vehicleCostLine.findFirst({ where: { kind: "RECONDITIONING", supplierId: { not: null } }, orderBy: { createdAt: "desc" }, select: { supplierId: true } }))?.supplierId;
-  const cars = await db.vehicle.findMany({ where: { siteId: site.id, stockType: "VO", status: { in: ["INTAKE", "RECONDITIONING"] }, stockInDate: { not: null } }, orderBy: { vin: "asc" } });
+  // Cars bought from a trainee's seller are the trainee's to prepare (D-089).
+  const cars = await db.vehicle.findMany({
+    where: { siteId: site.id, stockType: "VO", status: { in: ["INTAKE", "RECONDITIONING"] }, stockInDate: { not: null }, voPurchases: { none: { customer: { isTraining: true } } } },
+    orderBy: { vin: "asc" },
+  });
   const seed = sim.rates.seed;
   for (const car of cars) {
     const age = daysSince(sim, car.stockInDate!);
@@ -180,7 +184,7 @@ async function prepareUsedCars(sim: Sim, site: SiteCast) {
 
 async function newLead(sim: Sim, site: SiteCast) {
   const customers = await db.customer.findMany({
-    where: { homeSiteId: site.id, kind: { in: ["INDIVIDUAL", "COMPANY"] }, leads: { none: { stage: { in: ["NEW", "CONTACTED", "QUOTED"] } } } },
+    where: { homeSiteId: site.id, kind: { in: ["INDIVIDUAL", "COMPANY"] }, isTraining: false, leads: { none: { stage: { in: ["NEW", "CONTACTED", "QUOTED"] } } } },
     select: { id: true },
     orderBy: { number: "asc" },
   });
@@ -201,7 +205,7 @@ async function newLead(sim: Sim, site: SiteCast) {
 /** Leads are called back the next day; a few are lost before any quote, the others get one. */
 async function advanceLeads(sim: Sim, site: SiteCast) {
   const seed = sim.rates.seed;
-  const leads = await db.lead.findMany({ where: { siteId: site.id, stage: { in: ["NEW", "CONTACTED"] } }, orderBy: { number: "asc" } });
+  const leads = await db.lead.findMany({ where: { siteId: site.id, stage: { in: ["NEW", "CONTACTED"] }, customer: { isTraining: false } }, orderBy: { number: "asc" } });
   for (const lead of leads) {
     const actor = seller(sim, site, lead.salespersonId);
     const age = daysSince(sim, lead.openedOn);
@@ -312,7 +316,7 @@ async function tradeInFor(sim: Sim, customerId: string, maxOfferCents: number): 
 async function advanceQuotes(sim: Sim, site: SiteCast) {
   const seed = sim.rates.seed;
   const quotes = await db.quote.findMany({
-    where: { siteId: site.id, OR: [{ status: { in: ["PENDING_APPROVAL", "SENT"] } }, { status: { in: ["DECLINED", "EXPIRED"] }, lead: { stage: "QUOTED" } }] },
+    where: { siteId: site.id, customer: { isTraining: false }, OR: [{ status: { in: ["PENDING_APPROVAL", "SENT"] } }, { status: { in: ["DECLINED", "EXPIRED"] }, lead: { stage: "QUOTED" } }] },
     include: { lead: { select: { id: true, stage: true } } },
     orderBy: { number: "asc" },
   });
@@ -355,7 +359,7 @@ async function acceptDeal(sim: Sim, site: SiteCast, quoteId: string, actor: Site
 async function advanceOrders(sim: Sim, site: SiteCast) {
   const seed = sim.rates.seed;
   const orders = await db.salesOrder.findMany({
-    where: { siteId: site.id, status: { in: ["CONFIRMED", "INVOICED"] } },
+    where: { siteId: site.id, status: { in: ["CONFIRMED", "INVOICED"] }, customer: { isTraining: false } },
     include: { invoice: true, customer: { select: { kind: true } }, vehicle: { select: { mileage: true, stockType: true, factoryOrder: { select: { status: true, arrivedOn: true } } } } },
     orderBy: { number: "asc" },
   });

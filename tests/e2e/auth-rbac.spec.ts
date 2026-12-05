@@ -65,6 +65,16 @@ test.describe("login and permission-filtered menus", () => {
     await expect(page.getByTestId("forbidden")).toBeVisible();
   });
 
+  test("shows the not-found page, inside the app, for a record that does not exist", async ({ page }) => {
+    await login(page, USERS.ADMIN);
+    for (const url of ["/customers/unknown", "/sales/quotes/new?lead=unknown"]) {
+      const res = await page.goto(url);
+      expect(res?.status(), url).toBe(404);
+      await expect(page.getByTestId("not-found")).toBeVisible();
+      await expect(page.getByTestId("not-found").getByRole("link")).toHaveAttribute("href", "/dashboard");
+    }
+  });
+
   test("site-scoped users only see their own site", async ({ page }) => {
     await login(page, USERS.TECHNICIAN); // Angers technician
     const siteSelect = page.getByLabel("Site", { exact: true });

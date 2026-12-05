@@ -27,6 +27,7 @@ export const RESOURCES = {
     "accounting.report",
   ],
   admin: ["admin.user", "admin.role", "admin.settings", "admin.audit", "admin.simulation"],
+  training: ["training.course"],
 } as const;
 
 export type Module = keyof typeof RESOURCES;

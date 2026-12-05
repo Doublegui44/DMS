@@ -90,7 +90,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
               </Button>
             )}
             {o.status === "CONFIRMED" && can(actor.permissions, "sales.order", "validate", o.siteId) && invoiceGuard.ok && (
-              <ActionButton action={invoiceOrderAction.bind(null, o.id)} label={t("invoiceOrder")} confirm={t("invoiceConfirm", { total: formatMoney(o.totalInclVatCents) })} successMessage={t("orderInvoiced")} />
+              <ActionButton action={invoiceOrderAction.bind(null, o.id)} label={t("invoiceOrder")} confirm={t("invoiceConfirm", { total: formatMoney(o.totalInclVatCents) })} successMessage={t("orderInvoiced")} testId="order-invoice-action" />
             )}
           </>
         }

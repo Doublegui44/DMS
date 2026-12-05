@@ -8,7 +8,8 @@ import { pageTitle } from "@/lib/page-title";
 
 export const generateMetadata = pageTitle("newCounterSale");
 
-export default async function NewCounterSalePage() {
+export default async function NewCounterSalePage({ searchParams }: { searchParams: Promise<{ customer?: string }> }) {
+  const { customer } = await searchParams;
   const t = await getTranslations("parts");
   const { siteId } = await getRequestContext();
   const form = await query((ctx) => getCounterFormData(ctx), { resource: "parts.counter_sale", action: "create" });
@@ -22,7 +23,7 @@ export default async function NewCounterSalePage() {
           cancelHref="/parts/counter"
           fields={[
             { name: "siteId", label: t("site"), type: "select", options: form.sites, defaultValue: form.sites.find((s) => s.value === siteId)?.value ?? form.sites[0]?.value },
-            { name: "customerId", label: t("customer"), type: "select", options: form.customers, empty: "—", testId: "counter-customer" },
+            { name: "customerId", label: t("customer"), type: "select", options: form.customers, empty: "—", defaultValue: form.customers.some((c) => c.value === customer) ? customer : undefined, testId: "counter-customer" },
             {
               name: "priceClass",
               label: t("priceClass"),

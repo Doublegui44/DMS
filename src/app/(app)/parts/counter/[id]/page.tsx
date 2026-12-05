@@ -48,7 +48,7 @@ export default async function CounterSalePage({ params }: { params: Promise<{ id
           open && (
             <>
               {quote && d.lines.length > 0 && (
-                <ActionButton action={confirmCounterSaleAction.bind(null, sale.id)} label={t("confirmSale")} icon={<Check />} successMessage={t("saleConfirmed")} variant="outline" />
+                <ActionButton action={confirmCounterSaleAction.bind(null, sale.id)} label={t("confirmSale")} icon={<Check />} successMessage={t("saleConfirmed")} variant="outline" testId="counter-confirm" />
               )}
               <ActionButton action={cancelCounterSaleAction.bind(null, sale.id)} label={t("cancelSale")} variant="outline" icon={<X />} confirm={t("cancelSaleConfirm")} />
             </>

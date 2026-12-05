@@ -33,9 +33,9 @@ export function PageHeader({
   );
 }
 
-export function Section({ title, actions, children, className }: { title?: React.ReactNode; actions?: React.ReactNode; children: React.ReactNode; className?: string }) {
+export function Section({ title, actions, children, className, testId }: { title?: React.ReactNode; actions?: React.ReactNode; children: React.ReactNode; className?: string; testId?: string }) {
   return (
-    <section className={`rounded-lg border bg-card ${className ?? ""}`}>
+    <section className={`rounded-lg border bg-card ${className ?? ""}`} data-testid={testId}>
       {(title || actions) && (
         <div className="flex items-center justify-between border-b px-4 py-2.5">
           <h2 className="text-sm font-semibold">{title}</h2>

@@ -110,7 +110,7 @@ export default async function OemPortalPage({ searchParams }: { searchParams: Pr
                     <td className="px-3 py-2">
                       <div className="flex flex-col items-end gap-1.5">
                         {r.readyToShip && (
-                          <ActionButton action={shipFactoryOrderAction.bind(null, r.vehicleId, r.id)} label={t("ship")} icon={<Truck />} variant="outline" successMessage={t("shipped")} />
+                          <ActionButton action={shipFactoryOrderAction.bind(null, r.vehicleId, r.id)} label={t("ship")} icon={<Truck />} variant="outline" successMessage={t("shipped")} testId={`oem-ship-${r.number}`} />
                         )}
                         {(r.status === "ORDERED" || r.status === "IN_TRANSIT") && (
                           <details className="w-64 text-left">

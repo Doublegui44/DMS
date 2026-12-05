@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { notifyChanged } from "@/lib/client-events";
 import { AlertTriangle, Car, Factory, Loader2, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, inputClass, NativeSelect } from "@/components/shared/form";
@@ -15,6 +16,9 @@ import type { QuoteInput, QuotePreview } from "@/modules/sales";
 import { previewQuoteAction, saveQuoteAction } from "../actions";
 import { MarketValuation } from "../market-valuation";
 import { centsToInput, FUELS, type BuilderData, type Fuel, type FinancingDraft, type QuoteDraft, type TradeInDraft } from "./draft";
+
+/** A new car still on order or in transit: it can be sold, but not invoiced before it arrives. */
+const notArrived = (status: string) => status === "ORDERED" || status === "IN_TRANSIT";
 
 const num = (s: string) => (s.trim() === "" ? Number.NaN : Number(s.replace(/[\s  ]/g, "").replace(",", ".")));
 
@@ -138,6 +142,7 @@ export function QuoteBuilder({ data, quoteId, initial, canSend }: { data: Builde
       const res = await saveQuoteAction(quoteId, input, send);
       if (!res) return;
       if (res.ok) {
+        notifyChanged();
         toast.success(send ? t("quoteSent") : t("quoteSaved"));
         router.push(res.data.redirectTo ?? `/sales/quotes/${res.data.id}`);
       } else {
@@ -230,7 +235,7 @@ export function QuoteBuilder({ data, quoteId, initial, canSend }: { data: Builde
                     <optgroup key={g.type} label={t(`stockGroups.${g.type}`)}>
                       {g.vehicles.map((v) => (
                         <option key={v.id} value={v.id}>
-                          {`${v.label} — ${v.registration ?? v.vin.slice(-8)} — ${formatMoney(v.listPriceCents, { decimals: false })}${v.reservedFor ? ` — ${t("reservedFor", { name: v.reservedFor })}` : ""}`}
+                          {`${v.label} — ${v.registration ?? v.vin.slice(-8)} — ${formatMoney(v.listPriceCents, { decimals: false })}${notArrived(v.status) ? ` — ${t(`vehicleStatuses.${v.status}`)}` : ""}${v.reservedFor ? ` — ${t("reservedFor", { name: v.reservedFor })}` : ""}`}
                         </option>
                       ))}
                     </optgroup>

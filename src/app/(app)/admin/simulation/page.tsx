@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { query } from "@/lib/session";
 import { formatDate, formatDateTime } from "@/lib/dates";
 import { getSimulationJob, getSimulationStatus } from "@/modules/simulation";
+import { getTrainingActivity } from "@/modules/training";
 import { PageHeader, Section } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { JobPanel } from "./job-panel";
@@ -14,12 +15,20 @@ const steps = (counts: Record<string, number>) => Object.entries(counts).reduce(
 
 export default async function SimulationPage() {
   const t = await getTranslations("simulation");
-  const { businessDate, sites, defaults, runs, job } = await query(async (ctx) => ({ ...(await getSimulationStatus(ctx)), job: await getSimulationJob(ctx) }), { resource: "admin.simulation", action: "view" });
+  const { businessDate, sites, defaults, runs, job, training } = await query(
+    async (ctx) => ({ ...(await getSimulationStatus(ctx)), job: await getSimulationJob(ctx), training: ctx.can("training.course", "view") ? await getTrainingActivity(ctx) : null }),
+    { resource: "admin.simulation", action: "view" },
+  );
   const last = runs[0];
 
   return (
     <div className="space-y-4">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      {training && training.runs > 0 && (
+        <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-[13px] text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200" data-testid="sim-trainees">
+          {t("traineesActive", { runs: training.runs, trainees: training.trainees })}
+        </p>
+      )}
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
         <Section title={t("run")}>
           <div className="space-y-4 p-4">

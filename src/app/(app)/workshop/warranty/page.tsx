@@ -82,7 +82,7 @@ export default async function WarrantyPage({ searchParams }: { searchParams: Pro
                 </tr>
               )}
               {d.rows.map((c) => (
-                <tr key={c.id} className="border-b last:border-0" data-claim={c.number}>
+                <tr key={c.id} className="border-b last:border-0" data-claim={c.number} data-testid={`claim-${c.number}`}>
                   <td className="py-1.5 pr-3 font-mono text-xs">
                     <Link href={`/api/pdf/warranty-claim/${c.id}`} target="_blank" prefetch={false} className="text-primary hover:underline" title="PDF">
                       {c.number}
@@ -113,8 +113,8 @@ export default async function WarrantyPage({ searchParams }: { searchParams: Pro
                     <td className="py-1 text-right whitespace-nowrap">
                       {c.status === "SUBMITTED" && (
                         <span className="flex justify-end gap-1">
-                          <ActionButton action={decideClaimAction.bind(null, c.id, "ACCEPTED")} label={t("accept")} variant="outline" />
-                          <ActionButton action={decideClaimAction.bind(null, c.id, "REJECTED")} label={t("reject")} variant="ghost" confirm={t("rejectConfirm")} />
+                          <ActionButton action={decideClaimAction.bind(null, c.id, "ACCEPTED")} label={t("accept")} variant="outline" testId={`claim-accept-${c.number}`} />
+                          <ActionButton action={decideClaimAction.bind(null, c.id, "REJECTED")} label={t("reject")} variant="ghost" confirm={t("rejectConfirm")} testId={`claim-reject-${c.number}`} />
                         </span>
                       )}
                     </td>

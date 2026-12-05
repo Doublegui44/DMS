@@ -65,7 +65,7 @@ export default async function RepairOrderPage({ params }: { params: Promise<{ id
           <>
             <PdfButton kind="repair-order" id={ro.id} />
             {d.canEdit && ro.status === "INVOICED" && (
-              <ActionButton action={closeRepairOrderAction.bind(null, ro.id)} label={t("handOver")} icon={<CircleCheck />} successMessage={t("handedOver")} />
+              <ActionButton action={closeRepairOrderAction.bind(null, ro.id)} label={t("handOver")} icon={<CircleCheck />} successMessage={t("handedOver")} testId="ro-hand-over" />
             )}
             {d.canValidate && open && ro.clockings.length === 0 && (
               <ActionButton action={cancelRepairOrderAction.bind(null, ro.id)} label={t("cancelRo")} variant="outline" icon={<X />} confirm={t("cancelRoConfirm")} />
@@ -99,12 +99,12 @@ export default async function RepairOrderPage({ params }: { params: Promise<{ id
                     <div className="flex gap-2">
                       {job.approval === "PENDING" && open && (
                         <>
-                          <ActionButton action={decideJobAction.bind(null, ro.id, job.id, true)} label={t("approve")} icon={<Check />} successMessage={t("approved")} />
+                          <ActionButton action={decideJobAction.bind(null, ro.id, job.id, true)} label={t("approve")} icon={<Check />} successMessage={t("approved")} testId={`job-${job.lineNo}-approve`} />
                           <ActionButton action={decideJobAction.bind(null, ro.id, job.id, false)} label={t("decline")} variant="outline" icon={<X />} />
                         </>
                       )}
                       {workable && job.status === "OPEN" && job.mayProceed && (
-                        <ActionButton action={completeJobAction.bind(null, ro.id, job.id)} label={t("jobDone")} variant="outline" icon={<Check />} />
+                        <ActionButton action={completeJobAction.bind(null, ro.id, job.id)} label={t("jobDone")} variant="outline" icon={<Check />} testId={`job-${job.lineNo}-done`} />
                       )}
                       {(ro.status === "IN_PROGRESS" || ro.status === "QUALITY_CHECK") && job.status === "DONE" && (
                         <ActionButton action={reopenJobAction.bind(null, ro.id, job.id)} label={t("reopen")} variant="ghost" icon={<RotateCcw />} />

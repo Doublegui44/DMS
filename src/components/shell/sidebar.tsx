@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import {
   BarChart3, Banknote, BookOpen, BookText, BookUser, Boxes, Car, CarFront, CalendarDays, ClipboardCheck, ClipboardList, Factory, FlaskConical, Globe,
   History, KanbanSquare, KeyRound, LayoutDashboard, ListTree, Lock, Package, Receipt, Settings, ShieldCheck,
-  Scale, ScrollText, ShoppingCart, Timer, Truck, UserCog, Users, Wrench, Gauge, ListChecks, type LucideIcon,
+  Scale, ScrollText, ShoppingCart, Timer, Truck, UserCog, Users, Wrench, Gauge, ListChecks, GraduationCap, type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { NavGroup } from "./nav";
@@ -14,7 +14,7 @@ import type { NavGroup } from "./nav";
 const ICONS: Record<string, LucideIcon> = {
   BarChart3, Banknote, BookOpen, BookText, BookUser, Boxes, Car, CarFront, CalendarDays, ClipboardCheck, ClipboardList, Factory, FlaskConical, Globe,
   History, KanbanSquare, KeyRound, LayoutDashboard, ListTree, Lock, Package, Receipt, Settings, ShieldCheck,
-  Scale, ScrollText, ShoppingCart, Timer, Truck, UserCog, Users, Wrench, Gauge, ListChecks,
+  Scale, ScrollText, ShoppingCart, Timer, Truck, UserCog, Users, Wrench, Gauge, ListChecks, GraduationCap,
 };
 
 export function Sidebar({ groups }: { groups: NavGroup[] }) {
@@ -30,7 +30,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
         </div>
         <span className="text-sm font-semibold tracking-tight">{tApp("name")}</span>
       </div>
-      <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label={tu("mainMenu")}>
+      <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label={tu("mainMenu")} data-testid="main-menu">
         {groups.map((group) => (
           <div key={group.key} className="mb-3">
             {group.key !== "dashboard" && (
@@ -46,6 +46,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      data-testid={`nav-${item.key}`}
                       className={cn(
                         "flex items-center gap-2 rounded-md px-2 py-1.5 text-[13px] transition-colors",
                         active

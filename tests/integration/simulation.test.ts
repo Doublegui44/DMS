@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { ForbiddenError } from "@/lib/errors";
 import { createCustomer, createVehicle, setBusinessDate } from "@/modules/core";
 import { setStockLevels } from "@/modules/parts";
-import { orderForStock, purchaseVo, receiveVehicle, shipFactoryOrder } from "@/modules/sales";
+import { createLead, orderForStock, purchaseVo, receiveVehicle, shipFactoryOrder } from "@/modules/sales";
 import { checkSimulationInvariants, JOB_TEMPLATES, RECONDITIONING_TEMPLATES, runSimulation, WARRANTY_TEMPLATES, type SimulationReport } from "@/modules/simulation";
 import { db, makeActor, resetWithWorkshop, sys } from "./helpers";
 
@@ -17,6 +17,8 @@ import { db, makeActor, resetWithWorkshop, sys } from "./helpers";
 describe("simulation runner", () => {
   let org: Awaited<ReturnType<typeof resetWithWorkshop>>;
   let report: SimulationReport;
+  /** A trainee's customer, car and lead (D-089): the runner must leave them alone. */
+  let training: { customerId: string; vehicleId: string; leadId: string };
   const start = new Date("2026-03-02"); // a Monday
 
   beforeAll(async () => {
@@ -75,6 +77,13 @@ describe("simulation runner", () => {
     // Site B is short of pads (site A sends some on Thursdays); a part nobody stocks is ordered for customers.
     await on((ctx) => setStockLevels(ctx, { siteId: org.siteB.id, partId: org.pads.id, minQty: 4, maxQty: 8 }));
     await db.part.create({ data: { partNumber: "9677001580", description: "Window regulator", family: "BODY", brandId: org.brand.id, supplierId: org.partsSupplier.id, discountCodeId: org.code.id, retailPriceCents: 18_900, listCostCents: 11_200 } });
+    const trainee = await on(async (ctx) => {
+      const c = await createCustomer(ctx, { kind: "INDIVIDUAL", firstName: "Claire", lastName: "Trainee", homeSiteId: site }, { isTraining: true });
+      const v = await createVehicle(ctx, { vin: "VF3TRANE0K0000001", registration: "TR-001-AA", brandId: org.brand.id, make: "Peugeot", model: "308", version: "Allure", mileage: 58_000, fuel: "PETROL", stockType: "NONE", status: "CUSTOMER", ownerCustomerId: c.id, firstRegistration: "2021-06-01" });
+      const l = await createLead(ctx, { siteId: site, customerId: c.id, source: "WALK_IN", interest: "VN" });
+      return { customerId: c.id, vehicleId: v.id, leadId: l.id };
+    });
+    training = trainee;
     await sys((ctx) => setBusinessDate(ctx, start));
 
     report = await runSimulation((await import("@/lib/context")).SYSTEM_ACTOR, {
@@ -129,6 +138,15 @@ describe("simulation runner", () => {
     const vn = await db.journalLine.findMany({ where: { partyId: org.oemSupplier.id, accountCode: { startsWith: "401" }, entryDate: new Date("2026-02-20"), creditCents: { gt: 0 } } });
     expect(vn.length).toBe(4);
     expect(vn.every((l) => l.letteringCode)).toBe(true);
+  });
+
+  it("leaves the training records alone (D-089)", async () => {
+    expect(await db.quote.count({ where: { leadId: training.leadId } })).toBe(0);
+    expect((await db.lead.findUniqueOrThrow({ where: { id: training.leadId } })).stage).toBe("NEW");
+    expect(await db.appointment.count({ where: { vehicleId: training.vehicleId } })).toBe(0);
+    expect(await db.repairOrder.count({ where: { vehicleId: training.vehicleId } })).toBe(0);
+    expect(await db.invoice.count({ where: { customerId: training.customerId } })).toBe(0);
+    expect(await db.counterSale.count({ where: { customerId: training.customerId } })).toBe(0);
   });
 
   it("has no step refused by the business rules on this org", () => {

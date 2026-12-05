@@ -64,7 +64,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
                     <Pencil /> {t("edit")}
                   </Link>
                 </Button>
-                <ActionButton action={submitQuoteAction.bind(null, q.id)} label={t("sendQuote")} successMessage={t("quoteSubmitted")} />
+                <ActionButton action={submitQuoteAction.bind(null, q.id)} label={t("sendQuote")} successMessage={t("quoteSubmitted")} testId="quote-submit" />
               </>
             )}
             {(q.status === "SENT" || q.status === "PENDING_APPROVAL" || q.status === "EXPIRED") && canEdit && (
@@ -80,7 +80,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
             {reservation && canEdit && open && <ActionButton action={releaseReservationAction.bind(null, q.id, reservation.id)} label={t("releaseReservation")} variant="ghost" />}
             {q.status === "SENT" && canEdit && <ActionButton action={declineQuoteAction.bind(null, q.id)} label={t("customerDeclines")} variant="ghost" confirm={t("declineConfirm")} />}
             {q.status === "SENT" && canOrder && (
-              <ActionButton action={acceptQuoteAction.bind(null, q.id)} label={t("customerAccepts")} icon={<CheckCircle2 />} confirm={t("acceptConfirm")} successMessage={t("orderCreated")} />
+              <ActionButton action={acceptQuoteAction.bind(null, q.id)} label={t("customerAccepts")} icon={<CheckCircle2 />} confirm={t("acceptConfirm")} successMessage={t("orderCreated")} testId="quote-accept" />
             )}
             {q.salesOrder && (
               <Button asChild size="sm">
@@ -92,7 +92,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
       />
 
       {pending && (
-        <Section title={t("approvalRequired")}>
+        <Section title={t("approvalRequired")} testId="quote-approval">
           <p className="mb-3 text-sm">
             {t("approvalRequest", {
               discount: formatBp(q.discountBp),
@@ -240,7 +240,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
             />
             {q.notes && <p className="mt-3 whitespace-pre-line border-t pt-3 text-sm">{q.notes}</p>}
           </Section>
-          <Section title={t("dealerView")}>
+          <Section title={t("dealerView")} testId="quote-dealer-view">
             <dl className="space-y-1 text-[13px]">
               {[
                 [t("listPrice"), formatMoney(q.listPriceInclVatCents)],

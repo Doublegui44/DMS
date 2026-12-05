@@ -31,6 +31,7 @@ export async function accountingDay(sim: Sim, site: SiteCast) {
       sourceType: { not: "SALES_ORDER" },
       warrantyClaim: { is: null },
       issueDate: { lt: sim.day },
+      customer: { isTraining: false },
     },
     select: { id: true, customerId: true, issueDate: true, dueDate: true, totalInclVatCents: true, paidCents: true },
     orderBy: { number: "asc" },

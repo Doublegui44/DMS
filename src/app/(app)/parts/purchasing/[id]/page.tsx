@@ -40,7 +40,7 @@ export default async function PurchaseOrderPage({ params }: { params: Promise<{ 
         actions={
           d.canEdit && (
             <>
-              {draft && <ActionButton action={sendPurchaseOrderAction.bind(null, po.id)} label={t("sendOrder")} icon={<Send />} successMessage={t("orderSent")} />}
+              {draft && <ActionButton action={sendPurchaseOrderAction.bind(null, po.id)} label={t("sendOrder")} icon={<Send />} successMessage={t("orderSent")} testId="po-send" />}
               {po.status === "PARTIAL" && (
                 <ActionButton action={closePurchaseOrderAction.bind(null, po.id)} label={t("closeOrder")} variant="outline" confirm={t("closeOrderConfirm")} />
               )}
@@ -125,7 +125,7 @@ export default async function PurchaseOrderPage({ params }: { params: Promise<{ 
           </Section>
 
           {receiving && d.canEdit && (
-            <Section title={t("receiveGoods")}>
+            <Section title={t("receiveGoods")} testId="po-receive">
               <p className="mb-3 text-xs text-muted-foreground">{t("receiveHint")}</p>
               <TableForm
                 action={receivePurchaseOrderAction.bind(null, po.id)}

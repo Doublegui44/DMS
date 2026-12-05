@@ -87,7 +87,7 @@ async function freeCars(site: SiteCast) {
   return db.vehicle.findMany({
     where: {
       stockType: "NONE",
-      owner: { homeSiteId: site.id, kind: { in: ["INDIVIDUAL", "COMPANY"] } },
+      owner: { homeSiteId: site.id, kind: { in: ["INDIVIDUAL", "COMPANY"] }, isTraining: false },
       appointments: { none: { status: "BOOKED" } },
       repairOrders: { none: { status: { in: [...WORKABLE] } } },
     },
@@ -125,7 +125,7 @@ async function bookAhead(sim: Sim, site: SiteCast) {
 /** Today's appointments (a few no-shows) and walk-ins are checked in. */
 async function todaysVisits(sim: Sim, site: SiteCast, cursor: Cursor) {
   const appointments = await db.appointment.findMany({
-    where: { siteId: site.id, date: sim.day, status: "BOOKED" },
+    where: { siteId: site.id, date: sim.day, status: "BOOKED", customer: { isTraining: false } },
     include: { vehicle: { select: { id: true, brandId: true, firstRegistration: true } } },
     orderBy: [{ startMinute: "asc" }, { number: "asc" }],
   });
@@ -201,7 +201,7 @@ async function insuranceParties(sim: Sim) {
 
 /** Cars checked in on earlier days are worked on until they go home. */
 async function finishOpenWork(sim: Sim, site: SiteCast, cursor: Cursor) {
-  const ros = await db.repairOrder.findMany({ where: { siteId: site.id, kind: "CUSTOMER", status: { in: [...WORKABLE] }, openedOn: { lt: sim.day } }, select: { id: true }, orderBy: { number: "asc" } });
+  const ros = await db.repairOrder.findMany({ where: { siteId: site.id, kind: "CUSTOMER", status: { in: [...WORKABLE] }, openedOn: { lt: sim.day }, customer: { is: { isTraining: false } } }, select: { id: true }, orderBy: { number: "asc" } });
   for (const ro of ros) await work(sim, site, cursor, ro.id);
 }
 
@@ -283,7 +283,7 @@ async function internalRepair(sim: Sim, site: SiteCast, cursor: Cursor) {
   const km = between(sim.rng, 2, 30);
   await sim.step("internal repair", site.serviceManager, site.id, async (ctx) => {
     const car = await ctx.tx.vehicle.findFirst({
-      where: { siteId: site.id, stockType: "VO", status: { in: ["INTAKE", "RECONDITIONING"] }, repairOrders: { none: {} } },
+      where: { siteId: site.id, stockType: "VO", status: { in: ["INTAKE", "RECONDITIONING"] }, repairOrders: { none: {} }, voPurchases: { none: { customer: { isTraining: true } } } },
       orderBy: [{ stockInDate: "asc" }, { vin: "asc" }],
     });
     if (!car) return false;
@@ -309,7 +309,7 @@ async function internalRepair(sim: Sim, site: SiteCast, cursor: Cursor) {
 /** Mondays: the manufacturer answers last week's claims. The 15th: it pays those accepted a month ago. */
 async function warrantyDesk(sim: Sim, site: SiteCast) {
   if (sim.day.getUTCDay() === 1) {
-    const claims = await db.warrantyClaim.findMany({ where: { siteId: site.id, status: "SUBMITTED", submittedOn: { lte: addDays(sim.day, -7) } }, select: { id: true }, orderBy: { number: "asc" } });
+    const claims = await db.warrantyClaim.findMany({ where: { siteId: site.id, status: "SUBMITTED", submittedOn: { lte: addDays(sim.day, -7) }, ro: { customer: { is: { isTraining: false } } } }, select: { id: true }, orderBy: { number: "asc" } });
     for (const c of claims) {
       const accepted = unit(sim.rates.seed, c.id, "claim") < 0.92;
       await sim.step("warranty decision", site.serviceManager, site.id, (ctx) => decideWarrantyClaim(ctx, c.id, { decision: accepted ? "ACCEPTED" : "REJECTED", notes: accepted ? null : "Not covered: wear and tear" }));

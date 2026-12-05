@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { ActionResult } from "@/lib/errors";
+import { notifyChanged } from "@/lib/client-events";
 
 export type FormState = ActionResult<{ id?: string; redirectTo?: string }> | null;
 
@@ -32,6 +33,7 @@ export function ActionForm({
   useEffect(() => {
     if (!state) return;
     if (state.ok) {
+      notifyChanged();
       if (successMessage) toast.success(successMessage);
       if (state.data.redirectTo) router.push(state.data.redirectTo);
       else router.refresh();

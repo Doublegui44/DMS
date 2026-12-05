@@ -43,7 +43,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             {lead.stage === "NEW" && canEdit && <ActionButton action={contactLeadAction.bind(null, lead.id)} label={t("markContacted")} variant="outline" successMessage={t("leadContacted")} />}
             {open && canQuote && (
               <Button asChild size="sm">
-                <Link href={`/sales/quotes/new?lead=${lead.id}`}>
+                <Link href={`/sales/quotes/new?lead=${lead.id}`} data-testid="lead-new-quote">
                   <FileText /> {t("newQuote")}
                 </Link>
               </Button>

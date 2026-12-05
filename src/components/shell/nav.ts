@@ -17,7 +17,10 @@ export interface NavGroup {
 export const NAV: NavGroup[] = [
   {
     key: "dashboard",
-    items: [{ key: "dashboard", href: "/dashboard", resource: "dashboard", icon: "LayoutDashboard" }],
+    items: [
+      { key: "dashboard", href: "/dashboard", resource: "dashboard", icon: "LayoutDashboard" },
+      { key: "training", href: "/training", resource: "training.course", icon: "GraduationCap" },
+    ],
   },
   {
     key: "crm",

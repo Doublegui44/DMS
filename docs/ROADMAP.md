@@ -157,6 +157,36 @@ Goal: an installer that anyone can run on a Mac or a Windows PC with nothing els
 
 - **Done when:** on a clean Mac and a clean Windows PC, someone downloads the installer, opens the app, signs in with one click and runs the README demo script without installing anything else.
 
+## Phase 13 — Training new hires in the DMS
+Goal: a new hire learns the car business by doing each job's real work in the DMS, guided step by step. A panel beside the screens explains why each step matters, outlines what to click, ticks the step when the DMS records the action, and shows what the action did behind the scenes (invoice, journal entries, stock). Each mission ends with a short quiz. Delivered in three stages, with a review after the first (D-089, D-090).
+
+**Stage A — engine, intro, salesperson, service advisor**
+- [x] Schema: `TrainingProfile`, `TrainingRun`, `Customer.isTraining`, `txId` on events, audit rows and part movements (migration `training`)
+- [x] `modules/training`: curriculum as data, progress derived from the event and audit log (`evaluateRun`), quiz scoring, setup scripts, colleague scripts, panel and behind-the-scenes queries
+- [x] Training page (profile, tracks, missions), glossary page, mission panel with outlining, glossary hovers, behind the scenes and the quiz; English and French
+- [x] Tracks: Discover the dealership (3 missions), Salesperson (3), Service advisor (3)
+- [x] The simulator leaves training records alone
+- [x] Tests: progress, quiz and curriculum integrity (unit); a sale and a workshop visit played through the services, every setup (integration); Flow 10, a salesperson's sale through the panel (`tests/e2e/training.spec.ts`)
+
+**Stage B — Technician, Parts advisor, Parts manager, Accountant**
+- [x] Technician: the job card, clocking on and off, productivity
+- [x] Parts advisor: a trade customer at the counter, asking for a replaced part number
+- [x] Parts manager: reordering, receiving, matching the supplier invoice; dead stock and transfers
+- [x] Accountant: getting paid and lettering, paying suppliers, correcting with a reversal, month-end
+- [x] Step texts name the mission's records (`show`); outlined elements may name a bound value (`suggest-order-$partNumber`); a per-part **Order this part** on the reorder suggestions
+- [x] Tests: each new mission played through the services, every new setup (integration)
+
+**Stage C — Sales manager, Service manager, Dealer principal**
+- [x] Sales manager: protect the margin (approvals), buy a used car, order from the factory
+- [x] Service manager: quality and productivity, preparing a used car, warranty claims
+- [x] Dealer principal: run the group
+- [x] A "Start your training" card on the dashboard, and a note on `/admin/simulation` while training missions are in progress
+- [x] The VO purchase form starts from a known customer car (`?seller=&vehicle=`); the simulator leaves cars bought from training sellers to the trainee
+- [x] Tests: each new mission played through the services, every new setup (integration)
+- [x] README section completed and desktop smoke step (open Training, start the first mission)
+
+- **Done when:** a new hire of each job can open Training, follow their track to the end without help, and every step ticks on the real action.
+
 ## Later (not scheduled)
 - Spanish translation (add `messages/es.json` and `messages/server/es.json`; the i18n unit test checks the keys).
 - Multi-currency, only if demos need it.

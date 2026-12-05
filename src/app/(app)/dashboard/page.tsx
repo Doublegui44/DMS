@@ -1,4 +1,7 @@
+import Link from "next/link";
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
+import { GraduationCap } from "lucide-react";
 import { getRequestContext, query } from "@/lib/session";
 import { formatBp, formatMoney } from "@/lib/money";
 import { getCoreDashboard } from "@/modules/core";
@@ -6,6 +9,7 @@ import { getSalesDashboard } from "@/modules/sales";
 import { getPartsDashboard } from "@/modules/parts";
 import { getWorkshopDashboard } from "@/modules/workshop";
 import { getRoleDashboard } from "@/modules/reports";
+import { hasTrainingProfile, TRAINEE_COOKIE } from "@/modules/training";
 import { RoleWidgets } from "./role-widgets";
 import { PageHeader, Section } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
@@ -37,6 +41,9 @@ export default async function DashboardPage() {
   const parts = actor.permissions.has("parts.stock:view") ? await query((ctx) => getPartsDashboard(ctx)) : null;
   const workshop = actor.permissions.has("workshop.repair_order:view") ? await query((ctx) => getWorkshopDashboard(ctx)) : null;
   const role = await query((ctx) => getRoleDashboard(ctx));
+  // New here and not training yet (no profile, or one a reset deleted): point to the missions (D-089).
+  const traineeId = (await cookies()).get(TRAINEE_COOKIE)?.value;
+  const offerTraining = actor.permissions.has("training.course:view") && !(await query((ctx) => hasTrainingProfile(ctx, traineeId)));
 
   return (
     <div className="space-y-4">
@@ -47,6 +54,15 @@ export default async function DashboardPage() {
         ))}
         subtitle={t("subtitle")}
       />
+      {offerTraining && (
+        <Link href="/training" className="flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 hover:bg-primary/10" data-testid="training-card">
+          <GraduationCap className="size-5 shrink-0 text-primary" />
+          <span className="min-w-0">
+            <span className="block text-sm font-medium">{t("trainingTitle")}</span>
+            <span className="block text-xs text-muted-foreground">{t("trainingText")}</span>
+          </span>
+        </Link>
+      )}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Kpi label={t("customers")} value={d.customers} />
         {showStock && (

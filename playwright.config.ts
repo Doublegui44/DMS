@@ -4,7 +4,8 @@ import { config as loadEnv } from "dotenv";
 // e2e uses its own database (dms_e2e), reset and seeded while a production build is made
 // (scripts/e2e-server.sh; E2E_DEV=1 runs the dev server instead). D-076.
 const env = loadEnv({ path: ".env.e2e" }).parsed ?? {};
-const PORT = 3100;
+// E2E_PORT moves it when another app already listens on 3100.
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 const DEV = process.env.E2E_DEV === "1";
 
 export default defineConfig({

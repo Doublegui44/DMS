@@ -30,6 +30,7 @@ export function Topbar({ userName, roleLabels, sites, activeSiteId, businessDate
         {t("site")}
         <select
           aria-label={t("site")}
+          data-testid="site-switcher"
           className="h-7 min-w-0 max-w-56 truncate rounded-md border bg-background px-2 text-[13px] text-foreground"
           value={activeSiteId ?? ""}
           disabled={pending || sites.length < 2}

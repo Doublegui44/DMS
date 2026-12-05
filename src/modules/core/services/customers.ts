@@ -26,13 +26,15 @@ function normalise(data: ReturnType<typeof customerInputSchema.parse>) {
   };
 }
 
-export async function createCustomer(ctx: ServiceContext, input: CustomerInput) {
+/** `isTraining`: created by a training mission (D-089), so the simulator leaves it alone. */
+export async function createCustomer(ctx: ServiceContext, input: CustomerInput, opts: { isTraining?: boolean } = {}) {
   ctx.require("customer", "create", input.homeSiteId ?? ctx.siteId);
   const data = normalise(parseInput(customerInputSchema, input));
   const number = await nextDocumentNumber(ctx, { docType: "CUSTOMER", scope: "GROUP" });
   const customer = await ctx.tx.customer.create({
     data: {
       ...data,
+      isTraining: opts.isTraining ?? false,
       number,
       accountCode: customerAccountCode(number),
       homeSiteId: data.homeSiteId ?? ctx.siteId,
