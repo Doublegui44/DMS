@@ -44,7 +44,8 @@
     "productivity": "Productivité",
     "labourCatalogue": "Barème main-d'œuvre",
     "oemPortal": "Portail constructeur",
-    "training": "Formation"
+    "training": "Formation",
+    "miniature": "Maquette"
   },
   "common": {
     "search": "Rechercher…",
@@ -1865,7 +1866,8 @@
     "workshopPlanner": "Planning atelier",
     "oemPortal": "Portail constructeur",
     "training": "Formation",
-    "trainingGlossary": "Glossaire de la concession"
+    "trainingGlossary": "Glossaire de la concession",
+    "miniature": "Concession miniature"
   },
   "roles": {
     "ADMIN": "Administrateur",
@@ -2163,5 +2165,60 @@
       "OUT": "Sortie de stock"
     },
     "effectsLegend": "● ce que le DMS a enregistré · ○ une ligne du journal d’audit (qui a fait quoi)"
+  },
+  "miniature": {
+    "title": "Concession miniature",
+    "subtitle": "Le site en maquette : son équipe joue ce que le DMS enregistre, en rejouant une journée ou en direct.",
+    "mode": "Mode",
+    "replay": "Rejouer une journée",
+    "live": "Direct",
+    "day": "Journée",
+    "play": "Lecture",
+    "pause": "Pause",
+    "restart": "Revenir à l'ouverture",
+    "speed": "Vitesse",
+    "scrubber": "Heure de la journée",
+    "noSite": "Choisissez un site dans la barre du haut pour voir sa concession.",
+    "noDays": "Rien n'a encore été enregistré sur ce site.",
+    "replayHint": "Une journée à {site} rejouée. Chaque scène est une commande du DMS ; les panneaux additionnent ce qu'elle a écrit : écritures, factures, encaissements. Survolez un personnage pour savoir qui c'est.",
+    "liveHint": "Ce qui se passe à {site} à partir de maintenant. Travaillez dans un autre onglet, ou lancez le simulateur depuis Admin › Simulation, et regardez ici.",
+    "liveStatus": "Direct · date de gestion {date}",
+    "catchingUp": "Rattrapage · {n} scènes",
+    "skipToNow": "Aller au présent",
+    "ticker": "Ce qui s'est passé",
+    "tickerEmpty": "Rien pour l'instant : lancez la lecture.",
+    "tickerEmptyLive": "En attente de la prochaine action sur ce site…",
+    "behindTheScenes": "En coulisses",
+    "entriesCount": "{n, plural, one {# écriture} other {# écritures}}",
+    "dayEnd": "Fin de journée",
+    "customer": "Client",
+    "zones": {
+      "vn": "NEUF",
+      "vo": "OCCASION",
+      "backOffice": "Comptabilité",
+      "parts": "Magasin",
+      "workshop": "Atelier",
+      "showroom": "Showroom",
+      "reception": "Réception atelier",
+      "delivery": "Livraison",
+      "ready": "PRÊTS"
+    },
+    "billboards": {
+      "clock": "Heure",
+      "live": "DIRECT",
+      "carsSold": "Voitures vendues",
+      "rosInvoiced": "OR facturés",
+      "partsSold": "Pièces vendues",
+      "cashIn": "Encaissé",
+      "entries": "Écritures"
+    },
+    "bubbles": {
+      "approved": "Remise accordée",
+      "rejected": "Remise refusée",
+      "asked": "Je peux faire cette remise ?",
+      "sold": "Vendue !",
+      "hours": "Fin de pointage · {h} h",
+      "to": "Transfert vers {site}"
+    }
   }
 }

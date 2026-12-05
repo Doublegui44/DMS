@@ -44,7 +44,8 @@
     "productivity": "Productivity",
     "labourCatalogue": "Labour catalogue",
     "oemPortal": "OEM portal",
-    "training": "Training"
+    "training": "Training",
+    "miniature": "Miniature"
   },
   "common": {
     "search": "Search…",
@@ -1865,7 +1866,8 @@
     "workshopPlanner": "Workshop planner",
     "oemPortal": "Manufacturer portal",
     "training": "Training",
-    "trainingGlossary": "Dealer glossary"
+    "trainingGlossary": "Dealer glossary",
+    "miniature": "Miniature dealership"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -2163,5 +2165,60 @@
       "OUT": "Out of stock"
     },
     "effectsLegend": "● something the DMS recorded · ○ a line in the audit log (who did what)"
+  },
+  "miniature": {
+    "title": "Miniature dealership",
+    "subtitle": "The site as a scale model: its staff act out what the DMS records, replaying a day or live.",
+    "mode": "Mode",
+    "replay": "Replay a day",
+    "live": "Live",
+    "day": "Day",
+    "play": "Play",
+    "pause": "Pause",
+    "restart": "Back to opening time",
+    "speed": "Speed",
+    "scrubber": "Time of day",
+    "noSite": "Choose a site in the top bar to see its dealership.",
+    "noDays": "Nothing has been recorded at this site yet.",
+    "replayHint": "Replaying a business day at {site}. Each scene is one command of the DMS; the billboards add up what it wrote: entries, invoices, cash. Hover a figure to see who it is.",
+    "liveHint": "Acting out what happens at {site} from now on. Work in another tab, or run the simulator from Admin › Simulation, and watch it here.",
+    "liveStatus": "Live · business date {date}",
+    "catchingUp": "Catching up · {n} scenes",
+    "skipToNow": "Skip to now",
+    "ticker": "What happened",
+    "tickerEmpty": "Nothing yet: press play.",
+    "tickerEmptyLive": "Waiting for the next action at this site…",
+    "behindTheScenes": "Behind the scenes",
+    "entriesCount": "{n, plural, one {# entry} other {# entries}}",
+    "dayEnd": "The day ends",
+    "customer": "Customer",
+    "zones": {
+      "vn": "NEW",
+      "vo": "USED",
+      "backOffice": "Accounts",
+      "parts": "Parts",
+      "workshop": "Workshop",
+      "showroom": "Showroom",
+      "reception": "Service reception",
+      "delivery": "Delivery",
+      "ready": "READY"
+    },
+    "billboards": {
+      "clock": "Time",
+      "live": "LIVE",
+      "carsSold": "Cars sold",
+      "rosInvoiced": "ROs invoiced",
+      "partsSold": "Parts sold",
+      "cashIn": "Cash in",
+      "entries": "Entries"
+    },
+    "bubbles": {
+      "approved": "Discount approved",
+      "rejected": "Discount refused",
+      "asked": "Can I give this discount?",
+      "sold": "Sold!",
+      "hours": "Clocked off · {h} h",
+      "to": "Transfer to {site}"
+    }
   }
 }

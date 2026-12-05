@@ -93,6 +93,8 @@ Sign in as `admin@dms.test` and open **Simulation**. Run 7 days for all sites: e
 
 The same runner exists on the command line: `npm run simulate -- --days 7`.
 
+To watch it happen, open **Miniature** in a second tab first and click **Live**: the site's staff, as little figures, act out each command as the runner writes it (customers walk in, cars drive to the bays, the parts van unloads), and the rooftop boards add up cars sold, repair orders invoiced, parts sold, cash in and journal entries. Click **Skip to now** when a busy day queues up.
+
 ### 6. Month-end close — accountant
 
 Sign in as `accountant@dms.test`. **Reports** holds the P&L by department, the VAT return, receivables and payables ageing, stock value and the FEC export. In **Periods**, the last finished month is still open; its close checklist checks that earlier months are locked, the month has ended, no invoice is left in draft and the trial balance balances. **Lock period**: from then on nothing can be posted into that month, corrections go through reversals and credit notes.
@@ -104,6 +106,10 @@ Every invoice, order form, repair order and warranty claim also prints as a PDF 
 **Training** in the menu (or the **Start your training** card on the dashboard) teaches the car business by doing each job's real work. A new hire gives a first name, the job they are joining and a site, then follows **Discover the dealership** and their job's track: salesperson, sales manager, service advisor, technician, service manager, parts advisor, parts manager, accountant or dealer principal. A manager's track comes after the tracks of the people they manage (a sales manager also gets the salesperson's), and every track stays open to everyone. Each mission creates the records it starts from (a customer and their car, a colleague's quote waiting for approval, a car the factory has built, a warranty claim with the manufacturer, a part to reorder, an unpaid company invoice), and a panel beside the screens explains why each step matters, outlines what to click, and ticks the step when the DMS records the action. **Behind the scenes** then shows what the action did: the invoice, the journal entries, the stock movements. When a step is another job's (a manager approving a discount, the technician's work), **Ask …** has that colleague do it. A short quiz closes each mission; **Glossary** explains the dealer's vocabulary.
 
 A quick demo: sign in as `sales.manager.nantes@dms.test`, open **Training**, choose *Sales manager* and start **Protect the margin**. A salesperson's quote at 8 % off waits for you: find it on the Pipeline, read its margin in the dealer view, then approve it; the step ticks and **Behind the scenes** shows what the approval changed. Missions run on the shared demo data, so a simulation run moves the trainees' business date too: `/admin/simulation` says when missions are in progress.
+
+### Miniature dealership
+
+**Miniature** in the menu shows the active site as a small isometric model. Every member of staff is a figure, and every command recorded in the DMS becomes a short scene: the advisor checks a car in and it drives to a free bay, the technician walks to it when clocking on, the parts counter hands over a box, the accountant files a payment. **Replay a day** plays any past business day from 08:00 to 19:00 (1× to 60×, with a scrubber); **Live** acts out what anyone does in the DMS from now on. The list beside the model links each scene to its record, and **Behind the scenes** shows what that command wrote: entries, invoices, stock movements.
 
 ### Reset
 

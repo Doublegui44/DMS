@@ -187,6 +187,13 @@ Goal: a new hire learns the car business by doing each job's real work in the DM
 
 - **Done when:** a new hire of each job can open Training, follow their track to the end without help, and every step ticks on the real action.
 
+## Phase 14 — Miniature dealership
+Goal: watch the dealership at work. A screen shows the active site as an isometric model whose figures (one per member of staff) act out what the DMS records, in a replay of a past business day or live (D-092).
+- [x] `modules/miniature`: audit rows grouped by transaction into scenes (`toScenes`, pure), the figure taken from the record, a time of day for replay (`scheduleDay`, pure), the site's staff, its days, the cars on site at the start of a day, a live feed by cursor
+- [x] `components/miniature`: the director (routes, bookings, cars in lots and bays, billboards, night), the SVG model, the list of scenes with links and **Behind the scenes**; English and French
+- [x] Tests: scenes, schedule and director (unit); a workshop day and a live feed played through the services (integration); Flow 11, replay and live (`tests/e2e/miniature.spec.ts`)
+- **Done when:** a demo can replay yesterday at any site and watch a simulated week happen live, every scene linked to the record it acted.
+
 ## Later (not scheduled)
 - Spanish translation (add `messages/es.json` and `messages/server/es.json`; the i18n unit test checks the keys).
 - Multi-currency, only if demos need it.
