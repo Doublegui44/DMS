@@ -28,10 +28,3 @@ export function technicianKpis(a: { availableCentiHours: number; clockedCentiHou
 export function fitsCapacity(a: { capacityCentiHours: number; bookedCentiHours: number; addCentiHours: number }): boolean {
   return a.bookedCentiHours + a.addCentiHours <= a.capacityCentiHours;
 }
-
-/** The Monday of the week of a date, and the six working days (Mon–Sat) of that week. */
-export function weekOf(date: Date): Date[] {
-  const wd = date.getUTCDay();
-  const monday = addDays(date, wd === 0 ? -6 : 1 - wd);
-  return Array.from({ length: 6 }, (_, i) => addDays(monday, i));
-}

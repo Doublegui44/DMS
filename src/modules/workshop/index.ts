@@ -3,6 +3,7 @@ export * from "./domain/time";
 export * from "./domain/pricing";
 export * from "./domain/workflow";
 export * from "./domain/productivity";
+export * from "./domain/calendar";
 export * from "./domain/checkin";
 export * from "./schemas/workshop";
 export { workshopSettings, labourRates, type WorkshopSettings } from "./services/shared";

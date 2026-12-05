@@ -22,6 +22,7 @@ import {
   type VehicleInput,
 } from "@/modules/core";
 import { createUser, seedRolesAndPermissions, type RoleKey } from "@/modules/admin";
+import { lastWorkshopDay } from "@/modules/workshop";
 import { composeHooks, seedAccounting } from "./accounting";
 import { partsSeeder } from "./parts";
 import { workshopSeeder } from "./workshop";
@@ -425,7 +426,9 @@ async function seedVehicles(
 export async function seed() {
   faker.seed(SEED);
   const started = Date.now();
-  const today = localToday();
+  // The dealer is closed on Sundays (D-088): seeded on a Sunday, the demo starts on Saturday, so the
+  // planner has today's arrivals to check in and a simulated day has work to do.
+  const today = lastWorkshopDay(localToday());
   const { brands, sites } = await seedOrganisation(today);
   await seedUsers(sites);
   const customerIds = await seedCustomers(sites, brands);

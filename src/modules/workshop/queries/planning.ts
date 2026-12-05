@@ -3,7 +3,8 @@ import type { Prisma } from "@prisma/client";
 import type { ServiceContext } from "@/lib/context";
 import { addDays } from "@/lib/dates";
 import { pageArgs, type ListParams } from "@/lib/list";
-import { technicianKpis, weekOf, workingDays } from "../domain/productivity";
+import { technicianKpis, workingDays } from "../domain/productivity";
+import { nextWorkshopDay, plannerWeek } from "../domain/calendar";
 import { allowedSites, siteWhere, workshopSite } from "./scope";
 
 const isoDay = (d: Date) => d.toISOString().slice(0, 10);
@@ -12,7 +13,7 @@ export async function getPlanner(ctx: ServiceContext, a: { siteId?: string | nul
   ctx.require("workshop.appointment", "view");
   const siteId = await workshopSite(ctx, a.siteId);
   const anchor = a.week && /^\d{4}-\d{2}-\d{2}$/.test(a.week) ? new Date(`${a.week}T00:00:00Z`) : ctx.businessDate;
-  const days = weekOf(anchor);
+  const days = plannerWeek(anchor);
   const [technicians, appointments, sites] = await Promise.all([
     ctx.tx.technician.findMany({ where: { siteId, active: true }, include: { user: { select: { id: true, firstName: true, lastName: true } } }, orderBy: { user: { lastName: "asc" } } }),
     ctx.tx.appointment.findMany({
@@ -66,6 +67,8 @@ export async function getAppointmentFormData(ctx: ServiceContext, a: { siteId?: 
     technicians: technicians.map((t) => ({ value: t.userId, label: `${t.user.firstName} ${t.user.lastName}` })),
     bays: bays.map((b) => ({ value: b.id, label: b.name })),
     vehicle,
+    /** Today, or the next day the workshop is open. */
+    defaultDate: isoDay(nextWorkshopDay(ctx.businessDate)),
   };
 }
 

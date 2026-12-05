@@ -15,6 +15,8 @@ import {
   completeJob,
   decideJob,
   decideWarrantyClaim,
+  getAppointmentFormData,
+  getPlanner,
   getProductivity,
   invoiceRepairOrder,
   qualityCheck,
@@ -82,6 +84,20 @@ describe("check-in and appointments", () => {
     const job = await db.roJob.findFirstOrThrow({ where: { roId: ro.id } });
     expect(job).toMatchObject({ description: "Noise when braking", technicianId: org.technician.userId, payer: "CUSTOMER" });
     await expect(checkedIn()).rejects.toThrow(ConflictError); // already in the workshop
+  });
+
+  it("keeps Sundays closed: no booking that day, and on a Sunday the planner and the form move on to Monday (D-088)", async () => {
+    await expect(
+      as(org.advisor, (ctx) =>
+        bookAppointment(ctx, { siteId: org.siteA.id, customerId: org.customer.id, vehicleId: org.car.id, date: "2026-03-22", startMinute: "08:30", plannedCentiHours: "1", concern: "Sunday visit" }),
+      ),
+    ).rejects.toThrow("The workshop is closed on Sundays");
+    const sunday = new Date("2026-03-15");
+    const planner = await as(org.advisor, (ctx) => getPlanner(ctx, { siteId: org.siteA.id }), sunday);
+    expect(planner.days).toEqual(["2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-21"]);
+    const form = await as(org.advisor, (ctx) => getAppointmentFormData(ctx, { siteId: org.siteA.id }), sunday);
+    expect(form.defaultDate).toBe("2026-03-16");
+    expect((await as(org.advisor, (ctx) => getAppointmentFormData(ctx, { siteId: org.siteA.id }))).defaultDate).toBe("2026-03-16"); // an open day: today
   });
 });
 

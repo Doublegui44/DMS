@@ -301,7 +301,7 @@ async function reseedDemo() {
   const r = await dialog.showMessageBox(win!, {
     type: "warning",
     message: "Reseed the demo at today's date?",
-    detail: "Six months of history are generated again, ending today. It takes a few minutes, and everything done in the app until now is replaced.",
+    detail: "Six months of history are generated again, ending today, or on Saturday if today is a Sunday (the dealer is closed). It takes a few minutes, and everything done in the app until now is replaced.",
     buttons: ["Reseed", "Cancel"],
     defaultId: 1,
     cancelId: 1,

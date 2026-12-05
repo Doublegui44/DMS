@@ -4,6 +4,7 @@ import { ConflictError, NotFoundError, ValidationError } from "@/lib/errors";
 import { parseInput } from "@/lib/validation";
 import { nextDocumentNumber } from "@/modules/core";
 import { fitsCapacity } from "../domain/productivity";
+import { isWorkshopOpen } from "../domain/calendar";
 import { formatHours } from "../domain/time";
 import { appointmentInputSchema, type AppointmentInput } from "../schemas/workshop";
 import { siteCode } from "./shared";
@@ -27,6 +28,7 @@ export async function bookAppointment(ctx: ServiceContext, input: AppointmentInp
   const data = parseInput(appointmentInputSchema, input);
   ctx.require("workshop.appointment", "create", data.siteId);
   if (data.date.getTime() < ctx.businessDate.getTime()) throw new ValidationError("The date has passed", { date: ["Today or later"] });
+  if (!isWorkshopOpen(data.date)) throw new ValidationError("The workshop is closed on Sundays", { date: ["Choose Monday to Saturday"] });
   const vehicle = await ctx.tx.vehicle.findUnique({ where: { id: data.vehicleId } });
   if (!vehicle) throw new ValidationError("Unknown vehicle", { vehicleId: ["Choose a vehicle"] });
   const customer = await ctx.tx.customer.findUnique({ where: { id: data.customerId } });

@@ -39,6 +39,7 @@ test.describe("Flow 7 — simulation", () => {
     await expect(latest).toContainText("Balanced");
     await expect(latest).toContainText("Stock reconciled");
     await expect(latest).toContainText("OK");
+    // The seed never leaves the clock on a Sunday (D-088), so the day run is an open one, with cars to check in.
     await expect(page.getByTestId("sim-counts")).toContainText(/check-in/i);
   });
 

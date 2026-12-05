@@ -146,7 +146,9 @@ test("reseeds six months of history ending today", async () => {
   await expect(page).toHaveURL(/^file:/, { timeout: 10_000 });
   await expect(page).toHaveURL(/\/login$/, { timeout: 1_100_000 });
   await signInAs(page, "admin@dms.test");
-  const today = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  const day = new Date();
+  if (day.getDay() === 0) day.setDate(day.getDate() - 1); // the dealer is closed on Sundays: the seed ends on Saturday (D-088)
+  const today = day.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
   await expect(page.getByTestId("business-date")).toHaveText(today);
   expect(fs.readFileSync(path.join(userData, "logs", "main.log"), "utf8")).toMatch(/Demo reseeded in \d+ s/);
   await app.close();

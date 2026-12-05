@@ -50,7 +50,7 @@ export default async function PlannerPage({ searchParams }: { searchParams: Prom
         <div className="flex flex-wrap gap-1 pt-1">
           {a.date.toISOString().slice(0, 10) === d.today && (
             <Button asChild size="sm" variant="outline" className="h-6 px-2 text-[11px]">
-              <Link href={`/workshop/repair-orders/new?appointment=${a.id}`}>{t("checkIn")}</Link>
+              <Link href={`/workshop/repair-orders/new?appointment=${a.id}`} data-testid="appointment-check-in">{t("checkIn")}</Link>
             </Button>
           )}
           <ActionButton action={cancelAppointmentAction.bind(null, a.id, false)} label={t("cancel")} variant="ghost" confirm={t("cancelAppointmentConfirm")} />

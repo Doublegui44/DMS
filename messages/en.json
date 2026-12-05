@@ -1462,7 +1462,7 @@
     "payment": "Payment",
     "plannedHours": "Planned hours",
     "planner": "Workshop planner",
-    "plannerHint": "Appointments by technician and day; bars show booked hours against capacity.",
+    "plannerHint": "Appointments by technician and day, Monday to Saturday; bars show booked hours against capacity.",
     "preSaleService": "Pre-sale inspection and service",
     "previousWeek": "Previous week",
     "productivity": "Productivity and efficiency",

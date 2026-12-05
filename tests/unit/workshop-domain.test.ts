@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { clockedCentiHours, formatMinute, hoursToCentiHours, minutesToCentiHours, parseHhmm } from "@/modules/workshop/domain/time";
 import { jobTotal, labourAmount, labourRateFor, partAmount, partsPriceClassFor, revenueKeysFor } from "@/modules/workshop/domain/pricing";
 import { canHandOver, checkMileage, invoiceableJobs, jobMayProceed, readyForQualityCheck } from "@/modules/workshop/domain/workflow";
-import { fitsCapacity, technicianKpis, weekOf, workingDays } from "@/modules/workshop/domain/productivity";
+import { fitsCapacity, technicianKpis, workingDays } from "@/modules/workshop/domain/productivity";
+import { isWorkshopOpen, lastWorkshopDay, nextWorkshopDay, plannerWeek } from "@/modules/workshop/domain/calendar";
 import { parseDamages } from "@/modules/workshop/domain/checkin";
 
 const d = (s: string) => new Date(`${s}T00:00:00Z`);
@@ -97,11 +98,29 @@ describe("productivity and efficiency", () => {
     expect(k.utilisedBp).toBe(8800);
     expect(technicianKpis({ availableCentiHours: 0, clockedCentiHours: 0, billedCentiHours: 0 })).toEqual({ productivityBp: 0, efficiencyBp: 0, utilisedBp: 0 });
   });
-  it("checks capacity and builds the week", () => {
+  it("checks capacity", () => {
     expect(fitsCapacity({ capacityCentiHours: 780, bookedCentiHours: 600, addCentiHours: 180 })).toBe(true);
     expect(fitsCapacity({ capacityCentiHours: 780, bookedCentiHours: 600, addCentiHours: 181 })).toBe(false);
-    const week = weekOf(d("2026-03-08")); // Sunday
-    expect(week[0].toISOString().slice(0, 10)).toBe("2026-03-02");
-    expect(week).toHaveLength(6);
+  });
+});
+
+describe("workshop calendar (D-088)", () => {
+  const iso = (x: Date) => x.toISOString().slice(0, 10);
+  it("is open Monday to Saturday", () => {
+    expect(["2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-14"].every((s) => isWorkshopOpen(d(s)))).toBe(true);
+    expect(isWorkshopOpen(d("2026-03-15"))).toBe(false); // Sunday
+  });
+  it("moves a Sunday to the next or the last open day, and keeps an open day", () => {
+    expect(iso(nextWorkshopDay(d("2026-03-15")))).toBe("2026-03-16");
+    expect(iso(lastWorkshopDay(d("2026-03-15")))).toBe("2026-03-14");
+    expect(iso(nextWorkshopDay(d("2026-03-14")))).toBe("2026-03-14");
+    expect(iso(lastWorkshopDay(d("2026-03-16")))).toBe("2026-03-16");
+  });
+  it("plans Monday to Saturday: the week of the day, or the coming week on a Sunday", () => {
+    const week = ["2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-14"];
+    expect(plannerWeek(d("2026-03-09")).map(iso)).toEqual(week); // Monday
+    expect(plannerWeek(d("2026-03-14")).map(iso)).toEqual(week); // Saturday
+    expect(plannerWeek(d("2026-03-08")).map(iso)).toEqual(week); // the Sunday before
+    expect(plannerWeek(d("2026-03-15")).map(iso)[0]).toBe("2026-03-16"); // the Sunday after: next week
   });
 });

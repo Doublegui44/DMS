@@ -132,7 +132,7 @@ test.describe("workshop", () => {
     const pmp = cents(await page.getByTestId("stock-pmp").innerText());
     expect(startOnHand).toBeGreaterThan(0);
 
-    // The customer phones: an appointment today.
+    // The customer phones: an appointment today (the seeded business date is never a Sunday, D-088).
     const vehicleId = await customerCar(page, "Peugeot");
     const concern = `E2E service ${Date.now()}`;
     await page.goto(`/workshop/planner/new?vehicle=${vehicleId}`);

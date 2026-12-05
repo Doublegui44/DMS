@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { query } from "@/lib/session";
-import { isoDate } from "@/lib/dates";
 import type { SearchParams } from "@/lib/list";
 import { getAppointmentFormData, searchServiceVehicles } from "@/modules/workshop";
 import { PageHeader, Section } from "@/components/shared/page-header";
@@ -20,10 +19,7 @@ export default async function NewAppointmentPage({ searchParams }: { searchParam
   const sp = await searchParams;
   const t = await getTranslations("workshop");
   const q = one(sp.q) ?? "";
-  const [form, today] = await Promise.all([
-    query((ctx) => getAppointmentFormData(ctx, { siteId: one(sp.site), vehicleId: one(sp.vehicle) }), { resource: "workshop.appointment", action: "create" }),
-    query(async (ctx) => ctx.businessDate),
-  ]);
+  const form = await query((ctx) => getAppointmentFormData(ctx, { siteId: one(sp.site), vehicleId: one(sp.vehicle) }), { resource: "workshop.appointment", action: "create" });
   const found = q && !form.vehicle ? await query((ctx) => searchServiceVehicles(ctx, q)) : [];
   const v = form.vehicle;
   return (
@@ -71,7 +67,7 @@ export default async function NewAppointmentPage({ searchParams }: { searchParam
               { name: "customerId", label: "", type: "hidden", defaultValue: v.owner.id },
               { name: "siteId", label: t("site"), type: "select", options: form.sites, defaultValue: form.siteId },
               { name: "technicianId", label: t("technician"), type: "select", options: form.technicians, empty: t("unassigned"), testId: "appt-technician" },
-              { name: "date", label: t("date"), type: "date", defaultValue: isoDate(today), testId: "appt-date" },
+              { name: "date", label: t("date"), type: "date", defaultValue: form.defaultDate, testId: "appt-date" },
               { name: "startMinute", label: t("startTime"), defaultValue: "08:30", testId: "appt-time" },
               { name: "plannedCentiHours", label: t("plannedHours"), defaultValue: "1", testId: "appt-hours" },
               { name: "bayId", label: t("bay"), type: "select", options: form.bays, empty: "—" },

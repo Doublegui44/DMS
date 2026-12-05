@@ -1462,7 +1462,7 @@
     "payment": "Règlement",
     "plannedHours": "Heures prévues",
     "planner": "Planning atelier",
-    "plannerHint": "Rendez-vous par technicien et par jour ; les barres comparent les heures réservées à la capacité.",
+    "plannerHint": "Rendez-vous par technicien et par jour, du lundi au samedi ; les barres comparent les heures réservées à la capacité.",
     "preSaleService": "Contrôle et entretien avant vente",
     "previousWeek": "Semaine précédente",
     "productivity": "Productivité et efficience",

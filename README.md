@@ -29,7 +29,7 @@ The first start loads the demo data in a few seconds, then shows the sign-in pag
 
 The **Demo** menu holds:
 - **Reset demo…** goes back to the demo data the app shipped with, in a few seconds.
-- **Reseed at today's date…** generates six months of history ending today, in 3–5 minutes.
+- **Reseed at today's date…** generates six months of history ending today, in 3–5 minutes. The dealer is closed on Sundays, so on a Sunday the history ends on Saturday.
 - **Open data folder** and **Open logs**, which help when something goes wrong. The data lives in `~/Library/Application Support/DMS Simulator` on macOS and in `%APPDATA%\DMS Simulator` on Windows; uninstalling the app leaves it there.
 
 To build the Mac installer yourself (needs `pg_dump` 17, for example from Homebrew's `postgresql@17`):
@@ -53,7 +53,7 @@ Every step below changes stock, invoices, journal entries and KPIs in the same t
 In the desktop app, use **Demo → Reset demo…** (or **Reseed at today's date…**) instead, and skip to the next paragraph. From a clone of the repository:
 
 ```bash
-npm run db:reset              # six months of history up to today; earlier months locked, the last finished one left open
+npm run db:reset              # six months of history up to today (Saturday, on a Sunday); earlier months locked, the last finished one left open
 npm run dev
 ```
 
