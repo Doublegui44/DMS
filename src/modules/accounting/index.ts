@@ -2,6 +2,7 @@
 export * from "./domain/vat";
 export * from "./domain/entry";
 export * from "./domain/periods";
+export * from "./domain/year-end";
 export * from "./domain/trial-balance";
 export * from "./domain/default-chart";
 export * from "./schemas/accounting";

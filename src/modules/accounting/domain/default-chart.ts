@@ -18,6 +18,7 @@ export const DEFAULT_ACCOUNTS: AccountDef[] = [
   { code: "101000", label: "Capital social", type: "EQUITY" },
   { code: "110000", label: "Report à nouveau", type: "EQUITY" },
   { code: "120000", label: "Résultat de l'exercice", type: "EQUITY" },
+  { code: "129000", label: "Résultat de l'exercice (perte)", type: "EQUITY" },
   { code: "164000", label: "Emprunts auprès des établissements de crédit", type: "LIABILITY" },
   { code: "181000", label: "Comptes de liaison des établissements", type: "EQUITY" },
   // Class 2 — fixed assets
@@ -150,6 +151,8 @@ export const DEFAULT_MAPPINGS: Record<string, string> = {
   TREASURY_TRADE_IN: "467400", // the trade-in purchase (Cr 467400) offsets the customer's invoice
   CAPITAL: "101000",
   OPENING_BALANCE: "890000",
+  YEAR_RESULT_PROFIT: "120000", // the year-end close carries a profit here (D-095)
+  YEAR_RESULT_LOSS: "129000", // … and a loss here
   SUSPENSE: "471000",
   SITE_LIAISON: "181000", // stock moved between sites of the same legal entity nets to zero
 };

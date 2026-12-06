@@ -23,6 +23,7 @@ import { canLock, closeChecklist, periodBounds, periodOf } from "@/modules/accou
 import { netResult, trialBalance } from "@/modules/accounting/domain/trial-balance";
 import { accountClass, DEFAULT_ACCOUNTS, DEFAULT_MAPPINGS } from "@/modules/accounting/domain/default-chart";
 import { dueSupplierItems } from "@/modules/accounting/domain/payment-run";
+import { buildYearEndEntry, carriedForward, YEAR_END_SOURCE, yearResult, type ResultBalance } from "@/modules/accounting/domain/year-end";
 
 const total = (lines: { debitCents: number; creditCents: number }[]) => ({
   d: sumCents(lines.map((l) => l.debitCents)),
@@ -375,6 +376,86 @@ describe("periods and close", () => {
     const checks = closeChecklist({ ...base, draftInvoices: 2 });
     expect(checks.find((c) => c.key === "draft_invoices")!.ok).toBe(false);
     expect(canLock(checks)).toBe(true);
+  });
+  it("announces the year-end close on December only, without blocking", () => {
+    const dec = closeChecklist({ ...base, period: { year: 2026, month: 12, status: "OPEN" }, businessDate: new Date("2027-01-04"), yearResultCents: -500 });
+    const yearEnd = dec.find((c) => c.key === "year_end")!;
+    expect(yearEnd).toMatchObject({ ok: true, blocking: false, resultCents: -500 });
+    expect(yearEnd.message).toContain("2026");
+    expect(canLock(dec)).toBe(true);
+    expect(closeChecklist({ ...base, yearResultCents: 100 }).some((c) => c.key === "year_end")).toBe(false);
+  });
+});
+
+describe("year-end close (D-095)", () => {
+  const balances: ResultBalance[] = [
+    { accountCode: "707100", departmentCode: "VN", debitCents: 1_000, creditCents: 501_000 },
+    { accountCode: "706100", departmentCode: "WORKSHOP", debitCents: 0, creditCents: 80_000 },
+    { accountCode: "607100", departmentCode: "VN", debitCents: 420_000, creditCents: 0 },
+    { accountCode: "641000", departmentCode: "OVERHEAD", debitCents: 120_000, creditCents: 0 },
+    { accountCode: "709000", departmentCode: "VN", debitCents: 300, creditCents: 300 }, // nets to zero: no line
+    { accountCode: "411000", departmentCode: null, debitCents: 9_999, creditCents: 0 }, // balance sheet: ignored
+  ];
+  const draft = (b: ResultBalance[]) => buildYearEndEntry({ siteId: "s1", year: 2026, journalCode: "OD", balances: b });
+  const net = (d: EntryDraft) => sumCents(d.lines.map((l) => l.debitCents - l.creditCents));
+
+  it("brings every income and expense balance to zero, per department, and carries the result", () => {
+    const d = draft(balances)!;
+    expect(d).toMatchObject({ entryDate: new Date("2026-12-31T00:00:00Z"), sourceType: YEAR_END_SOURCE, sourceId: "2026", journalCode: "OD" });
+    expect(net(d)).toBe(0);
+    expect(d.lines.some((l) => "code" in l.account && (l.account.code === "411000" || l.account.code === "709000"))).toBe(false);
+    const vn = d.lines.find((l) => "code" in l.account && l.account.code === "707100")!;
+    expect(vn).toMatchObject({ debitCents: 500_000, creditCents: 0, departmentCode: "VN" });
+    expect(yearResult(balances)).toBe(40_000);
+    expect(d.lines.at(-1)).toMatchObject({ account: { key: "YEAR_RESULT_PROFIT" }, creditCents: 40_000, debitCents: 0 });
+  });
+
+  it("carries a loss to the loss account", () => {
+    const d = draft([{ accountCode: "641000", departmentCode: "OVERHEAD", debitCents: 7_000, creditCents: 0 }])!;
+    expect(d.lines.at(-1)).toMatchObject({ account: { key: "YEAR_RESULT_LOSS" }, debitCents: 7_000 });
+    expect(net(d)).toBe(0);
+  });
+
+  it("has no result line when income equals expenses, and nothing at all when every balance is zero", () => {
+    const even = draft([
+      { accountCode: "707300", departmentCode: "PARTS", debitCents: 0, creditCents: 2_500 },
+      { accountCode: "607300", departmentCode: "PARTS", debitCents: 2_500, creditCents: 0 },
+    ])!;
+    expect(even.lines).toHaveLength(2);
+    expect(net(even)).toBe(0);
+    expect(draft([{ accountCode: "707100", departmentCode: "VN", debitCents: 10, creditCents: 10 }])).toBeNull();
+    expect(draft([])).toBeNull();
+  });
+
+  it("balances whatever the movements (200 random years)", () => {
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const codes = ["707100", "707200", "706100", "607100", "607300", "641000", "658000", "709000"];
+    for (let i = 0; i < 200; i++) {
+      const b = codes.map((accountCode) => ({ accountCode, departmentCode: "VN" as const, debitCents: Math.floor(rnd() * 1e7), creditCents: Math.floor(rnd() * 1e7) }));
+      const d = draft(b);
+      if (d) expect(net(d)).toBe(0);
+    }
+  });
+
+  it("opens the next year with balance-sheet balances per party, and any unclosed result to carry", () => {
+    const opening = carriedForward([
+      { accountCode: "411000", partyType: "CUSTOMER", partyId: "c2", debitCents: 300, creditCents: 100 },
+      { accountCode: "411000", partyType: "CUSTOMER", partyId: "c1", debitCents: 50, creditCents: 50 },
+      { accountCode: "512000", partyType: null, partyId: null, debitCents: 1_600, creditCents: 0 }, // the ledger balances
+      { accountCode: "120000", partyType: null, partyId: null, debitCents: 0, creditCents: 900 },
+      { accountCode: "707100", partyType: null, partyId: null, debitCents: 0, creditCents: 500 },
+      { accountCode: "607100", partyType: null, partyId: null, debitCents: 200, creditCents: 0 },
+      { accountCode: "401000", partyType: "SUPPLIER", partyId: "s1", debitCents: 0, creditCents: 600 },
+    ]);
+    expect(opening.lines).toEqual([
+      { accountCode: "120000", partyType: null, partyId: null, amountCents: -900 },
+      { accountCode: "401000", partyType: "SUPPLIER", partyId: "s1", amountCents: -600 },
+      { accountCode: "411000", partyType: "CUSTOMER", partyId: "c2", amountCents: 200 },
+      { accountCode: "512000", partyType: null, partyId: null, amountCents: 1_600 },
+    ]);
+    expect(opening.resultCents).toBe(300);
+    expect(sumCents(opening.lines.map((l) => l.amountCents)) - opening.resultCents).toBe(0);
   });
 });
 

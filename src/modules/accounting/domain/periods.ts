@@ -30,18 +30,26 @@ export interface CloseCheckInput {
   draftInvoices: number; // pending drafts (warning only)
   trialBalance: { debitCents: number; creditCents: number };
   businessDate: Date;
+  /** For the last month of a year: the year's result, which locking the month carries (D-095). */
+  yearResultCents?: number;
 }
 
 export interface CloseCheck {
-  key: "already_locked" | "previous_open" | "period_not_ended" | "draft_invoices" | "trial_balance";
+  key: "already_locked" | "previous_open" | "period_not_ended" | "draft_invoices" | "trial_balance" | "year_end";
   ok: boolean;
   blocking: boolean;
   message: string;
+  /** year_end: the result locking the month carries (positive = profit). */
+  resultCents?: number;
 }
 
 /** Month-end checklist. Locking is allowed only when every blocking check passes. */
 export function closeChecklist(i: CloseCheckInput): CloseCheck[] {
   const { endDate } = periodBounds(i.period);
+  const yearEnd: CloseCheck[] =
+    i.period.month === 12 && i.yearResultCents !== undefined
+      ? [{ key: "year_end", ok: true, blocking: false, message: `Locking it closes the fiscal year ${i.period.year} and carries its result`, resultCents: i.yearResultCents }]
+      : [];
   return [
     {
       key: "already_locked",
@@ -81,6 +89,7 @@ export function closeChecklist(i: CloseCheckInput): CloseCheck[] {
           ? "Trial balance balances"
           : "Trial balance does not balance",
     },
+    ...yearEnd,
   ];
 }
 

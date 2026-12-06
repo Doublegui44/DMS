@@ -502,6 +502,10 @@
     "recentInvoices": "Recent invoices",
     "closePack": "Close pack",
     "closePackHint": "Review these reports for the period before locking it.",
+    "yearEndProfit": "Profit carried to the result account: {amount}",
+    "yearEndLoss": "Loss carried to the result account: {amount}",
+    "lockConfirm": "Lock {period}? No entry can be posted in it afterwards.",
+    "lockYearConfirm": "Lock {period}? No entry can be posted in it afterwards, and the fiscal year {year} is closed: its result is carried to the result account.",
     "profitAndLoss": "Profit and loss",
     "vatReturn": "VAT return",
     "receivablesAgeing": "Receivables ageing"

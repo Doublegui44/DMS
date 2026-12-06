@@ -4,6 +4,7 @@ import { NotFoundError } from "@/lib/errors";
 import { orderBy, pageArgs, type ListParams } from "@/lib/list";
 import { trialBalance, netResult } from "../domain/trial-balance";
 import { getCloseChecklist } from "../services/periods";
+import { notYearEnd } from "../services/year-end";
 import { canLock } from "../domain/periods";
 
 const dateRange = (p: ListParams): Prisma.DateTimeFilter | undefined => {
@@ -282,7 +283,8 @@ export async function getPeriodChecklist(ctx: ServiceContext, periodId: string) 
 
 export async function getTrialBalance(ctx: ServiceContext, args: { from?: Date; to?: Date; siteId?: string }) {
   ctx.require("accounting.report", "view");
-  const where: Prisma.JournalLineWhereInput = { ...siteScopeWhere(ctx.actor) };
+  // Before the year-end close: income and expense accounts keep the year's figures (D-095).
+  const where: Prisma.JournalLineWhereInput = { ...siteScopeWhere(ctx.actor), ...notYearEnd };
   if (args.siteId) where.siteId = args.siteId;
   if (args.from || args.to) where.entryDate = { gte: args.from, lte: args.to };
   const sums = await ctx.tx.journalLine.groupBy({ by: ["accountCode"], where, _sum: { debitCents: true, creditCents: true } });

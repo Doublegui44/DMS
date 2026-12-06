@@ -28,6 +28,8 @@ export interface EntryDraft {
   label: string;
   sourceType: string;
   sourceId?: string | null;
+  /** The entry this one reverses, when its source type is not REVERSAL (the year-end close). */
+  reversalOfId?: string | null;
   lines: DraftLine[];
 }
 

@@ -6,6 +6,7 @@ import { CheckCircle2, AlertTriangle, XCircle } from "lucide-react";
 import { getRequestContext, query } from "@/lib/session";
 import { can } from "@/lib/rbac";
 import { formatDate, isoDate } from "@/lib/dates";
+import { formatMoney } from "@/lib/money";
 import { getPeriodChecklist, listPeriods, periodLabel } from "@/modules/accounting";
 import { PageHeader, Section } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
@@ -89,8 +90,13 @@ export default async function PeriodsPage({ searchParams }: { searchParams: Prom
                     ) : (
                       <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" />
                     )}
-                    <span>
+                    <span data-testid={`check-${c.key}`}>
                       {translateServerMessage(c.message, locale)}
+                      {c.key === "year_end" && c.resultCents !== undefined && (
+                        <span className="block text-xs text-muted-foreground">
+                          {t(c.resultCents >= 0 ? "yearEndProfit" : "yearEndLoss", { amount: formatMoney(Math.abs(c.resultCents)) })}
+                        </span>
+                      )}
                       {!c.ok && <span className="ml-1 text-xs text-muted-foreground">({c.blocking ? t("blocking") : t("warning")})</span>}
                     </span>
                   </li>
@@ -114,7 +120,11 @@ export default async function PeriodsPage({ searchParams }: { searchParams: Prom
                   action={lockPeriodAction.bind(null, selected.id)}
                   label={t("lock")}
                   successMessage={tu("periodLocked")}
-                  confirm={`Lock ${periodLabel(selected)}? No entry can be posted in it afterwards.`}
+                  confirm={
+                    selected.month === 12
+                      ? t("lockYearConfirm", { period: periodLabel(selected), year: selected.year })
+                      : t("lockConfirm", { period: periodLabel(selected) })
+                  }
                 />
               )}
               {selected.status === "LOCKED" && can(actor.permissions, "accounting.period", "delete") && <ReopenForm periodId={selected.id} />}

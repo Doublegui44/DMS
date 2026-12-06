@@ -97,7 +97,7 @@ To watch it happen, open **Miniature** in a second tab first and click **Live**:
 
 ### 6. Month-end close — accountant
 
-Sign in as `accountant@dms.test`. **Reports** holds the P&L by department, the VAT return, receivables and payables ageing, stock value and the FEC export. In **Periods**, the last finished month is still open; its close checklist checks that earlier months are locked, the month has ended, no invoice is left in draft and the trial balance balances. **Lock period**: from then on nothing can be posted into that month, corrections go through reversals and credit notes.
+Sign in as `accountant@dms.test`. **Reports** holds the P&L by department, the VAT return, receivables and payables ageing, stock value and the FEC export. In **Periods**, the last finished month is still open; its close checklist checks that earlier months are locked, the month has ended, no invoice is left in draft and the trial balance balances. **Lock period**: from then on nothing can be posted into that month, corrections go through reversals and credit notes. Locking December also closes the fiscal year: its checklist shows the result, each site's income and expense accounts are carried to the result account (120000, or 129000 for a loss), and the next year's FEC opens with the balances brought forward. Reopening December reverses that close.
 
 Every invoice, order form, repair order and warranty claim also prints as a PDF from its page.
 

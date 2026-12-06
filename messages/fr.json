@@ -502,6 +502,10 @@
     "recentInvoices": "Dernières factures",
     "closePack": "Dossier de clôture",
     "closePackHint": "Revoyez ces états pour la période avant de la clôturer.",
+    "yearEndProfit": "Bénéfice porté au compte de résultat : {amount}",
+    "yearEndLoss": "Perte portée au compte de résultat : {amount}",
+    "lockConfirm": "Clôturer {period} ? Plus aucune écriture ne pourra y être passée.",
+    "lockYearConfirm": "Clôturer {period} ? Plus aucune écriture ne pourra y être passée, et l'exercice {year} sera clôturé : son résultat sera porté au compte de résultat.",
     "profitAndLoss": "Compte de résultat",
     "vatReturn": "Déclaration de TVA",
     "receivablesAgeing": "Balance âgée clients"

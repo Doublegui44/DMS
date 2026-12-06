@@ -47,7 +47,7 @@ export async function postEntry(ctx: ServiceContext, draft: EntryDraft, opts: { 
       label: draft.label,
       sourceType: draft.sourceType,
       sourceId: draft.sourceId ?? null,
-      reversalOfId: draft.sourceType === "REVERSAL" ? draft.sourceId ?? null : null,
+      reversalOfId: draft.reversalOfId ?? (draft.sourceType === "REVERSAL" ? draft.sourceId ?? null : null),
       createdById: ctx.actor.userId,
       lines: {
         create: lines.map((l, i) => ({

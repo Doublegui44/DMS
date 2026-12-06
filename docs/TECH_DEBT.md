@@ -19,6 +19,7 @@ So most of the items below are about **time** (the dates tests run on, the year 
   - Item 1: `SEED_TODAY` and the weekly `Calendar` workflow.
   - Item 2: `npm audit fix`. Production advisories went from 14 (3 critical) to 7 (none critical); what remains needs majors (item 11).
   - Item 13: the catch-all route stays as a bare in-shell 404.
+- **Done on 2026-12-06 (D-095):** item 3. Locking December closes the year (one entry per site into 120000/129000), reopening reverses it, the reports leave the close out, and the FEC opens each year with its à-nouveaux.
 - **Checked with item 1:** the whole e2e suite (39 tests) passes when seeded on 2 Jan 2027, across the 2026/2027 fiscal years. So the year boundary does not break anything the tests cover. Item 3 stays open as a gap in the books (no closing entry, no opening balances in the 2027 FEC), not as something that crashes.
 
 ## Scoring

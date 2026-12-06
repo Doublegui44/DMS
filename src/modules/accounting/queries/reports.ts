@@ -4,6 +4,9 @@ import { siteScopeWhere, type ServiceContext } from "@/lib/context";
 import { addDays, toDateOnly } from "@/lib/dates";
 import { ForbiddenError, ValidationError } from "@/lib/errors";
 import type { ListParams } from "@/lib/list";
+import { notYearEnd } from "../services/year-end";
+import { resolveAccountRefs } from "../services/chart";
+import { carriedForward, YEAR_END_SOURCE } from "../domain/year-end";
 import {
   ageItems,
   emptyAgeing,
@@ -42,7 +45,7 @@ export async function getProfitAndLoss(ctx: ServiceContext, r: ReportRange) {
   ctx.require("accounting.report", "view");
   const sums = await ctx.tx.journalLine.groupBy({
     by: ["accountCode", "departmentCode"],
-    where: { ...lineWhere(ctx, r), OR: [{ accountCode: { startsWith: "6" } }, { accountCode: { startsWith: "7" } }] },
+    where: { ...lineWhere(ctx, r), ...notYearEnd, OR: [{ accountCode: { startsWith: "6" } }, { accountCode: { startsWith: "7" } }] },
     _sum: { debitCents: true, creditCents: true },
   });
   const labels = await accountLabels(ctx, [...new Set(sums.map((s) => s.accountCode))]);
@@ -60,7 +63,7 @@ export async function getProfitAndLoss(ctx: ServiceContext, r: ReportRange) {
 /** Gross margin per department for each month of a range (dashboards). */
 export async function getMonthlyGrossMargin(ctx: ServiceContext, r: ReportRange) {
   ctx.require("accounting.report", "view");
-  const where = { ...lineWhere(ctx, r), OR: [{ accountCode: { startsWith: "60" } }, { accountCode: { startsWith: "70" } }] };
+  const where = { ...lineWhere(ctx, r), ...notYearEnd, OR: [{ accountCode: { startsWith: "60" } }, { accountCode: { startsWith: "70" } }] };
   const lines = await ctx.tx.journalLine.groupBy({
     by: ["entryDate", "departmentCode"],
     where,
@@ -218,7 +221,12 @@ function ageingResult(rows: AgeingRow[], p: ListParams, all: boolean | undefined
 
 // ── FEC ─────────────────────────────────────────────────────
 
-/** Every journal line of a fiscal year in the FEC layout. Group-wide: the file is per legal entity. */
+/**
+ * Every journal line of a fiscal year in the FEC layout. Group-wide: the file is per legal entity.
+ * The year opens with its à-nouveaux (journal AN, 1 January): the balance-sheet balances brought
+ * forward, per party, with the previous year's result. Closing entries are left out: the file shows
+ * the income and expense accounts as the year left them (D-095).
+ */
 export async function getFecExport(ctx: ServiceContext, year: number) {
   ctx.require("accounting.report", "view");
   // The file covers the whole legal entity: only group-wide users may export it.
@@ -228,7 +236,7 @@ export async function getFecExport(ctx: ServiceContext, year: number) {
   const [group, entries, journals, accounts] = await Promise.all([
     ctx.tx.group.findFirst(),
     ctx.tx.journalEntry.findMany({
-      where: { entryDate: { gte: from, lte: to } },
+      where: { entryDate: { gte: from, lte: to }, OR: [{ sourceType: null }, { sourceType: { not: YEAR_END_SOURCE } }] },
       orderBy: [{ entryDate: "asc" }, { number: "asc" }],
       include: { lines: { orderBy: { lineNo: "asc" } } },
     }),
@@ -239,9 +247,24 @@ export async function getFecExport(ctx: ServiceContext, year: number) {
   const accountLabel = new Map(accounts.map((a) => [a.code, a.label]));
   const lines = entries.flatMap((e) => e.lines);
 
+  // À-nouveaux: everything posted before the year, closing entries included.
+  const before = await ctx.tx.journalLine.groupBy({
+    by: ["accountCode", "partyType", "partyId"],
+    where: { entryDate: { lt: from } },
+    _sum: { debitCents: true, creditCents: true },
+  });
+  const opening = carriedForward(before.map((b) => ({ accountCode: b.accountCode, partyType: b.partyType, partyId: b.partyId, debitCents: b._sum.debitCents ?? 0, creditCents: b._sum.creditCents ?? 0 })));
+  const openingLines = opening.lines.map((l) => ({ ...l, label: `Balance brought forward ${year - 1}` }));
+  if (opening.resultCents !== 0) {
+    const key = opening.resultCents > 0 ? "YEAR_RESULT_PROFIT" : "YEAR_RESULT_LOSS";
+    const code = (await resolveAccountRefs(ctx.tx, [{ key }], { siteId: "" })).get(key)!;
+    openingLines.push({ accountCode: code, partyType: null, partyId: null, amountCents: -opening.resultCents, label: `Result ${year - 1} not closed` });
+  }
+
   // Auxiliary accounts.
-  const customerIds = [...new Set(lines.filter((l) => l.partyType === "CUSTOMER").map((l) => l.partyId!))];
-  const supplierIds = [...new Set(lines.filter((l) => l.partyType === "SUPPLIER").map((l) => l.partyId!))];
+  const parties = [...lines, ...openingLines];
+  const customerIds = [...new Set(parties.filter((l) => l.partyType === "CUSTOMER").map((l) => l.partyId!))];
+  const supplierIds = [...new Set(parties.filter((l) => l.partyType === "SUPPLIER").map((l) => l.partyId!))];
   const [customers, suppliers] = await Promise.all([
     ctx.tx.customer.findMany({ where: { id: { in: customerIds } }, select: { id: true, displayName: true, accountCode: true } }),
     ctx.tx.supplier.findMany({ where: { id: { in: supplierIds } }, select: { id: true, name: true, accountCode: true } }),
@@ -267,7 +290,29 @@ export async function getFecExport(ctx: ServiceContext, year: number) {
   const lettered = await ctx.tx.journalLine.groupBy({ by: ["accountCode", "letteringCode"], where: { letteringCode: { not: null } }, _max: { entryDate: true } });
   for (const l of lettered) letteredOn.set(`${l.accountCode}|${l.letteringCode}`, l._max.entryDate!);
 
-  const fec: FecLine[] = entries.flatMap((e) => {
+  const openingNumber = `AN-${year}-000000`;
+  const fecOpening: FecLine[] = openingLines.map((l) => {
+    const party = l.partyId ? aux.get(l.partyId) : undefined;
+    return {
+      journalCode: "AN",
+      journalLabel: journalLabel.get("AN") ?? "AN",
+      entryNumber: openingNumber,
+      entryDate: from,
+      accountCode: l.accountCode,
+      accountLabel: accountLabel.get(l.accountCode) ?? l.accountCode,
+      auxAccount: party?.code ?? null,
+      auxLabel: party?.name ?? null,
+      pieceRef: openingNumber,
+      pieceDate: from,
+      label: l.label,
+      debitCents: l.amountCents > 0 ? l.amountCents : 0,
+      creditCents: l.amountCents < 0 ? -l.amountCents : 0,
+      lettering: null,
+      letteringDate: null,
+      validDate: from,
+    };
+  });
+  const fec: FecLine[] = [...fecOpening, ...entries.flatMap((e) => {
     const piece = (e.sourceId && pieces.get(e.sourceId)) || { ref: e.number, date: e.entryDate };
     return e.lines.map((l) => {
       const party = l.partyId ? aux.get(l.partyId) : undefined;
@@ -290,7 +335,7 @@ export async function getFecExport(ctx: ServiceContext, year: number) {
         validDate: e.entryDate,
       };
     });
-  });
+  })];
   const siren = group?.siren ?? "000000000";
   const closing = to;
   return {

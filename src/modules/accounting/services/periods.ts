@@ -2,6 +2,7 @@ import type { ServiceContext } from "@/lib/context";
 import type { Tx } from "@/lib/db";
 import { DomainError, NotFoundError } from "@/lib/errors";
 import { canLock, closeChecklist, periodBounds, periodLabel, periodOf, type CloseCheck } from "../domain/periods";
+import { closeFiscalYear, reopenFiscalYear, yearResultBeforeClose } from "./year-end";
 
 declare module "@/lib/events" {
   interface DomainEventMap {
@@ -66,6 +67,7 @@ export async function getCloseChecklist(tx: Tx, periodId: string, businessDate: 
     draftInvoices,
     trialBalance: { debitCents: sums._sum.debitCents ?? 0, creditCents: sums._sum.creditCents ?? 0 },
     businessDate,
+    yearResultCents: period.month === 12 ? await yearResultBeforeClose(tx, period.year) : undefined,
   });
 }
 
@@ -76,11 +78,14 @@ export async function lockPeriod(ctx: ServiceContext, periodId: string) {
     const failed = checks.filter((c) => c.blocking && !c.ok).map((c) => c.message);
     throw new DomainError("period_close_blocked", failed.join(" · "), { checks: failed });
   }
+  // The last month of a year closes the year while it can still be posted into (D-095).
+  const period = await ctx.tx.fiscalPeriod.findUniqueOrThrow({ where: { id: periodId } });
+  const yearEnd = period.month === 12 ? await closeFiscalYear(ctx, period.year) : null;
   const after = await ctx.tx.fiscalPeriod.update({
     where: { id: periodId },
     data: { status: "LOCKED", lockedAt: ctx.businessDate, lockedById: ctx.actor.userId },
   });
-  await ctx.audit({ action: "period.lock", entityType: "FiscalPeriod", entityId: periodId, after: { checks } });
+  await ctx.audit({ action: "period.lock", entityType: "FiscalPeriod", entityId: periodId, after: { checks, ...(yearEnd ? { yearEnd } : {}) } });
   await ctx.emit({
     type: "PeriodLocked",
     aggregateType: "FiscalPeriod",
@@ -105,7 +110,9 @@ export async function reopenPeriod(ctx: ServiceContext, periodId: string, reason
   });
   if (laterLocked) throw new DomainError("later_locked", "Reopen later periods first");
   const after = await ctx.tx.fiscalPeriod.update({ where: { id: periodId }, data: { status: "OPEN", lockedAt: null, lockedById: null } });
-  await ctx.audit({ action: "period.reopen", entityType: "FiscalPeriod", entityId: periodId, after: { reason } });
+  // Reopening December reopens the year: its closing entries are reversed (D-095).
+  const yearEndReversals = after.month === 12 ? await reopenFiscalYear(ctx, after.year) : [];
+  await ctx.audit({ action: "period.reopen", entityType: "FiscalPeriod", entityId: periodId, after: { reason, ...(yearEndReversals.length ? { yearEndReversals } : {}) } });
   await ctx.emit({
     type: "PeriodReopened",
     aggregateType: "FiscalPeriod",

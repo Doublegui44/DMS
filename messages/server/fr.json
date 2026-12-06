@@ -284,6 +284,7 @@
   "Today or later": "Aujourd'hui ou plus tard",
   "Too high": "Trop élevé",
   "Trial balance balances": "La balance est équilibrée",
+  "Locking it closes the fiscal year {} and carries its result": "Clôturer ce mois clôture l'exercice {} et en reporte le résultat",
   "Trial balance does not balance": "La balance n'est pas équilibrée",
   "Unexpected error": "Erreur inattendue",
   "Unknown VAT rate {}": "Taux de TVA {} inconnu",
