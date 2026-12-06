@@ -8,6 +8,7 @@ import type { Tx } from "@/lib/db";
 import { addDays, isoDate, toDateOnly } from "@/lib/dates";
 import { NotFoundError } from "@/lib/errors";
 import { getTransactionEffects, type StepEffects } from "@/modules/training";
+import { isWorkshopOpen } from "@/modules/workshop";
 import { dayEndScene, toScenes, type CastMember, type FeedAudit, type FeedEvent, type FeedRefs, type Scene, type SceneVehicle, type Slot } from "../domain/scenes";
 import { scheduleDay } from "../domain/schedule";
 
@@ -238,7 +239,9 @@ export async function getMiniatureHome(ctx: ServiceContext): Promise<MiniatureHo
     loadCast(ctx.tx, siteId),
     getMiniatureDays(ctx),
   ]);
-  const replay = days.find((d) => d < businessDate) ?? days[0];
+  // The last finished day the dealership was open: after a Sunday (D-088) a Monday replays Saturday.
+  const past = days.filter((d) => d < businessDate);
+  const replay = past.find((d) => isWorkshopOpen(new Date(`${d}T00:00:00Z`))) ?? past[0] ?? days[0];
   return { site, cast, days, businessDate, day: replay ? await getMiniatureDay(ctx, replay) : null };
 }
 
