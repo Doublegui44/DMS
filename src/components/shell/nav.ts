@@ -5,8 +5,6 @@ export interface NavItem {
   href: string;
   resource: Resource;
   icon: string; // lucide icon name, resolved in the client sidebar
-  /** Roadmap phase that delivers the screen; omitted when built. */
-  phase?: number;
 }
 
 export interface NavGroup {
@@ -88,9 +86,3 @@ export const NAV: NavGroup[] = [
   },
 ];
 
-export function findNavItem(pathname: string): { group: NavGroup; item: NavItem } | null {
-  for (const group of NAV) {
-    for (const item of group.items) if (item.href === pathname) return { group, item };
-  }
-  return null;
-}

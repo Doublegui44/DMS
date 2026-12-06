@@ -296,7 +296,7 @@ An internal RO prepares a used car in stock (INTAKE, RECONDITIONING, FOR_SALE or
 
 ## D-074 — Seed history stays with the seed (roadmap deviation)
 - The roadmap planned to generate the six months of seed history with the runner. The seed keeps its own per-module generators instead: they already go through the services, and they shape a demo state the runner does not aim for (months locked except the last finished one, repair orders left at every stage, cycle counts, transfers, rejected supplier invoices, a few invoices left overdue). Rewriting them would change every seeded figure and the e2e flows built on them.
-- The runner continues from any seeded state, so `npm run db:reset` then `npm run simulate -- --days 30` gives a database a month further on. Workshop job templates are copied from the seed into `simulation/domain/templates.ts`; keep the two in step.
+- The runner continues from any seeded state, so `npm run db:reset` then `npm run simulate -- --days 30` gives a database a month further on. Workshop job templates live in `simulation/domain/templates.ts`, and the seed imports them (one list since 2026-12-06).
 
 ## D-075 — Run reports as events; the simulation screen
 - A run ends with an audit row and a `SimulationRun` domain event carrying its report: period, counts per step, refused steps (first 50), invariants (journal debit = credit, stock accounts = sub-ledgers, D-005/D-049) and any error. No new table: `/admin/simulation` lists the latest events.
@@ -400,3 +400,9 @@ An internal RO prepares a used car in stock (INTAKE, RECONDITIONING, FOR_SALE or
 - What a scene says is a label on a leader line, like the tags pinned on a model, with a swatch of the actor's colour; labels are laid out oldest first and step up or to the side to stay clear of each other.
 - The rooftop billboards are gone: the clock is a chip on the model and the day's totals (cars sold, repair orders invoiced, parts sold, cash in, entries) are a row of counters under it, in the app's own type.
 - The model's materials are CSS variables (`--mm-*` in `globals.css`): white card in the light theme, graphite in the dark one; the table under it darkens at night, the windows and street lamps light up.
+
+## D-094 — Seeding on a chosen date; edge dates tested weekly
+- The seed reads an optional `SEED_TODAY=YYYY-MM-DD` (`parseIsoDay` in `lib/dates.ts`, refused when malformed) and otherwise uses today, with the Sunday rule of D-088 either way. `npm run test:e2e` passes it to the e2e server, so the suite can run as if on any day.
+- The `Calendar` workflow (`.github/workflows/calendar.yml`) runs the Playwright suite every Monday, and by hand, seeded on a Sunday, a Monday, a 1st of the month and 2 January: behaviour tied to the day no longer waits for CI to land on it (CI failed on Sunday 29 Nov before D-088).
+- CI also typechecks `desktop/` (its own package, skipped by the root `tsc` and ESLint); the Electron binary is not downloaded for it.
+- Housekeeping from the tech-debt audit (`docs/TECH_DEBT.md`): in-range security fixes (`next-auth` beta.32), `shadcn` moved to dev dependencies (only its CSS is imported, at build time), unused packages removed, the seed imports the simulator's workshop job templates (D-074), and the placeholder screens are gone (every phase is built); a bare catch-all keeps unknown URLs on the app's own 404.

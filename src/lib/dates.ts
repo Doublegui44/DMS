@@ -13,6 +13,19 @@ export function localToday(): Date {
   return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
 }
 
+/**
+ * A `YYYY-MM-DD` calendar date as a UTC-midnight date, or `fallback` when the value is empty.
+ * Used for `SEED_TODAY`, which seeds as if run on a chosen day (tests on Sundays, month and year ends).
+ */
+export function parseIsoDay(value: string | undefined, fallback: Date): Date {
+  if (!value) return fallback;
+  const d = new Date(`${value}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== value) {
+    throw new Error(`Expected a date as YYYY-MM-DD, got "${value}"`);
+  }
+  return d;
+}
+
 export function addDays(d: Date, days: number): Date {
   const r = toDateOnly(d);
   r.setUTCDate(r.getUTCDate() + days);

@@ -22,6 +22,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}/login`,
     timeout: 420_000,
     reuseExistingServer: false,
-    env: { ...env, PORT: String(PORT), E2E_DEV: DEV ? "1" : "", NEXT_DIST_DIR: DEV ? ".next-e2e" : ".next-e2e-build" },
+    // SEED_TODAY=YYYY-MM-DD seeds dms_e2e as if on that day (the Calendar workflow's edge dates).
+    env: { ...env, PORT: String(PORT), E2E_DEV: DEV ? "1" : "", NEXT_DIST_DIR: DEV ? ".next-e2e" : ".next-e2e-build", SEED_TODAY: process.env.SEED_TODAY ?? "" },
   },
 });

@@ -1,0 +1,63 @@
+# Calendar (tech debt item 1): the seed starts from the real date, so behaviour tied to the day
+# (closed Sundays, Monday reorders, the last finished month, the fiscal year end) is only tested
+# when CI happens to run on it. This runs the Playwright suite with the seed pinned to edge dates
+# (SEED_TODAY), weekly and by hand. A manual run can name one date instead of the whole matrix.
+name: Calendar
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 04:00 UTC
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "One seed date (YYYY-MM-DD); empty runs every edge date"
+        required: false
+
+env:
+  PGPASSWORD: postgres
+
+jobs:
+  e2e:
+    name: e2e seeded on ${{ matrix.date }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # A Sunday (seeds the Saturday before), a Monday, the 1st of a month, the first open day of a year.
+        date: ${{ fromJSON(inputs.date && format('["{0}"]', inputs.date) || '["2026-11-29","2026-11-30","2026-12-01","2027-01-02"]') }}
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx playwright install --with-deps chromium
+      - name: e2e database and env
+        run: |
+          psql -h localhost -U postgres -c "CREATE DATABASE dms_e2e"
+          cat > .env.e2e <<'ENV'
+          DATABASE_URL="postgresql://postgres:postgres@localhost:5432/dms_e2e"
+          AUTH_SECRET="ci-only-secret-0123456789abcdef"
+          AUTH_TRUST_HOST=true
+          DEMO_MODE=true
+          ENV
+      - run: npm run test:e2e
+        env:
+          SEED_TODAY: ${{ matrix.date }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces-${{ matrix.date }}
+          path: test-results/
+          retention-days: 7

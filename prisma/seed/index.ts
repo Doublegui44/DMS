@@ -9,7 +9,7 @@ import { faker } from "@faker-js/faker/locale/fr";
 import "@/modules/register";
 import { db } from "@/lib/db";
 import { runCommand, SYSTEM_ACTOR } from "@/lib/context";
-import { addDays, localToday } from "@/lib/dates";
+import { addDays, localToday, parseIsoDay } from "@/lib/dates";
 import { roundCents } from "@/lib/money";
 import {
   addContact,
@@ -428,7 +428,8 @@ export async function seed() {
   const started = Date.now();
   // The dealer is closed on Sundays (D-088): seeded on a Sunday, the demo starts on Saturday, so the
   // planner has today's arrivals to check in and a simulated day has work to do.
-  const today = lastWorkshopDay(localToday());
+  // SEED_TODAY=YYYY-MM-DD seeds as if run on that day, so tests can pin the calendar.
+  const today = lastWorkshopDay(parseIsoDay(process.env.SEED_TODAY, localToday()));
   const { brands, sites } = await seedOrganisation(today);
   await seedUsers(sites);
   const customerIds = await seedCustomers(sites, brands);

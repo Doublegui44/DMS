@@ -1,7 +1,7 @@
 /**
  * What the simulated dealership does, as data: workshop jobs (operation code + the parts they
  * use, matched by the start of the part's description) and the pricing rules of the sales desk.
- * The seed's workshop history (prisma/seed/workshop.ts) uses the same jobs; keep the two in step.
+ * The seed's workshop history (prisma/seed/workshop.ts) imports these same jobs.
  */
 
 export type PartWant = { name: string; qty: number };

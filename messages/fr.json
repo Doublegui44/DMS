@@ -72,8 +72,6 @@
     "switchUser": "Changer d'utilisateur (démo)",
     "timeline": "Historique",
     "details": "Détails",
-    "comingSoon": "Prévu en phase {phase}",
-    "comingSoonBody": "Cet écran fait partie du module {module}, prévu en phase {phase} de la feuille de route. Votre rôle y a déjà accès.",
     "language": "Langue",
     "groupWide": "Tous sites"
   },

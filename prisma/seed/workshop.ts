@@ -38,6 +38,7 @@ import {
 } from "@/modules/workshop";
 import type { HistoryHooks } from "./accounting";
 import { BRANDS, SITES } from "./data";
+import { JOB_TEMPLATES, RECONDITIONING_TEMPLATES, WARRANTY_TEMPLATES, type JobTemplate } from "@/modules/simulation";
 
 const OPERATIONS = [
   { code: "OIL-SVC", label: "Oil and filter change", category: "SERVICE", hours: 0.8 },
@@ -69,49 +70,12 @@ const OPERATIONS = [
   { code: "R-SW-UPDATE", label: "Renault ECU software update", category: "SERVICE", hours: 0.5, brand: "RENAULT" },
 ] as const;
 
-type PartWant = { name: string; qty: number };
-type Template = { description: string; op: string; parts: PartWant[]; weight: number };
-
-/** Customer work, weighted by how often it comes in. Part names match the parts seed's items. */
-const JOBS: Template[] = [
-  { description: "Annual service", op: "OIL-SVC", parts: [{ name: "Oil filter", qty: 1 }, { name: "Engine oil 5W-30", qty: 4.5 }], weight: 30 },
-  { description: "Major service", op: "SVC-MAJOR", parts: [{ name: "Oil filter", qty: 1 }, { name: "Air filter", qty: 1 }, { name: "Cabin filter", qty: 1 }, { name: "Engine oil 5W-30", qty: 4.5 }], weight: 10 },
-  { description: "Front brakes worn", op: "BRK-PADS-F", parts: [{ name: "Front brake pads", qty: 1 }, { name: "Brake cleaner", qty: 1 }], weight: 10 },
-  { description: "Rear brakes worn", op: "BRK-PADS-R", parts: [{ name: "Rear brake pads", qty: 1 }], weight: 5 },
-  { description: "Front discs and pads", op: "BRK-DISCS-F", parts: [{ name: "Front brake discs (pair)", qty: 1 }, { name: "Front brake pads", qty: 1 }], weight: 5 },
-  { description: "Brake fluid due", op: "BRAKE-FLUID", parts: [{ name: "Brake fluid DOT 4", qty: 1 }], weight: 4 },
-  { description: "Timing belt due", op: "TIMING-BELT", parts: [{ name: "Timing belt kit", qty: 1 }, { name: "Water pump", qty: 1 }, { name: "Coolant", qty: 3 }], weight: 4 },
-  { description: "Misfire", op: "SPARK-PLUGS", parts: [{ name: "Spark plug", qty: 4 }], weight: 3 },
-  { description: "Squealing belt", op: "AUX-BELT", parts: [{ name: "Auxiliary belt", qty: 1 }], weight: 2 },
-  { description: "Two new tyres", op: "TYRES-2", parts: [{ name: "Tyre 205/55 R16", qty: 2 }], weight: 8 },
-  { description: "Car pulls to one side", op: "ALIGNMENT", parts: [], weight: 3 },
-  { description: "Knocking front suspension", op: "ARB-LINKS", parts: [{ name: "Anti-roll bar link", qty: 2 }], weight: 3 },
-  { description: "Worn shock absorbers", op: "SHOCKS-F", parts: [{ name: "Front shock absorber", qty: 2 }], weight: 2 },
-  { description: "Battery flat", op: "BATTERY", parts: [{ name: "Battery 70 Ah", qty: 1 }], weight: 5 },
-  { description: "Headlamp out", op: "BULB", parts: [{ name: "Headlamp bulb H7", qty: 1 }], weight: 3 },
-  { description: "Warning light on", op: "DIAG", parts: [], weight: 6 },
-  { description: "Air-conditioning not cold", op: "AC-RECHARGE", parts: [{ name: "Air-conditioning cleaner", qty: 1 }], weight: 4 },
-  { description: "Wipers smearing", op: "WIPERS", parts: [{ name: "Front wiper blade set", qty: 1 }], weight: 3 },
-];
-
-/** Defects the manufacturer pays for on cars under three years old. */
-const WARRANTY_JOBS: Template[] = [
-  { description: "Alternator failure (warranty)", op: "ALTERNATOR", parts: [{ name: "Alternator", qty: 1 }], weight: 2 },
-  { description: "Window regulator broken (warranty)", op: "WINDOW-REG", parts: [{ name: "Window regulator", qty: 1 }], weight: 3 },
-  { description: "ABS warning light (warranty)", op: "ABS-SENSOR", parts: [{ name: "ABS sensor", qty: 1 }], weight: 3 },
-  { description: "Rough idle (warranty)", op: "INJECTOR", parts: [{ name: "Injector", qty: 1 }], weight: 1 },
-  { description: "Emissions fault (warranty)", op: "LAMBDA", parts: [{ name: "Lambda sensor", qty: 1 }], weight: 2 },
-  { description: "Starter motor failure (warranty)", op: "STARTER", parts: [{ name: "Starter motor", qty: 1 }], weight: 1 },
-];
-
-/** What reconditioning does to a used car before it goes on sale. */
-const RECONDITIONING: Template[] = [
-  { description: "Service before sale", op: "OIL-SVC", parts: [{ name: "Oil filter", qty: 1 }, { name: "Engine oil 5W-30", qty: 4.5 }], weight: 6 },
-  { description: "Front brakes", op: "BRK-PADS-F", parts: [{ name: "Front brake pads", qty: 1 }], weight: 3 },
-  { description: "Two tyres", op: "TYRES-2", parts: [{ name: "Tyre 205/55 R16", qty: 2 }], weight: 3 },
-  { description: "Wiper blades", op: "WIPERS", parts: [{ name: "Front wiper blade set", qty: 1 }], weight: 2 },
-  { description: "Battery", op: "BATTERY", parts: [{ name: "Battery 70 Ah", qty: 1 }], weight: 1 },
-];
+// The simulator uses the same jobs (D-074): one list, kept in the simulation module.
+type Template = JobTemplate;
+type PartWant = JobTemplate["parts"][number];
+const JOBS = JOB_TEMPLATES;
+const WARRANTY_JOBS = WARRANTY_TEMPLATES;
+const RECONDITIONING = RECONDITIONING_TEMPLATES;
 
 const CENTI = (h: number) => Math.round(h * 100);
 const DAY_START = 8 * 60;

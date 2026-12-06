@@ -16,7 +16,7 @@ import {
   normalisePlate,
   vinCheckDigit,
 } from "@/modules/core";
-import { addDays, daysBetween, toDateOnly } from "@/lib/dates";
+import { addDays, daysBetween, parseIsoDay, toDateOnly } from "@/lib/dates";
 
 function seeded(seed = 1) {
   let s = seed;
@@ -149,5 +149,13 @@ describe("date helpers", () => {
     const d = toDateOnly(new Date("2026-03-31T23:30:00Z"));
     expect(addDays(d, 1).toISOString().slice(0, 10)).toBe("2026-04-01");
     expect(daysBetween(new Date("2026-01-01"), new Date("2026-03-01"))).toBe(59);
+  });
+
+  it("parses SEED_TODAY-style days and refuses anything else", () => {
+    const fallback = new Date("2026-12-06T00:00:00Z");
+    expect(parseIsoDay(undefined, fallback)).toBe(fallback);
+    expect(parseIsoDay("", fallback)).toBe(fallback);
+    expect(parseIsoDay("2027-01-04", fallback).toISOString()).toBe("2027-01-04T00:00:00.000Z");
+    for (const bad of ["2027-02-30", "2027-1-4", "04/01/2027", "tomorrow"]) expect(() => parseIsoDay(bad, fallback)).toThrow(/YYYY-MM-DD/);
   });
 });

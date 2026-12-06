@@ -52,12 +52,10 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
                         active
                           ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
                           : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60",
-                        item.phase && "text-sidebar-foreground/50",
                       )}
                     >
                       <Icon className="size-4" />
                       <span className="flex-1 truncate">{t(item.key)}</span>
-                      {item.phase && <span className="text-[10px] text-muted-foreground">P{item.phase}</span>}
                     </Link>
                   </li>
                 );

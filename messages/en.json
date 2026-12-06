@@ -72,8 +72,6 @@
     "switchUser": "Switch user (demo)",
     "timeline": "Timeline",
     "details": "Details",
-    "comingSoon": "Coming in phase {phase}",
-    "comingSoonBody": "This screen is part of the {module} module, scheduled for phase {phase} of the roadmap. Your role already has access to it.",
     "language": "Language",
     "groupWide": "All sites"
   },
