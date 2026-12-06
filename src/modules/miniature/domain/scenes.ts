@@ -2,7 +2,7 @@
  * The miniature dealership (D-092): each command the DMS ran becomes one scene that the little
  * figures act out. Pure: the feed query hands over a site's audit rows and the events of the same
  * transactions; this file picks the scene, the figure who plays it, the car, the amount and the
- * downstream effects (entries, invoices, cash) the billboards count.
+ * downstream effects (entries, invoices, cash) the counters add up.
  */
 
 export const SLOTS = [
@@ -105,7 +105,7 @@ export interface SceneVehicle {
   stockType: "VN" | "VO" | "NONE";
 }
 
-/** What one command wrote downstream: the rooftop billboards add these up. */
+/** What one command wrote downstream: the counters under the model add these up. */
 export interface SceneEffects {
   entries: number;
   invoices: number;

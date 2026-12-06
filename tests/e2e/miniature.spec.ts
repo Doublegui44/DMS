@@ -31,7 +31,8 @@ test.describe("miniature dealership", () => {
     expect(await page.getByTestId("miniature-day").locator("option").count()).toBeGreaterThan(1);
     await expect(page.locator('[data-testid^="figure-technician-"]').first()).toBeAttached();
     await expect(page.locator('[data-testid^="figure-service_advisor-"]')).toHaveCount(1);
-    await expect(page.getByTestId("billboard-clock")).toBeVisible();
+    await expect(page.getByTestId("miniature-stage-clock")).toBeVisible();
+    await expect(page.getByTestId("miniature-counter-cashIn")).toBeVisible();
 
     // At 60× the day plays in seconds: the ticker fills with what the DMS recorded that day.
     await page.getByTestId("miniature-speed-60").click();

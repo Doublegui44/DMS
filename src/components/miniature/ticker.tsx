@@ -11,10 +11,11 @@ import type { CastMember } from "@/modules/miniature";
 import type { StepEffects } from "@/modules/training";
 import { EffectsView } from "@/components/training/effects";
 import { miniatureEffectsAction } from "@/app/(app)/miniature/actions";
+import { cn } from "@/lib/utils";
 import { hhmm, type Act } from "./engine";
 
 /** The scenes acted so far, newest first, each with what its command wrote. */
-export function Ticker({ acts, cast, live }: { acts: Act[]; cast: Map<string, CastMember>; live: boolean }) {
+export function Ticker({ acts, cast, live, className }: { acts: Act[]; cast: Map<string, CastMember>; live: boolean; className?: string }) {
   const t = useTranslations("miniature");
   const ta = useTranslations("activity");
   const [open, setOpen] = useState<string | null>(null);
@@ -30,12 +31,12 @@ export function Ticker({ acts, cast, live }: { acts: Act[]; cast: Map<string, Ca
   };
 
   return (
-    <section className="flex min-h-0 flex-col rounded-lg border bg-card" data-testid="miniature-ticker">
+    <section className={cn("flex min-h-0 flex-col rounded-lg border bg-card", className)} data-testid="miniature-ticker">
       <div className="border-b px-3 py-2 text-sm font-medium">{t("ticker")}</div>
       {acts.length === 0 ? (
         <p className="p-3 text-xs text-muted-foreground">{live ? t("tickerEmptyLive") : t("tickerEmpty")}</p>
       ) : (
-        <ol className="max-h-[32rem] flex-1 divide-y overflow-y-auto text-[13px]">
+        <ol className="max-h-[32rem] min-h-0 flex-1 divide-y overflow-y-auto overscroll-contain text-[13px] @5xl:max-h-none">
           {acts.map(({ t: at, scene }) => {
             const who = cast.get(scene.actor)?.name;
             const isOpen = open === scene.id;
@@ -76,5 +77,29 @@ export function Ticker({ acts, cast, live }: { acts: Act[]; cast: Map<string, Ca
         </ol>
       )}
     </section>
+  );
+}
+
+/** The scene being acted now, captioned on the model: what, who, which record. */
+export function NowPlaying({ act, cast, live }: { act: Act; cast: Map<string, CastMember>; live: boolean }) {
+  const t = useTranslations("miniature");
+  const ta = useTranslations("activity");
+  const { scene } = act;
+  const who = cast.get(scene.actor)?.name;
+  const time = live ? new Date(scene.at).toLocaleTimeString(formatLocale(), { hour: "2-digit", minute: "2-digit" }) : hhmm(act.t);
+  const detail = [who, scene.number, scene.amountCents ? formatMoney(scene.amountCents) : null].filter(Boolean).join(" · ");
+  return (
+    <div
+      key={scene.id}
+      className="miniature-now pointer-events-none absolute bottom-3 left-3 max-w-[min(28rem,calc(100%-1.5rem))] rounded-md border bg-background px-3 py-2"
+      data-testid="miniature-now"
+      data-kind={scene.kind}
+    >
+      <div className="flex items-baseline gap-2 text-[13px]">
+        <span className="truncate font-medium">{scene.kind === "DAY_END" ? t("dayEnd") : activityLabel(ta, scene.code)}</span>
+        <span className="ml-auto shrink-0 text-xs tabular-nums text-muted-foreground">{time}</span>
+      </div>
+      {detail && <div className="truncate text-xs text-muted-foreground tabular-nums">{detail}</div>}
+    </div>
   );
 }

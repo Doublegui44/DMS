@@ -2180,7 +2180,7 @@
     "scrubber": "Time of day",
     "noSite": "Choose a site in the top bar to see its dealership.",
     "noDays": "Nothing has been recorded at this site yet.",
-    "replayHint": "Replaying a business day at {site}. Each scene is one command of the DMS; the billboards add up what it wrote: entries, invoices, cash. Hover a figure to see who it is.",
+    "replayHint": "Replaying a business day at {site}. Each scene is one command of the DMS: whoever acts turns to colour, and the counters add up what it wrote. Hover a figure to see who it is.",
     "liveHint": "Acting out what happens at {site} from now on. Work in another tab, or run the simulator from Admin › Simulation, and watch it here.",
     "liveStatus": "Live · business date {date}",
     "catchingUp": "Catching up · {n} scenes",
@@ -2203,9 +2203,9 @@
       "delivery": "Delivery",
       "ready": "READY"
     },
-    "billboards": {
+    "counters": {
       "clock": "Time",
-      "live": "LIVE",
+      "live": "Live",
       "carsSold": "Cars sold",
       "rosInvoiced": "ROs invoiced",
       "partsSold": "Parts sold",

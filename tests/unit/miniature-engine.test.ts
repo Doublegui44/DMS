@@ -95,7 +95,7 @@ describe("miniature engine (D-092)", () => {
     }
   });
 
-  it("acts every scene once, and adds up its effects on the billboards", () => {
+  it("acts every scene once, and adds up its effects on the counters", () => {
     const { director, scenes } = busyDay();
     expect(director.acts).toHaveLength(scenes.length);
     expect(new Set(director.acts.map((a) => a.scene.id)).size).toBe(scenes.length);

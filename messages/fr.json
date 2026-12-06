@@ -2180,7 +2180,7 @@
     "scrubber": "Heure de la journée",
     "noSite": "Choisissez un site dans la barre du haut pour voir sa concession.",
     "noDays": "Rien n'a encore été enregistré sur ce site.",
-    "replayHint": "Une journée à {site} rejouée. Chaque scène est une commande du DMS ; les panneaux additionnent ce qu'elle a écrit : écritures, factures, encaissements. Survolez un personnage pour savoir qui c'est.",
+    "replayHint": "Une journée à {site} rejouée. Chaque scène est une commande du DMS : qui agit se colore, et les compteurs additionnent ce qu'elle a écrit. Survolez un personnage pour savoir qui c'est.",
     "liveHint": "Ce qui se passe à {site} à partir de maintenant. Travaillez dans un autre onglet, ou lancez le simulateur depuis Admin › Simulation, et regardez ici.",
     "liveStatus": "Direct · date de gestion {date}",
     "catchingUp": "Rattrapage · {n} scènes",
@@ -2203,9 +2203,9 @@
       "delivery": "Livraison",
       "ready": "PRÊTS"
     },
-    "billboards": {
+    "counters": {
       "clock": "Heure",
-      "live": "DIRECT",
+      "live": "Direct",
       "carsSold": "Voitures vendues",
       "rosInvoiced": "OR facturés",
       "partsSold": "Pièces vendues",

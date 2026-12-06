@@ -1,10 +1,9 @@
 "use client";
 
-import { memo, useMemo, type ReactNode } from "react";
+import { memo, useMemo, type CSSProperties, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { formatMoney } from "@/lib/money";
 import { activityLabel } from "@/lib/activity-label";
-import type { SceneEffects } from "@/modules/miniature";
 import {
   BAY_X,
   BAY_Y,
@@ -12,6 +11,7 @@ import {
   DESK_Y,
   HH,
   HW,
+  ZONES,
   ZU,
   depth,
   iso,
@@ -21,7 +21,16 @@ import {
   type Director,
   type Pose,
   type Sprite,
+  type ZoneKey,
 } from "./engine";
+
+/*
+ * The white model (D-093): the site is an architect's model in white card, and colour appears only
+ * where the DMS acts now. A figure takes its job's colour from the start of its scene to its last
+ * word, the car of that scene its paint, and the room it acts in a dashed outline. Cars on the move,
+ * vans, trucks and the things thrown about are in colour too; everything else stays white.
+ * The model's materials are CSS variables (`--mm-*` in globals.css), so it follows the theme.
+ */
 
 // ── drawing helpers ────────────────────────────────────────────────────────────────────────────
 type P3 = [number, number, number];
@@ -34,6 +43,7 @@ const pts = (list: P3[]) =>
     .join(" ");
 /** Relative to a sprite's own origin. */
 const rel = (list: P3[]) => list.map(([x, y, z]) => `${((x - y) * HW).toFixed(1)},${((x + y) * HH - z * ZU).toFixed(1)}`).join(" ");
+const quad = (x0: number, y0: number, x1: number, y1: number, z = 0.01) => pts([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]);
 
 function shade(hex: string, amount: number): string {
   const n = parseInt(hex.slice(1), 16);
@@ -44,128 +54,63 @@ function shade(hex: string, amount: number): string {
   return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
 }
 
-/** An iso box: the two faces turned to the viewer and the top. `relative` draws around the origin. */
-function Box({ x0, y0, x1, y1, z0 = 0, z1, colour, top, relative, opacity }: { x0: number; y0: number; x1: number; y1: number; z0?: number; z1: number; colour: string; top?: string; relative?: boolean; opacity?: number }) {
+/** A box's faces: its top, the face turned to the front left (y = y1), the one turned to the front right (x = x1), and its edges. */
+interface Faces {
+  top: string;
+  left: string;
+  right: string;
+  edge: string;
+}
+const v = (name: string) => `var(--mm-${name})`;
+const WHITE: Faces = { top: v("1"), left: v("2"), right: v("3"), edge: v("edge") };
+const GREY: Faces = { top: v("post-1"), left: v("post-2"), right: v("post-3"), edge: v("edge") };
+const PLINTH: Faces = { top: v("plinth-1"), left: v("plinth-2"), right: v("plinth-3"), edge: v("edge") };
+const GLASS: Faces = { top: v("glass"), left: v("glass"), right: v("glass"), edge: v("glass-edge") };
+/** A painted part: its colour on top, darker on the sides. */
+const painted = (hex: string): Faces => ({ top: hex, left: shade(hex, -0.12), right: shade(hex, -0.26), edge: shade(hex, -0.38) });
+
+function Box({ x0, y0, x1, y1, z0 = 0, z1, m, relative, opacity }: { x0: number; y0: number; x1: number; y1: number; z0?: number; z1: number; m: Faces; relative?: boolean; opacity?: number }) {
   const f = relative ? rel : pts;
   return (
-    <g opacity={opacity}>
-      <polygon points={f([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]])} fill={shade(colour, -0.12)} />
-      <polygon points={f([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]])} fill={shade(colour, -0.28)} />
-      <polygon points={f([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]])} fill={top ?? colour} />
+    <g opacity={opacity} style={{ stroke: m.edge, strokeWidth: 0.4, strokeLinejoin: "round" }}>
+      <polygon points={f([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]])} style={{ fill: m.left }} />
+      <polygon points={f([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]])} style={{ fill: m.right }} />
+      <polygon points={f([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]])} style={{ fill: m.top }} />
     </g>
   );
 }
 
-const Floor = ({ x0, y0, x1, y1, colour }: { x0: number; y0: number; x1: number; y1: number; colour: string }) => <Box x0={x0} y0={y0} x1={x1} y1={y1} z1={0.05} colour={colour} />;
+function Flat({ x0, y0, x1, y1, fill, edge, z }: { x0: number; y0: number; x1: number; y1: number; fill: string; edge?: string; z?: number }) {
+  return <polygon points={quad(x0, y0, x1, y1, z)} style={{ fill, stroke: edge, strokeWidth: edge ? 0.4 : undefined }} />;
+}
 
-/** Text painted on a wall facing the viewer along x (the plane y = const). */
-function WallText({ x, y, z, size, children, fill = "#2b2b2b", weight = 600 }: { x: number; y: number; z: number; size: number; children: ReactNode; fill?: string; weight?: number }) {
+/** The light comes from high at the back left: a shadow is the footprint swept toward the front right. */
+function shadowPts(x0: number, y0: number, x1: number, y1: number, h: number): string {
+  const dx = 0.8 * h;
+  const dy = 0.4 * h;
+  const z = 0.02;
+  return pts([[x0, y0, z], [x1, y0, z], [x1 + dx, y0 + dy, z], [x1 + dx, y1 + dy, z], [x0 + dx, y1 + dy, z], [x0, y1, z]]);
+}
+
+/** Text on a wall facing the viewer along x (the plane y = const). */
+function WallText({ x, y, z, size, children, fill = v("ink-2"), weight = 600 }: { x: number; y: number; z: number; size: number; children: ReactNode; fill?: string; weight?: number }) {
   const p = iso(x, y, z);
   return (
-    <text transform={`matrix(1,0.5,0,1,${p.sx},${p.sy})`} fontSize={size} fontWeight={weight} fill={fill} textAnchor="middle" style={{ fontFamily: "var(--font-sans, system-ui)" }}>
+    <text transform={`matrix(1,0.5,0,1,${p.sx},${p.sy})`} fontSize={size} fontWeight={weight} style={{ fill, fontFamily: "var(--font-sans, system-ui)" }} textAnchor="middle">
       {children}
     </text>
   );
 }
 
-/** Text painted on the ground. */
-function GroundText({ x, y, size, children, fill = "rgba(255,255,255,.85)" }: { x: number; y: number; size: number; children: ReactNode; fill?: string }) {
+/** Text on the ground, running along x, or along y to fit down an aisle. */
+function GroundText({ x, y, size, along = "x", children }: { x: number; y: number; size: number; along?: "x" | "y"; children: ReactNode }) {
   const p = iso(x, y, 0.06);
   return (
-    <text transform={`matrix(1,0.5,-1,0.5,${p.sx},${p.sy})`} fontSize={size} fontWeight={700} fill={fill} textAnchor="middle" style={{ fontFamily: "var(--font-sans, system-ui)", letterSpacing: 1 }}>
+    <text transform={along === "x" ? `matrix(1,0.5,-1,0.5,${p.sx},${p.sy})` : `matrix(1,-0.5,1,0.5,${p.sx},${p.sy})`} fontSize={size} fontWeight={600} style={{ fill: v("ink-2"), fontFamily: "var(--font-sans, system-ui)", letterSpacing: 1 }} textAnchor="middle">
       {children}
     </text>
   );
 }
-
-// ── the static model ───────────────────────────────────────────────────────────────────────────
-const C = {
-  grass: "#bcd99a",
-  grassFar: "#a9cc86",
-  road: "#5a5f68",
-  walkway: "#e7e0d2",
-  lot: "#8f969f",
-  showroom: "#f3eee5",
-  office: "#d8bd98",
-  parts: "#c9ced5",
-  hall: "#eee3d1",
-  workshop: "#b4bac1",
-  delivery: "#e4dcf7",
-  wall: "#ece6db",
-  wood: "#b98a5c",
-  hedge: "#6fa35a",
-};
-
-export const Ground = memo(function Ground({ site, zones }: { site: string; zones: Record<string, string> }) {
-  return (
-    <g>
-      <polygon points={pts([[-8, 18.2, 0], [36, 18.2, 0], [36, 21, 0], [-8, 21, 0]])} fill={C.grassFar} />
-      <polygon points={pts([[-8, 15, 0], [36, 15, 0], [36, 18.2, 0], [-8, 18.2, 0]])} fill={C.road} />
-      {Array.from({ length: 36 }, (_, i) => (
-        <polygon key={i} points={pts([[-7 + i * 1.25, 16.55, 0], [-6.4 + i * 1.25, 16.55, 0], [-6.4 + i * 1.25, 16.68, 0], [-7 + i * 1.25, 16.68, 0]])} fill="#f4f1e8" opacity={0.8} />
-      ))}
-      <polygon points={pts([[-8, 12.5, 0], [36, 12.5, 0], [36, 15, 0], [-8, 15, 0]])} fill={C.walkway} />
-      <polygon points={pts([[-8, 14.85, 0], [36, 14.85, 0], [36, 15, 0], [-8, 15, 0]])} fill="#cfc6b3" />
-      {Array.from({ length: 44 }, (_, i) => (
-        <line key={i} {...lineXY(-7 + i, 12.5, -7 + i, 14.85)} stroke="#d6cdbb" strokeWidth={0.5} />
-      ))}
-      <polygon points={pts([[0, 0, 0], [28, 0, 0], [28, 12.5, 0], [0, 12.5, 0]])} fill={C.grass} />
-
-      {/* lots */}
-      <Floor x0={0} y0={0} x1={6.6} y1={12.4} colour={C.lot} />
-      {[0.3, 1.5, 2.7, 3.9, 5.1, 6.3, 7.5, 8.7, 9.9, 11.1, 12.3].map((y) => (
-        <g key={y}>
-          <line {...lineXY(0.35, y, 2.35, y, 0.06)} stroke="#f4f4f4" strokeWidth={0.6} />
-          <line {...lineXY(4.25, y, 6.25, y, 0.06)} stroke="#f4f4f4" strokeWidth={0.6} />
-        </g>
-      ))}
-      <line {...lineXY(0.1, 6.3, 6.5, 6.3, 0.06)} stroke="#f2c230" strokeWidth={0.9} />
-      <GroundText x={3.3} y={3.3} size={7}>{zones.vn}</GroundText>
-      <GroundText x={3.3} y={9.3} size={7}>{zones.vo}</GroundText>
-
-      {/* rooms */}
-      <Floor x0={7} y0={0} x1={13.4} y1={3.2} colour={C.office} />
-      <Floor x0={7} y0={3.4} x1={13.4} y1={10.2} colour={C.showroom} />
-      <Floor x0={10.7} y0={10.5} x1={13.4} y1={12.4} colour={C.delivery} />
-      <Floor x0={13.8} y0={0} x1={18.2} y1={6.0} colour={C.parts} />
-      <Floor x0={13.8} y0={6.2} x1={18.2} y1={12.4} colour={C.hall} />
-      <Floor x0={18.6} y0={0} x1={28} y1={12.4} colour={C.workshop} />
-      {Array.from({ length: 7 }, (_, i) => (
-        <line key={i} {...lineXY(7 + i, 3.4, 7 + i, 10.2, 0.06)} stroke="#e4ddd0" strokeWidth={0.5} />
-      ))}
-      {BAY_X.map((x) => (
-        <polygon key={x} points={pts([[x - 0.95, BAY_Y - 1.25, 0.06], [x + 0.95, BAY_Y - 1.25, 0.06], [x + 0.95, BAY_Y + 1.25, 0.06], [x - 0.95, BAY_Y + 1.25, 0.06]])} fill="none" stroke="#f2c230" strokeWidth={0.9} />
-      ))}
-      <line {...lineXY(18.7, 7.0, 27.9, 7.0, 0.06)} stroke="#f2c230" strokeWidth={0.9} strokeDasharray="4 3" />
-      <GroundText x={23.3} y={10.6} size={6} fill="rgba(60,60,60,.45)">{zones.ready}</GroundText>
-
-      {/* walls: the back of the building, low partitions inside (a cut-away model) */}
-      <Box x0={0} y0={-0.3} x1={6.6} y1={0} z1={0.55} colour={C.hedge} />
-      <Box x0={-0.3} y0={0} x1={0} y1={12.4} z1={0.55} colour={C.hedge} />
-      <Box x0={7} y0={-0.3} x1={28} y1={0} z1={1.75} colour={C.wall} top="#cbc3b5" />
-      <Box x0={6.8} y0={0} x1={7} y1={10.2} z1={0.5} colour="#dfe9f0" opacity={0.9} />
-      <Box x0={7} y0={3.2} x1={9.7} y1={3.4} z1={0.45} colour={C.wall} />
-      <Box x0={10.7} y0={3.2} x1={13.4} y1={3.4} z1={0.45} colour={C.wall} />
-      <Box x0={13.4} y0={0} x1={13.8} y1={12.4} z1={0.45} colour={C.wall} />
-      <Box x0={18.2} y0={0} x1={18.6} y1={7.2} z1={0.45} colour={C.wall} />
-      <Box x0={18.2} y0={8.0} x1={18.6} y1={12.4} z1={0.45} colour={C.wall} />
-      <Box x0={11.0} y0={3.4} x1={11.15} y1={5.6} z1={0.4} colour="#dfe9f0" />
-      <Box x0={11.0} y0={5.6} x1={13.4} y1={5.75} z1={0.4} colour="#dfe9f0" />
-      <WallText x={10.2} y={0} z={1.25} size={7}>{zones.backOffice}</WallText>
-      <WallText x={16.0} y={0} z={1.25} size={7}>{zones.parts}</WallText>
-      <WallText x={23.3} y={0} z={1.25} size={7}>{zones.workshop}</WallText>
-      <WallText x={9.0} y={3.4} z={0.55} size={5}>{zones.showroom}</WallText>
-      <WallText x={16.0} y={6.2} z={0.75} size={5}>{zones.reception}</WallText>
-      <WallText x={12.05} y={10.5} z={1.42} size={4.4} fill="#6d4bb5">{zones.delivery}</WallText>
-
-      {/* the site's pylon by the road */}
-      <Box x0={0.3} y0={13.0} x1={1.0} y1={13.25} z1={2.6} colour="#24324a" />
-      <WallText x={0.65} y={13.25} z={2.05} size={9} fill="#ffffff" weight={800}>
-        {site}
-      </WallText>
-    </g>
-  );
-});
 
 function lineXY(x0: number, y0: number, x1: number, y1: number, z = 0) {
   const a = iso(x0, y0, z);
@@ -173,19 +118,109 @@ function lineXY(x0: number, y0: number, x1: number, y1: number, z = 0) {
   return { x1: a.sx, y1: a.sy, x2: b.sx, y2: b.sy };
 }
 
+// ── the static model ───────────────────────────────────────────────────────────────────────────
+/** The plinth, the road and the floors: what lies flat. */
+const Floors = memo(function Floors({ zones }: { zones: Record<string, string> }) {
+  const mark = { stroke: v("mark") };
+  const bay = { stroke: v("bay") };
+  return (
+    <g>
+      <Box x0={-1} y0={-1} x1={29.4} y1={18.3} z0={-0.55} z1={0} m={PLINTH} />
+      <Flat x0={-1} y0={15.1} x1={29.4} y1={18.0} fill={v("road")} />
+      {Array.from({ length: 19 }, (_, i) => (
+        <Flat key={i} x0={-0.6 + i * 1.6} y0={16.56} x1={0.2 + i * 1.6} y1={16.66} fill={v("mark")} z={0.015} />
+      ))}
+      <Flat x0={-1} y0={14.85} x1={29.4} y1={15.1} fill={v("walk")} />
+      <Flat x0={-1} y0={12.5} x1={29.4} y1={14.85} fill={v("apron")} />
+
+      {/* lots */}
+      <Flat x0={0} y0={0} x1={6.6} y1={12.4} fill={v("lot")} edge={v("floor-edge")} />
+      {[0.3, 1.5, 2.7, 3.9, 5.1, 6.3, 7.5, 8.7, 9.9, 11.1, 12.3].map((y) => (
+        <g key={y} style={mark} strokeWidth={0.6}>
+          <line {...lineXY(0.35, y, 2.35, y, 0.02)} />
+          <line {...lineXY(4.25, y, 6.25, y, 0.02)} />
+        </g>
+      ))}
+      <line {...lineXY(0.1, 6.3, 6.5, 6.3, 0.02)} style={bay} strokeWidth={0.9} />
+      <GroundText x={3.35} y={3.3} size={7} along="y">
+        {zones.vn}
+      </GroundText>
+      <GroundText x={3.35} y={9.3} size={7} along="y">
+        {zones.vo}
+      </GroundText>
+
+      {/* rooms */}
+      <Flat x0={7} y0={0} x1={13.4} y1={3.2} fill={v("room")} edge={v("floor-edge")} />
+      <Flat x0={7} y0={3.4} x1={13.4} y1={10.2} fill={v("showroom")} edge={v("floor-edge")} />
+      <Flat x0={10.7} y0={10.5} x1={13.4} y1={12.4} fill={v("room")} edge={v("floor-edge")} />
+      <Flat x0={13.8} y0={0} x1={18.2} y1={6.0} fill={v("room")} edge={v("floor-edge")} />
+      <Flat x0={13.8} y0={6.2} x1={18.2} y1={12.4} fill={v("room")} edge={v("floor-edge")} />
+      <Flat x0={18.6} y0={0} x1={28} y1={12.4} fill={v("shop")} edge={v("floor-edge")} />
+      {BAY_X.map((x) => (
+        <polygon key={x} points={quad(x - 0.95, BAY_Y - 1.25, x + 0.95, BAY_Y + 1.25, 0.02)} fill="none" style={bay} strokeWidth={0.7} />
+      ))}
+      <line {...lineXY(18.7, 7.0, 27.9, 7.0, 0.02)} style={bay} strokeWidth={0.7} strokeDasharray="4 3" />
+      <GroundText x={23.3} y={10.6} size={6}>
+        {zones.ready}
+      </GroundText>
+    </g>
+  );
+});
+
+/** Walls, partitions and the pylon, drawn over the shadows and under the furniture and figures. */
+const Structure = memo(function Structure({ site, zones }: { site: string; zones: Record<string, string> }) {
+  return (
+    <g>
+      <Box x0={0} y0={-0.3} x1={6.6} y1={0} z1={0.4} m={WHITE} />
+      <Box x0={-0.3} y0={0} x1={0} y1={12.4} z1={0.4} m={WHITE} />
+      <Box x0={7} y0={-0.3} x1={28} y1={0} z1={1.75} m={WHITE} />
+      <Box x0={6.8} y0={0} x1={7} y1={10.2} z1={0.5} m={GLASS} opacity={0.85} />
+      <Box x0={7} y0={3.2} x1={9.7} y1={3.4} z1={0.45} m={WHITE} />
+      <Box x0={10.7} y0={3.2} x1={13.4} y1={3.4} z1={0.45} m={WHITE} />
+      <Box x0={13.4} y0={0} x1={13.8} y1={12.4} z1={0.45} m={WHITE} />
+      <Box x0={18.2} y0={0} x1={18.6} y1={7.2} z1={0.45} m={WHITE} />
+      <Box x0={18.2} y0={8.0} x1={18.6} y1={12.4} z1={0.45} m={WHITE} />
+      <Box x0={11.0} y0={3.4} x1={11.15} y1={5.6} z1={0.4} m={GLASS} opacity={0.85} />
+      <Box x0={11.0} y0={5.6} x1={13.4} y1={5.75} z1={0.4} m={GLASS} opacity={0.85} />
+      <WallText x={10.2} y={0} z={1.36} size={7}>
+        {zones.backOffice}
+      </WallText>
+      <WallText x={16.0} y={0} z={1.25} size={7}>
+        {zones.parts}
+      </WallText>
+      <WallText x={23.3} y={0} z={0.72} size={7}>
+        {zones.workshop}
+      </WallText>
+      <WallText x={9.0} y={3.4} z={0.55} size={5}>
+        {zones.showroom}
+      </WallText>
+      <WallText x={16.0} y={6.2} z={0.75} size={5}>
+        {zones.reception}
+      </WallText>
+      <WallText x={12.05} y={10.5} z={1.62} size={4.4}>
+        {zones.delivery}
+      </WallText>
+
+      {/* the site's pylon by the road */}
+      <Box x0={0.3} y0={13.0} x1={1.0} y1={13.25} z1={2.6} m={WHITE} />
+      <WallText x={0.65} y={13.25} z={2.05} size={9} fill={v("ink")} weight={700}>
+        {site}
+      </WallText>
+    </g>
+  );
+});
+
 /** Windows of the back wall: they light up at night. */
-const Windows = memo(function Windows({ night }: { night: number }) {
-  const lit = night > 0.35;
-  const fill = lit ? "#ffd36b" : "#9fc3dd";
+const Windows = memo(function Windows({ lit }: { lit: boolean }) {
   const list: [number, number, number, number][] = [
     [7.8, 9.0, 0.7, 1.3],
     [11.2, 12.6, 0.7, 1.3],
     ...BAY_X.map((x) => [x - 0.8, x + 0.8, 1.15, 1.5] as [number, number, number, number]),
   ];
   return (
-    <g>
+    <g style={{ fill: lit ? "#ffd36b" : v("glass"), stroke: v("glass-edge") }} strokeWidth={0.4}>
       {list.map(([a, b, z0, z1]) => (
-        <polygon key={a} points={pts([[a, 0, z0], [b, 0, z0], [b, 0, z1], [a, 0, z1]])} fill={fill} opacity={0.9} />
+        <polygon key={a} points={pts([[a, 0, z0], [b, 0, z0], [b, 0, z1], [a, 0, z1]])} />
       ))}
     </g>
   );
@@ -197,72 +232,145 @@ interface Item {
   node: ReactNode;
 }
 
-/** Furniture, drawn in depth order together with the moving sprites. */
-function furniture(): Item[] {
+/** Furniture in depth order (drawn among the moving sprites), and the shadows of everything fixed. */
+function buildModel(): { items: Item[]; shadows: ReactNode[] } {
   const items: Item[] = [];
+  const shadows: ReactNode[] = [];
+  const cast = (x0: number, y0: number, x1: number, y1: number, h: number) => shadows.push(<polygon key={`s${shadows.length}`} points={shadowPts(x0, y0, x1, y1, h)} />);
   const add = (key: string, x: number, y: number, node: ReactNode) => items.push({ d: depth(x, y), key, node });
-  DESK_X.forEach((x, i) =>
+  const box = (key: string, x0: number, y0: number, x1: number, y1: number, h: number, m: Faces = WHITE) => {
+    cast(x0, y0, x1, y1, h);
+    add(key, (x0 + x1) / 2, (y0 + y1) / 2, <Box x0={x0} y0={y0} x1={x1} y1={y1} z1={h} m={m} />);
+  };
+
+  // Walls and partitions: drawn by <Structure>, shadows here.
+  cast(0, -0.3, 6.6, 0, 0.4);
+  cast(-0.3, 0, 0, 12.4, 0.4);
+  cast(7, -0.3, 28, 0, 1.75);
+  cast(7, 3.2, 9.7, 3.4, 0.45);
+  cast(10.7, 3.2, 13.4, 3.4, 0.45);
+  cast(13.4, 0, 13.8, 12.4, 0.45);
+  cast(18.2, 0, 18.6, 7.2, 0.45);
+  cast(18.2, 8.0, 18.6, 12.4, 0.45);
+  cast(0.3, 13.0, 1.0, 13.25, 2.6);
+
+  DESK_X.forEach((x, i) => {
+    cast(x - 0.45, DESK_Y - 0.3, x + 0.45, DESK_Y + 0.3, 0.32);
     add(
       `desk${i}`,
       x,
       DESK_Y,
       <g>
-        <Box x0={x - 0.45} y0={DESK_Y - 0.3} x1={x + 0.45} y1={DESK_Y + 0.3} z1={0.32} colour="#ffffff" top="#f4f1ea" />
-        <Box x0={x - 0.15} y0={DESK_Y - 0.22} x1={x + 0.15} y1={DESK_Y - 0.16} z0={0.32} z1={0.6} colour="#333a44" />
+        <Box x0={x - 0.45} y0={DESK_Y - 0.3} x1={x + 0.45} y1={DESK_Y + 0.3} z1={0.32} m={WHITE} />
+        <Box x0={x - 0.15} y0={DESK_Y - 0.22} x1={x + 0.15} y1={DESK_Y - 0.16} z0={0.32} z1={0.6} m={GREY} />
       </g>,
-    ),
+    );
+  });
+  box("mgr", 11.5, 4.2, 12.5, 4.7, 0.32);
+  cast(8.1, 1.2, 9.1, 1.7, 0.32);
+  add(
+    "acc",
+    8.6,
+    1.45,
+    <g>
+      <Box x0={8.1} y0={1.2} x1={9.1} y1={1.7} z1={0.32} m={WHITE} />
+      <Box x0={8.45} y0={1.25} x1={8.75} y1={1.31} z0={0.32} z1={0.6} m={GREY} />
+    </g>,
   );
-  add("mgr", 12, 4.45, <Box x0={11.5} y0={4.2} x1={12.5} y1={4.7} z1={0.32} colour={C.wood} />);
-  add("acc", 8.6, 1.45, <g><Box x0={8.1} y0={1.2} x1={9.1} y1={1.7} z1={0.32} colour={C.wood} /><Box x0={8.45} y0={1.25} x1={8.75} y1={1.31} z0={0.32} z1={0.6} colour="#333a44" /></g>);
-  add("dp", 11.8, 1.45, <Box x0={11.3} y0={1.2} x1={12.3} y1={1.7} z1={0.32} colour="#6b4a2f" />);
+  box("dp", 11.3, 1.2, 12.3, 1.7, 0.32);
+  cast(7.05, 0.4, 7.4, 2.8, 1.0);
   add(
     "binders",
     7.2,
     1.6,
     <g>
-      <Box x0={7.05} y0={0.4} x1={7.4} y1={2.8} z1={1.0} colour="#d7cdbd" />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <polygon key={i} points={pts([[7.4, 0.55 + i * 0.37, 0.55], [7.4, 0.8 + i * 0.37, 0.55], [7.4, 0.8 + i * 0.37, 0.9], [7.4, 0.55 + i * 0.37, 0.9]])} fill={["#c0392b", "#2f6db5", "#3f8f4f", "#f2c230", "#7b4fa0", "#e67e22"][i]} />
-      ))}
+      <Box x0={7.05} y0={0.4} x1={7.4} y1={2.8} z1={1.0} m={WHITE} />
+      <g style={{ fill: v("post-2") }}>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <polygon key={i} points={pts([[7.4, 0.6 + i * 0.37, 0.55], [7.4, 0.78 + i * 0.37, 0.55], [7.4, 0.78 + i * 0.37, 0.9], [7.4, 0.6 + i * 0.37, 0.9]])} />
+        ))}
+      </g>
     </g>,
   );
-  add("adv", 15, 9, <Box x0={14.5} y0={8.75} x1={15.5} y1={9.25} z1={0.32} colour="#ffffff" top="#f4f1ea" />);
-  add("svm", 17.2, 8.6, <Box x0={16.7} y0={8.35} x1={17.7} y1={8.85} z1={0.32} colour={C.wood} />);
-  add("sofa", 17.1, 11.2, <g><Box x0={16.4} y0={11.0} x1={17.8} y1={11.4} z1={0.22} colour="#3d8b8b" /><Box x0={16.4} y0={10.9} x1={17.8} y1={11.0} z1={0.45} colour="#337575" /></g>);
-  add("counter", 15.6, 6.0, <Box x0={13.8} y0={5.85} x1={17.5} y1={6.15} z1={0.42} colour="#7d8794" top="#e8eaed" />);
-  [0.4, 1.8, 3.7].forEach((y, i) =>
+  box("adv", 14.5, 8.75, 15.5, 9.25, 0.32);
+  box("svm", 16.7, 8.35, 17.7, 8.85, 0.32);
+  cast(16.4, 10.9, 17.8, 11.4, 0.45);
+  add(
+    "sofa",
+    17.1,
+    11.2,
+    <g>
+      <Box x0={16.4} y0={11.0} x1={17.8} y1={11.4} z1={0.22} m={WHITE} />
+      <Box x0={16.4} y0={10.9} x1={17.8} y1={11.0} z1={0.45} m={WHITE} />
+    </g>,
+  );
+  cast(13.8, 5.85, 17.5, 6.15, 0.42);
+  add("counter", 15.6, 6.0, <Box x0={13.8} y0={5.85} x1={17.5} y1={6.15} z1={0.42} m={WHITE} />);
+  [0.4, 1.8, 3.7].forEach((y, i) => {
+    cast(14.2, y, 17.6, y + 0.4, 1.1);
     add(
       `shelf${i}`,
       16,
       y + 0.2,
       <g>
-        <Box x0={14.2} y0={y} x1={17.6} y1={y + 0.4} z1={1.1} colour="#6c7a89" />
-        {[0.35, 0.7].map((z) => (
-          <polygon key={z} points={pts([[14.25, y + 0.4, z], [17.55, y + 0.4, z], [17.55, y + 0.4, z + 0.04], [14.25, y + 0.4, z + 0.04]])} fill="#b98a55" />
-        ))}
+        <Box x0={14.2} y0={y} x1={17.6} y1={y + 0.4} z1={1.1} m={WHITE} />
+        <g style={{ fill: v("post-2") }}>
+          {[0.35, 0.7].map((z) => (
+            <polygon key={z} points={pts([[14.25, y + 0.4, z], [17.55, y + 0.4, z], [17.55, y + 0.4, z + 0.04], [14.25, y + 0.4, z + 0.04]])} />
+          ))}
+        </g>
       </g>,
-    ),
-  );
-  BAY_X.forEach((x, i) => {
-    add(`lift${i}a`, x - 0.78, BAY_Y, <Box x0={x - 0.86} y0={BAY_Y - 0.1} x1={x - 0.72} y1={BAY_Y + 0.1} z1={1.15} colour="#e2574c" />);
-    add(`lift${i}b`, x + 0.78, BAY_Y, <Box x0={x + 0.72} y0={BAY_Y - 0.1} x1={x + 0.86} y1={BAY_Y + 0.1} z1={1.15} colour="#e2574c" />);
-    add(`cart${i}`, x + 0.9, 1.45, <Box x0={x + 0.7} y0={1.3} x1={x + 1.1} y1={1.55} z1={0.5} colour="#c0392b" />);
+    );
   });
-  add("arch", 10.85, 11.45, <g><Box x0={10.75} y0={10.6} x1={10.9} y1={10.75} z1={1.3} colour="#8e6bd6" /><Box x0={10.75} y0={12.15} x1={10.9} y1={12.3} z1={1.3} colour="#8e6bd6" /><Box x0={10.75} y0={10.6} x1={10.9} y1={12.3} z0={1.3} z1={1.45} colour="#8e6bd6" /></g>);
-  add("show1", 8.4, 4.6, <g transform={`translate(${iso(8.4, 4.6).sx},${iso(8.4, 4.6).sy})`}><CarShape colour="#c62f2f" alongX /></g>);
-  add("show2", 9.9, 5.5, <g transform={`translate(${iso(9.9, 5.5).sx},${iso(9.9, 5.5).sy})`}><CarShape colour="#f2f2ee" alongX /></g>);
-  [1.6, 6.5, 12.6, 19.2, 25.6].forEach((x) => add(`tree${x}`, x, 14.75, <Tree x={x} y={14.75} />));
-  return items;
+  BAY_X.forEach((x, i) => {
+    box(`lift${i}a`, x - 0.86, BAY_Y - 0.1, x - 0.72, BAY_Y + 0.1, 1.15, GREY);
+    box(`lift${i}b`, x + 0.72, BAY_Y - 0.1, x + 0.86, BAY_Y + 0.1, 1.15, GREY);
+    box(`cart${i}`, x + 0.7, 1.3, x + 1.1, 1.55, 0.5);
+  });
+  cast(10.75, 10.6, 10.9, 12.3, 1.45);
+  add(
+    "arch",
+    10.85,
+    11.45,
+    <g>
+      <Box x0={10.75} y0={10.6} x1={10.9} y1={10.75} z1={1.3} m={WHITE} />
+      <Box x0={10.75} y0={12.15} x1={10.9} y1={12.3} z1={1.3} m={WHITE} />
+      <Box x0={10.75} y0={10.6} x1={10.9} y1={12.3} z0={1.3} z1={1.45} m={WHITE} />
+    </g>,
+  );
+  for (const [key, x, y] of [["show1", 8.4, 4.6], ["show2", 9.9, 5.5]] as const) {
+    cast(x - 0.88, y - 0.45, x + 0.88, y + 0.45, 0.6);
+    const p = iso(x, y);
+    add(
+      key,
+      x,
+      y,
+      <g transform={`translate(${p.sx},${p.sy})`}>
+        <CarShape paint={null} alongX ahead={1} />
+      </g>,
+    );
+  }
+  for (const x of [1.6, 6.5, 12.6, 19.2, 25.6]) {
+    const p = iso(x, 14.75);
+    shadows.push(<ellipse key={`tree${x}`} cx={p.sx + 9} cy={p.sy + 3} rx={8} ry={3.6} />);
+    add(`tree${x}`, x, 14.75, <Tree x={x} y={14.75} />);
+  }
+  return { items, shadows };
 }
+
+let model: ReturnType<typeof buildModel> | null = null;
+const getModel = () => (model ??= buildModel());
+
+const FixedShadows = memo(function FixedShadows() {
+  return <>{getModel().shadows}</>;
+});
 
 const Tree = ({ x, y }: { x: number; y: number }) => {
   const p = iso(x, y);
   return (
-    <g transform={`translate(${p.sx},${p.sy})`}>
-      <ellipse cx={0} cy={0} rx={6} ry={3} fill="rgba(0,0,0,.18)" />
-      <rect x={-1.2} y={-12} width={2.4} height={12} fill="#7a5537" />
-      <circle cx={0} cy={-17} r={8} fill="#5d9c4b" />
-      <circle cx={-3} cy={-20} r={4} fill="#79b663" />
+    <g transform={`translate(${p.sx},${p.sy})`} style={{ stroke: v("edge") }} strokeWidth={0.5}>
+      <line x1={0} y1={0} x2={0} y2={-13} strokeWidth={1} />
+      <circle cx={0} cy={-20} r={8} style={{ fill: v("1") }} />
     </g>
   );
 };
@@ -279,27 +387,28 @@ function Lamp({ x, y, night }: { x: number; y: number; night: number }) {
   const p = iso(x, y);
   return (
     <g transform={`translate(${p.sx},${p.sy})`}>
-      <rect x={-0.7} y={-30} width={1.4} height={30} fill="#3a3f47" />
-      <rect x={-3} y={-31.5} width={6} height={2} rx={1} fill="#3a3f47" />
-      <circle cx={0} cy={-29} r={1.6} fill={night > 0.3 ? "#fff1b8" : "#d8d8d8"} />
+      <rect x={-0.6} y={-30} width={1.2} height={30} style={{ fill: v("post-3") }} />
+      <rect x={-3} y={-31.4} width={6} height={1.8} rx={0.9} style={{ fill: v("post-3") }} />
+      <circle cx={0} cy={-29} r={1.5} style={{ fill: night > 0.3 ? "#fff1b8" : v("1") }} />
     </g>
   );
 }
 
 // ── sprites ────────────────────────────────────────────────────────────────────────────────────
-export function CarShape({ colour, alongX }: { colour: string; alongX: boolean }) {
-  const hx = alongX ? 0.85 : 0.45;
-  const hy = alongX ? 0.45 : 0.85;
-  const cx = alongX ? 0.45 : 0.36;
-  const cy = alongX ? 0.36 : 0.45;
+/** A car: white card when it is part of the model, its paint and dark glass while it plays a part. */
+export function CarShape({ paint, alongX, ahead }: { paint: string | null; alongX: boolean; ahead: 1 | -1 }) {
+  const L = 0.88;
+  const W = 0.45;
+  const [hx, hy] = alongX ? [L, W] : [W, L];
+  // The cabin sits toward the back of the car.
+  const [c0, c1] = ahead > 0 ? [-0.5, 0.32] : [-0.32, 0.5];
+  const cab = alongX ? { x0: c0, x1: c1, y0: -W + 0.07, y1: W - 0.07 } : { x0: -W + 0.07, x1: W - 0.07, y0: c0, y1: c1 };
+  const body = paint ? painted(paint) : WHITE;
+  const glass: Faces = paint ? { top: paint, left: "#3b4654", right: "#2c3541", edge: body.edge } : { top: v("1"), left: v("cabin-1"), right: v("cabin-2"), edge: v("edge") };
   return (
     <g>
-      <ellipse cx={0} cy={1} rx={(hx + hy) * HW * 0.85} ry={(hx + hy) * HH * 0.7} fill="rgba(0,0,0,.22)" />
-      <Box relative x0={-hx} y0={-hy} x1={hx} y1={hy} z0={0.08} z1={0.4} colour={colour} />
-      <Box relative x0={-cx} y0={-cy} x1={cx} y1={cy} z0={0.4} z1={0.68} colour="#3b4654" top={colour} />
-      {[-1, 1].map((s) => (
-        <polygon key={s} points={rel(alongX ? [[s * hx * 0.62 - 0.12, hy, 0.02], [s * hx * 0.62 + 0.12, hy, 0.02], [s * hx * 0.62 + 0.12, hy, 0.16], [s * hx * 0.62 - 0.12, hy, 0.16]] : [[hx, s * hy * 0.62 - 0.12, 0.02], [hx, s * hy * 0.62 + 0.12, 0.02], [hx, s * hy * 0.62 + 0.12, 0.16], [hx, s * hy * 0.62 - 0.12, 0.16]])} fill="#1d1f22" />
-      ))}
+      <Box relative x0={-hx} y0={-hy} x1={hx} y1={hy} z0={0.06} z1={0.36} m={body} />
+      <Box relative {...cab} z0={0.36} z1={0.61} m={glass} />
     </g>
   );
 }
@@ -309,9 +418,8 @@ function VanShape({ colour, alongX }: { colour: string; alongX: boolean }) {
   const hy = alongX ? 0.45 : 0.95;
   return (
     <g>
-      <ellipse cx={0} cy={1} rx={(hx + hy) * HW * 0.85} ry={(hx + hy) * HH * 0.7} fill="rgba(0,0,0,.22)" />
-      <Box relative x0={-hx} y0={-hy} x1={hx} y1={hy} z0={0.08} z1={0.95} colour={colour} />
-      <polygon points={rel(alongX ? [[-hx, hy, 0.5], [hx, hy, 0.5], [hx, hy, 0.6], [-hx, hy, 0.6]] : [[hx, -hy, 0.5], [hx, hy, 0.5], [hx, hy, 0.6], [hx, -hy, 0.6]])} fill="#2f6db5" />
+      <Box relative x0={-hx} y0={-hy} x1={hx} y1={hy} z0={0.06} z1={0.95} m={painted(colour)} />
+      <polygon points={rel(alongX ? [[-hx, hy, 0.5], [hx, hy, 0.5], [hx, hy, 0.6], [-hx, hy, 0.6]] : [[hx, -hy, 0.5], [hx, hy, 0.5], [hx, hy, 0.6], [hx, -hy, 0.6]])} fill="#ffffff" opacity={0.7} />
     </g>
   );
 }
@@ -320,31 +428,27 @@ function TruckShape({ alongX }: { alongX: boolean }) {
   // A car transporter: cab in front, low flat bed behind.
   const L = 1.5;
   const W = 0.5;
+  const cab = painted("#c0392b");
   return alongX ? (
     <g>
-      <ellipse cx={0} cy={1} rx={34} ry={14} fill="rgba(0,0,0,.2)" />
-      <Box relative x0={-L} y0={-W} x1={L - 0.7} y1={W} z0={0.15} z1={0.38} colour="#9aa3ad" />
-      <Box relative x0={L - 0.65} y0={-W} x1={L} y1={W} z0={0.08} z1={0.95} colour="#c0392b" />
+      <Box relative x0={-L} y0={-W} x1={L - 0.7} y1={W} z0={0.15} z1={0.38} m={GREY} />
+      <Box relative x0={L - 0.65} y0={-W} x1={L} y1={W} z0={0.06} z1={0.95} m={cab} />
     </g>
   ) : (
     <g>
-      <ellipse cx={0} cy={1} rx={34} ry={14} fill="rgba(0,0,0,.2)" />
-      <Box relative x0={-W} y0={-L} x1={W} y1={L - 0.7} z0={0.15} z1={0.38} colour="#9aa3ad" />
-      <Box relative x0={-W} y0={L - 0.65} x1={W} y1={L} z0={0.08} z1={0.95} colour="#c0392b" />
+      <Box relative x0={-W} y0={-L} x1={W} y1={L - 0.7} z0={0.15} z1={0.38} m={GREY} />
+      <Box relative x0={-W} y0={L - 0.65} x1={W} y1={L} z0={0.06} z1={0.95} m={cab} />
     </g>
   );
 }
 
-function PersonShape({ colour, moving, phase, flip }: { colour: string; moving: boolean; phase: number; flip: boolean }) {
-  const step = moving ? Math.sin(phase) * 1.6 : 0;
+/** A figurine: white when it waits, in its job's colour while it acts; it bobs as it walks. */
+function PersonShape({ colour, moving, phase }: { colour: string | null; moving: boolean; phase: number }) {
+  const bob = moving ? -Math.abs(Math.sin(phase)) * 1.2 : 0;
   return (
-    <g transform={flip ? "scale(-1,1)" : undefined}>
-      <ellipse cx={0} cy={0} rx={3.6} ry={1.8} fill="rgba(0,0,0,.25)" />
-      <rect x={-2.1} y={-6.5 + Math.max(0, step) * 0.3} width={1.8} height={6.3} rx={0.8} fill="#2b2f36" transform={`rotate(${step * 6},-1.2,-6)`} />
-      <rect x={0.3} y={-6.5} width={1.8} height={6.3} rx={0.8} fill="#2b2f36" transform={`rotate(${-step * 6},1.2,-6)`} />
-      <rect x={-3} y={-14} width={6} height={8.5} rx={2.4} fill={colour} />
-      <circle cx={0} cy={-16.6} r={2.7} fill="#f1c9a5" />
-      <path d="M-2.7,-17 a2.7,2.7 0 0 1 5.4,0 z" fill="#4a3426" />
+    <g transform={bob ? `translate(0,${bob.toFixed(2)})` : undefined} style={{ fill: colour ?? v("1"), stroke: colour ? shade(colour, -0.3) : v("figure-edge") }} strokeWidth={0.55}>
+      <rect x={-2.8} y={-12.5} width={5.6} height={11.5} rx={2.8} />
+      <circle cx={0} cy={-15.3} r={2.8} />
     </g>
   );
 }
@@ -352,14 +456,16 @@ function PersonShape({ colour, moving, phase, flip }: { colour: string; moving: 
 function PropShape({ s }: { s: Sprite }) {
   switch (s.kind) {
     case "box":
-      return <Box relative x0={-0.14} y0={-0.14} x1={0.14} y1={0.14} z1={0.24} colour={s.colour} />;
+      return <Box relative x0={-0.14} y0={-0.14} x1={0.14} y1={0.14} z1={0.24} m={painted(s.colour)} />;
     case "paper":
       return <polygon points="-3,0 1,-2 4,0 0,2" fill={s.colour} stroke="#9aa3ad" strokeWidth={0.4} />;
     case "coin":
       return (
         <g>
           <circle r={2.8} fill={s.colour} stroke="#b8860b" strokeWidth={0.6} />
-          <text y={1.4} fontSize={3.6} textAnchor="middle" fontWeight={800} fill="#8a6200">€</text>
+          <text y={1.4} fontSize={3.6} textAnchor="middle" fontWeight={800} fill="#8a6200">
+            €
+          </text>
         </g>
       );
     case "plane":
@@ -376,17 +482,28 @@ function PropShape({ s }: { s: Sprite }) {
   }
 }
 
-function spriteNode(s: Sprite, pose: Pose, t: number, roleLabel: (slot: string) => string): ReactNode {
+/** The colour a sprite shows now, or null for white card. */
+function colourOf(s: Sprite, pose: Pose, lit: Map<string, string>): string | null {
+  switch (s.kind) {
+    case "person":
+      return lit.get(s.id) ?? null;
+    case "car":
+      return lit.get(s.id) ?? (pose.moving ? s.colour : null);
+    default:
+      return s.colour;
+  }
+}
+
+function spriteNode(s: Sprite, pose: Pose, t: number, colour: string | null, roleLabel: (slot: string) => string): ReactNode {
   const p = iso(pose.x, pose.y, pose.z);
-  // Screen direction of travel: right on screen when x - y grows.
-  const flip = pose.dx - pose.dy < -0.01;
   const alongX = Math.abs(pose.dx) >= Math.abs(pose.dy);
+  const ahead: 1 | -1 = (alongX ? pose.dx : pose.dy) < -0.01 ? -1 : 1;
   let body: ReactNode;
   switch (s.kind) {
     case "person":
       body = (
         <>
-          <PersonShape colour={s.colour} moving={pose.moving} phase={t * 9} flip={flip} />
+          <PersonShape colour={colour} moving={pose.moving} phase={t * 9} />
           <title>{s.role === "CUSTOMER" ? roleLabel("CUSTOMER") : `${s.name ?? ""} · ${roleLabel(s.role ?? "")}`}</title>
         </>
       );
@@ -394,7 +511,7 @@ function spriteNode(s: Sprite, pose: Pose, t: number, roleLabel: (slot: string) 
     case "car":
       body = (
         <>
-          <CarShape colour={s.colour} alongX={alongX} />
+          <CarShape paint={colour} alongX={alongX} ahead={ahead} />
           {s.label && <title>{s.label}</title>}
         </>
       );
@@ -409,78 +526,116 @@ function spriteNode(s: Sprite, pose: Pose, t: number, roleLabel: (slot: string) 
       body = <PropShape s={s} />;
   }
   return (
-    <g transform={`translate(${p.sx.toFixed(1)},${p.sy.toFixed(1)})`} data-testid={s.testId} data-sprite={s.kind}>
+    <g transform={`translate(${p.sx.toFixed(1)},${p.sy.toFixed(1)})`} data-testid={s.testId} data-sprite={s.kind} data-lit={colour && (s.kind === "person" || s.kind === "car") ? "" : undefined}>
       {body}
     </g>
   );
 }
 
-// ── bubbles ────────────────────────────────────────────────────────────────────────────────────
-const TONES: Record<Bubble["tone"], { fill: string; stroke: string }> = {
-  info: { fill: "#ffffff", stroke: "#8a93a0" },
-  money: { fill: "#fff6d6", stroke: "#c9a227" },
-  ok: { fill: "#e6f6e9", stroke: "#3f8f4f" },
-  warn: { fill: "#fde9e7", stroke: "#c0392b" },
-};
+/** A sprite's shadow on the ground, or null for things in the air. */
+function shadowNode(s: Sprite, pose: Pose): ReactNode {
+  if (pose.z > 0.2) return null;
+  const alongX = Math.abs(pose.dx) >= Math.abs(pose.dy);
+  const sweep = (hx: number, hy: number, h: number) => {
+    const [a, b] = alongX ? [hx, hy] : [hy, hx];
+    return <polygon key={s.id} points={shadowPts(pose.x - a, pose.y - b, pose.x + a, pose.y + b, h)} />;
+  };
+  switch (s.kind) {
+    case "person": {
+      const p = iso(pose.x, pose.y);
+      return <ellipse key={s.id} cx={p.sx + 2.6} cy={p.sy + 1.6} rx={4.2} ry={2} />;
+    }
+    case "car":
+      return sweep(0.88, 0.45, 0.6);
+    case "van":
+      return sweep(0.95, 0.45, 0.95);
+    case "truck":
+      return sweep(1.5, 0.5, 0.95);
+    default:
+      return null;
+  }
+}
 
-function BubbleNode({ b, pose, text, sub, kind }: { b: Bubble; pose: Pose; text: string; sub: string | null; kind: Sprite["kind"] }) {
-  const p = iso(pose.x, pose.y, pose.z);
-  const lift = kind === "person" ? 22 : kind === "car" ? 15 : 10;
-  const w = Math.max(text.length * 3.15, (sub?.length ?? 0) * 2.9) + 8;
-  const h = sub ? 15 : 9.5;
-  const tone = TONES[b.tone];
-  const x = p.sx - w / 2;
-  const y = p.sy - lift - h;
+// ── labels ─────────────────────────────────────────────────────────────────────────────────────
+/** A label on a leader line, like the tags pinned on an architect's model. */
+interface Tag {
+  id: string;
+  ax: number;
+  ay: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  text: string;
+  sub: string | null;
+  mark: string;
+}
+
+const TAG = { font: 7.6, subFont: 6.4, pad: 3.6, swatch: 3.8, rise: 9, gap: 2.5 };
+
+/** Lays out the labels, oldest first, each above its sprite and clear of the ones already placed. */
+function placeTags(list: Omit<Tag, "x" | "y" | "w" | "h">[]): Tag[] {
+  const placed: Tag[] = [];
+  const clash = (r: { x: number; y: number; w: number; h: number }) =>
+    placed.some((q) => r.x < q.x + q.w + TAG.gap && q.x < r.x + r.w + TAG.gap && r.y < q.y + q.h + TAG.gap && q.y < r.y + r.h + TAG.gap);
+  for (const tag of list) {
+    const w = Math.max(tag.text.length * TAG.font * 0.56, (tag.sub?.length ?? 0) * TAG.subFont * 0.56) + TAG.pad * 2 + TAG.swatch + 2.5;
+    const h = tag.sub ? 20 : 12.5;
+    const fit = (x: number) => Math.max(VIEW.x + 2, Math.min(x, VIEW.x + VIEW.w - 2 - w));
+    let best: { x: number; y: number } | null = null;
+    for (let k = 0; k < 5 && !best; k++) {
+      for (const side of [1, -1]) {
+        const x = fit(side > 0 ? tag.ax - 4 : tag.ax + 4 - w);
+        const y = Math.max(VIEW.y + 2, tag.ay - TAG.rise - k * (h + TAG.gap) - h);
+        if (!clash({ x, y, w, h })) {
+          best = { x, y };
+          break;
+        }
+      }
+    }
+    best ??= { x: fit(tag.ax - 4), y: tag.ay - TAG.rise - h };
+    placed.push({ ...tag, ...best, w, h });
+  }
+  return placed;
+}
+
+function TagNode({ tag }: { tag: Tag }) {
+  const { x, y, w, h } = tag;
+  const lx = Math.max(x + 2, Math.min(tag.ax, x + w - 2));
   return (
-    <g className="miniature-bubble">
-      <rect x={x} y={y} width={w} height={h} rx={3.5} fill={tone.fill} stroke={tone.stroke} strokeWidth={0.6} />
-      <polygon points={`${p.sx - 2.5},${y + h - 0.3} ${p.sx + 2.5},${y + h - 0.3} ${p.sx},${y + h + 3}`} fill={tone.fill} stroke={tone.stroke} strokeWidth={0.6} />
-      <rect x={p.sx - 2.2} y={y + h - 1} width={4.4} height={1.4} fill={tone.fill} />
-      <text x={p.sx} y={y + 6.6} fontSize={5.6} fontWeight={600} textAnchor="middle" fill="#1f2328">
-        {text}
+    <g className="miniature-tag">
+      <line x1={tag.ax} y1={tag.ay} x2={lx} y2={y + h} style={{ stroke: v("ink") }} strokeWidth={0.55} />
+      <circle cx={tag.ax} cy={tag.ay} r={1.1} style={{ fill: v("ink") }} />
+      <rect x={x} y={y} width={w} height={h} style={{ fill: v("tag"), stroke: v("ink") }} strokeWidth={0.55} />
+      <rect x={x + TAG.pad} y={y + 4} width={TAG.swatch} height={TAG.swatch} fill={tag.mark} />
+      <text x={x + TAG.pad + TAG.swatch + 2.5} y={y + 9} fontSize={TAG.font} fontWeight={600} style={{ fill: v("ink") }}>
+        {tag.text}
       </text>
-      {sub && (
-        <text x={p.sx} y={y + 12.4} fontSize={5} textAnchor="middle" fill="#59616b" style={{ fontVariantNumeric: "tabular-nums" }}>
-          {sub}
+      {tag.sub && (
+        <text x={x + TAG.pad + TAG.swatch + 2.5} y={y + 16.6} fontSize={TAG.subFont} style={{ fill: v("ink-2"), fontVariantNumeric: "tabular-nums" }}>
+          {tag.sub}
         </text>
       )}
     </g>
   );
 }
 
-// ── billboards ─────────────────────────────────────────────────────────────────────────────────
-const Billboards = memo(function Billboards({ values, labels, clock }: { values: { key: string; value: string }[]; labels: Record<string, string>; clock: string }) {
-  // Six boards along the back wall, from the back office to the end of the workshop (x 7.4–28).
-  const width = 3.0;
-  const gap = 0.5;
-  const start = 7.45;
-  return (
-    <g>
-      {[{ key: "clock", value: clock }, ...values].map((v, i) => {
-        const x0 = start + i * (width + gap);
-        const x1 = x0 + width;
-        return (
-          <g key={v.key} data-testid={`billboard-${v.key}`}>
-            <polygon points={pts([[x0 + 0.4, -0.15, 1.75], [x0 + 0.5, -0.15, 1.75], [x0 + 0.5, -0.15, 2.0], [x0 + 0.4, -0.15, 2.0]])} fill="#3a3f47" />
-            <polygon points={pts([[x1 - 0.5, -0.15, 1.75], [x1 - 0.4, -0.15, 1.75], [x1 - 0.4, -0.15, 2.0], [x1 - 0.5, -0.15, 2.0]])} fill="#3a3f47" />
-            <polygon points={pts([[x0, -0.15, 2.0], [x1, -0.15, 2.0], [x1, -0.15, 3.15], [x0, -0.15, 3.15]])} fill={v.key === "clock" ? "#1d2633" : "#24324a"} stroke="#0f1722" strokeWidth={0.6} />
-            <WallText x={(x0 + x1) / 2} y={-0.15} z={2.83} size={5} fill="#9fb4d1" weight={500}>
-              {labels[v.key]}
-            </WallText>
-            <WallText x={(x0 + x1) / 2} y={-0.15} z={2.27} size={9.5} fill={v.key === "clock" ? "#ffd36b" : "#ffffff"} weight={800}>
-              {v.value}
-            </WallText>
-          </g>
-        );
-      })}
-    </g>
-  );
-});
+const WARN = "#c0392b";
+
+function zoneOf(x: number, y: number): ZoneKey | null {
+  for (const k of Object.keys(ZONES) as ZoneKey[]) {
+    const z = ZONES[k];
+    if (x >= z.x0 && x <= z.x1 && y >= z.y0 && y <= z.y1) return k;
+  }
+  return null;
+}
 
 // ── the whole diorama ──────────────────────────────────────────────────────────────────────────
-export const VIEWBOX = "-292 -26 762 410";
+/** Framed on the building: the back wall at the top, the road at the bottom; the plinth runs off the edges. */
+const VIEW = { x: -226, y: -14, w: 702, h: 368 };
+export const VIEWBOX = `${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`;
 
-export function Diorama({ director, t, replay, totals, clock, site }: { director: Director; t: number; replay: boolean; totals: SceneEffects; clock: string; site: string }) {
+export function Diorama({ director, t, replay, site }: { director: Director; t: number; replay: boolean; site: string }) {
   const tz = useTranslations("miniature");
   const ta = useTranslations("activity");
   const tRoles = useTranslations("roles");
@@ -499,49 +654,92 @@ export function Diorama({ director, t, replay, totals, clock, site }: { director
     }),
     [tz],
   );
-  const labels = useMemo(
-    () => ({
-      clock: tz("billboards.clock"),
-      carsSold: tz("billboards.carsSold"),
-      rosInvoiced: tz("billboards.rosInvoiced"),
-      partsSold: tz("billboards.partsSold"),
-      cashIn: tz("billboards.cashIn"),
-      entries: tz("billboards.entries"),
-    }),
-    [tz],
-  );
-  const values = useMemo(
-    () => [
-      { key: "carsSold", value: String(totals.carsSold) },
-      { key: "rosInvoiced", value: String(totals.rosInvoiced) },
-      { key: "partsSold", value: formatMoney(totals.partsSoldCents, { decimals: false }) },
-      { key: "cashIn", value: formatMoney(totals.cashInCents, { decimals: false }) },
-      { key: "entries", value: String(totals.entries) },
-    ],
-    [totals],
-  );
-  const fixed = useMemo(() => furniture(), []);
   const roleLabel = (slot: string) => (slot === "CUSTOMER" ? tz("customer") : tRoles.has(slot) ? tRoles(slot) : slot);
 
+  // Who acts now: a figure from the start of its scene to its last word, and the scene's car with it.
+  const startOf = new Map<string, number>();
+  for (const a of director.acts) startOf.set(a.scene.id, a.t);
+  const lit = new Map<string, string>();
+  const speaking: Bubble[] = [];
+  for (const b of director.bubbles) {
+    if (t >= b.t1 || t < Math.min(b.t0, startOf.get(b.scene.id) ?? b.t0)) continue;
+    const s = director.sprites.get(b.sprite);
+    if (!s) continue;
+    if (s.role !== "CUSTOMER") lit.set(s.id, s.colour);
+    const car = b.scene.vehicle ? director.sprites.get(`car:${b.scene.vehicle.id}`) : undefined;
+    if (car) lit.set(car.id, car.colour);
+    if (t >= b.t0) speaking.push(b);
+  }
+  /** The colour that marks a scene: its actor's job, or red for a refusal or a lock. */
+  const markOf = (b: Bubble) => (b.tone === "warn" ? WARN : (director.sprites.get(b.scene.actor)?.colour ?? director.sprites.get(b.sprite)?.colour ?? "#8a93a0"));
+
   const poses = new Map<string, { s: Sprite; pose: Pose }>();
-  const items: Item[] = [...fixed];
+  const items: Item[] = [...getModel().items];
+  const shadows: ReactNode[] = [];
   for (const s of director.sprites.values()) {
     const pose = poseAt(s, director.segs.get(s.id) ?? [], t);
     if (!pose) continue;
     poses.set(s.id, { s, pose });
     // Riding or flying sprites sort a little forward so they stay on top of what they pass over.
-    items.push({ d: depth(pose.x, pose.y) + (pose.z > 0.2 ? 0.6 : 0) + (s.kind === "person" ? 0.05 : 0), key: s.id, node: spriteNode(s, pose, t, roleLabel) });
+    items.push({ d: depth(pose.x, pose.y) + (pose.z > 0.2 ? 0.6 : 0) + (s.kind === "person" ? 0.05 : 0), key: s.id, node: spriteNode(s, pose, t, colourOf(s, pose, lit), roleLabel) });
+    const shadow = shadowNode(s, pose);
+    if (shadow) shadows.push(shadow);
   }
   items.sort((a, b) => a.d - b.d);
 
   const sparks = director.work.filter((w) => t >= w.t0 && t < w.t1);
-  const bubbles = director.bubbles.filter((b) => t >= b.t0 && t < b.t1 && poses.has(b.sprite));
+  const now = speaking.filter((b) => poses.has(b.sprite)).sort((a, b) => a.t0 - b.t0 || (a.id < b.id ? -1 : 1));
+
+  // The rooms where something happens, outlined in the colour of who acts there.
+  const rooms = new Map<ZoneKey, string>();
+  for (const b of now) {
+    const { pose } = poses.get(b.sprite)!;
+    const zone = zoneOf(pose.x, pose.y);
+    if (zone && !rooms.has(zone)) rooms.set(zone, markOf(b));
+  }
+
+  const tags = placeTags(
+    now.map((b) => {
+      const { s, pose } = poses.get(b.sprite)!;
+      const sc = b.scene;
+      let text: string;
+      if (b.text?.startsWith("hours:")) text = tz("bubbles.hours", { h: b.text.slice(6) });
+      else if (b.text?.startsWith("to:")) text = tz("bubbles.to", { site: b.text.slice(3) });
+      else if (b.text && tz.has(`bubbles.${b.text}`)) text = tz(`bubbles.${b.text}`);
+      else text = activityLabel(ta, sc.code);
+      const who = s.kind === "person" && s.role !== "CUSTOMER" && s.name ? s.name.split(" ")[0] : null;
+      const parts = [who, sc.number, sc.amountCents ? formatMoney(sc.amountCents, { decimals: false }) : null].filter(Boolean);
+      const p = iso(pose.x, pose.y, pose.z);
+      const lift = s.kind === "person" ? 19 : s.kind === "car" ? 11 : 6;
+      return { id: b.id, ax: p.sx, ay: p.sy - lift, text: text.length > 34 ? `${text.slice(0, 33)}…` : text, sub: parts.length ? parts.join(" · ") : null, mark: markOf(b) };
+    }),
+  );
 
   return (
     <svg viewBox={VIEWBOX} className="miniature-svg block h-auto w-full" role="img" aria-label={tz("title")}>
-      <Ground site={site} zones={zones} />
-      <Windows night={night} />
-      <Billboards values={values} labels={labels} clock={clock} />
+      <Floors zones={zones} />
+      <g pointerEvents="none">
+        {[...rooms].map(([zone, colour]) => {
+          const z = ZONES[zone];
+          return <polygon key={zone} points={quad(z.x0 + 0.08, z.y0 + 0.08, z.x1 - 0.08, z.y1 - 0.08, 0.03)} fill={colour} fillOpacity={0.06} stroke={colour} strokeWidth={0.9} strokeDasharray="3 2" data-zone={zone} />;
+        })}
+      </g>
+      <g pointerEvents="none" style={{ fill: v("shadow"), opacity: "var(--mm-shadow-o)" } as CSSProperties}>
+        <FixedShadows />
+        {shadows}
+      </g>
+      <Structure site={site} zones={zones} />
+      <Windows lit={night > 0.35} />
+      <g pointerEvents="none">
+        {now.map((b) => {
+          const { s, pose } = poses.get(b.sprite)!;
+          if (s.kind !== "person" && s.kind !== "car") return null;
+          const p = iso(pose.x, pose.y, 0);
+          const big = s.kind === "car" ? 2.4 : 1;
+          const colour = markOf(b);
+          return <ellipse key={`halo-${b.id}`} cx={p.sx} cy={p.sy} rx={8.5 * big} ry={4.25 * big} fill={colour} fillOpacity={0.16} stroke={colour} strokeOpacity={0.75} strokeWidth={0.8} />;
+        })}
+      </g>
       <g>
         {items.map((i) => (
           <g key={i.key}>{i.node}</g>
@@ -562,24 +760,18 @@ export function Diorama({ director, t, replay, totals, clock, site }: { director
       ))}
       {night > 0 && (
         <g pointerEvents="none">
-          <rect x={-300} y={-26} width={752} height={404} fill="#0b1a3a" opacity={0.5 * night} />
+          <rect x={VIEW.x} y={VIEW.y} width={VIEW.w} height={VIEW.h} style={{ fill: v("night") }} opacity={0.5 * night} />
           {LAMPS.map(([x, y]) => {
             const p = iso(x, y, 1.85);
             return <circle key={x} cx={p.sx} cy={p.sy + 18} r={26} fill="url(#miniature-glow)" opacity={night} />;
           })}
         </g>
       )}
-      {bubbles.map((b) => {
-        const { s, pose } = poses.get(b.sprite)!;
-        const sc = b.scene;
-        let text: string;
-        if (b.text?.startsWith("hours:")) text = tz("bubbles.hours", { h: b.text.slice(6) });
-        else if (b.text?.startsWith("to:")) text = tz("bubbles.to", { site: b.text.slice(3) });
-        else if (b.text && tz.has(`bubbles.${b.text}`)) text = tz(`bubbles.${b.text}`);
-        else text = activityLabel(ta, sc.code);
-        const parts = [sc.number, sc.amountCents ? formatMoney(sc.amountCents, { decimals: false }) : null].filter(Boolean);
-        return <BubbleNode key={b.id} b={b} pose={pose} kind={s.kind} text={text.length > 30 ? `${text.slice(0, 29)}…` : text} sub={parts.length ? parts.join(" · ") : null} />;
-      })}
+      <g pointerEvents="none">
+        {tags.map((tag) => (
+          <TagNode key={tag.id} tag={tag} />
+        ))}
+      </g>
       <defs>
         <radialGradient id="miniature-glow">
           <stop offset="0%" stopColor="#ffe9a8" stopOpacity={0.55} />

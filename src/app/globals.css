@@ -165,13 +165,81 @@
   }
 }
 
-/* Miniature dealership (D-092): a tilt-shift look, blurred bands at the top and bottom of the model. */
+/* Miniature dealership (D-092): an architect's white model (D-093), photographed with a tilt-shift
+   lens, blurred bands at the top and bottom. Colour is reserved for what the DMS does now; these
+   are the model's materials: the card, its shaded faces and edges, floors, glass, ink and shadow. */
 .miniature-stage {
+  --mm-bg: #dde1e6;
+  --mm-bg-night: #1f2733;
+  --mm-night: #0b1a3a;
+  --mm-plinth-1: #f6f7f8;
+  --mm-plinth-2: #dadde1;
+  --mm-plinth-3: #c6cad0;
+  --mm-road: #d3d7dc;
+  --mm-mark: #f9fafb;
+  --mm-walk: #e4e7ea;
+  --mm-apron: #edeff1;
+  --mm-lot: #e2e5e9;
+  --mm-room: #f8f8f9;
+  --mm-showroom: #fcfcfd;
+  --mm-shop: #eceef1;
+  --mm-floor-edge: #cfd4da;
+  --mm-bay: #bfc5cc;
+  --mm-1: #ffffff;
+  --mm-2: #eef0f2;
+  --mm-3: #dfe2e6;
+  --mm-edge: #b4bac2;
+  --mm-post-1: #d7dbe0;
+  --mm-post-2: #c5cad1;
+  --mm-post-3: #aab1ba;
+  --mm-glass: #d5e3ee;
+  --mm-glass-edge: #9fb3c3;
+  --mm-cabin-1: #e3e7ec;
+  --mm-cabin-2: #d3d9e0;
+  --mm-figure-edge: #9aa1aa;
+  --mm-shadow: #1d232b;
+  --mm-shadow-o: 0.12;
+  --mm-ink: #1d232b;
+  --mm-ink-2: #6b737d;
+  --mm-tag: #ffffff;
   isolation: isolate;
   transition: background 1.2s linear;
 }
-.miniature-svg {
-  filter: saturate(1.12) contrast(1.02);
+/* In the dark theme the model is cast in graphite. */
+.dark .miniature-stage {
+  --mm-bg: #121418;
+  --mm-bg-night: #07090c;
+  --mm-night: #03060d;
+  --mm-plinth-1: #262a30;
+  --mm-plinth-2: #1d2025;
+  --mm-plinth-3: #17191d;
+  --mm-road: #1d2024;
+  --mm-mark: #3b4048;
+  --mm-walk: #22252a;
+  --mm-apron: #24282d;
+  --mm-lot: #212429;
+  --mm-room: #2a2e34;
+  --mm-showroom: #2c3036;
+  --mm-shop: #24272c;
+  --mm-floor-edge: #363b42;
+  --mm-bay: #474d56;
+  --mm-1: #3b4047;
+  --mm-2: #31353b;
+  --mm-3: #282b30;
+  --mm-edge: #50565f;
+  --mm-post-1: #4a5058;
+  --mm-post-2: #40454c;
+  --mm-post-3: #5b626b;
+  --mm-glass: #34424e;
+  --mm-glass-edge: #52677a;
+  --mm-cabin-1: #2c3036;
+  --mm-cabin-2: #24272c;
+  --mm-figure-edge: #6e757e;
+  --mm-shadow: #000000;
+  --mm-shadow-o: 0.32;
+  --mm-ink: #e6e8eb;
+  --mm-ink-2: #8e959e;
+  --mm-tag: #1a1d21;
 }
 .miniature-tilt {
   position: absolute;
@@ -192,7 +260,19 @@
   mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
   -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
 }
+.miniature-now {
+  animation: miniature-now 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes miniature-now {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .miniature-now {
+    animation: none;
+  }
   .miniature-tilt {
     display: none;
   }

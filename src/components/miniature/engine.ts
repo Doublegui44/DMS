@@ -248,16 +248,17 @@ export const SPEED = { person: 2.6, car: 6, truck: 4.5 };
 const FLIGHT = 1.4;
 
 const CUSTOMER_COLOURS = ["#e76f51", "#2a9d8f", "#e9c46a", "#8ab17d", "#b5838d", "#6d597a", "#f4a261", "#4d908e", "#c06c84", "#5e81ac"];
+/** Each job's colour, one hue per department and a deeper one for its manager; mid-tones that read on the white model and on the dark one. */
 export const ROLE_COLOURS: Record<Slot | "CUSTOMER", string> = {
-  SALESPERSON: "#2f5fb3",
-  SALES_MANAGER: "#1d3461",
-  SERVICE_ADVISOR: "#1b998b",
-  SERVICE_MANAGER: "#2e7d32",
-  TECHNICIAN: "#f08a24",
-  PARTS_ADVISOR: "#b07d2b",
-  PARTS_MANAGER: "#7a5520",
-  ACCOUNTANT: "#7b4fa0",
-  DEALER_PRINCIPAL: "#37474f",
+  SALESPERSON: "#2f6fdb",
+  SALES_MANAGER: "#4a52c9",
+  SERVICE_ADVISOR: "#12a08a",
+  SERVICE_MANAGER: "#3d8f45",
+  TECHNICIAN: "#ee7d1a",
+  PARTS_ADVISOR: "#c4922c",
+  PARTS_MANAGER: "#a9692a",
+  ACCOUNTANT: "#8b55c4",
+  DEALER_PRINCIPAL: "#c2405f",
   CUSTOMER: "#e76f51",
 };
 
@@ -992,7 +993,7 @@ export function poseAt(sprite: Sprite, segs: Seg[], t: number): Pose | null {
   return { x: end.x, y: end.y, z: last.z, dx: end.x - prev.x, dy: end.y - prev.y, moving: false };
 }
 
-/** The billboards' running totals at time `t`. */
+/** The counters' running totals at time `t`. */
 export function totalsAt(acts: Act[], t: number): SceneEffects {
   const tot: SceneEffects = { entries: 0, invoices: 0, cashInCents: 0, cashOutCents: 0, carsSold: 0, carsDelivered: 0, rosInvoiced: 0, partsSoldCents: 0 };
   for (const a of acts) {

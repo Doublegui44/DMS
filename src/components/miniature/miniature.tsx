@@ -5,29 +5,50 @@ import { useTranslations } from "next-intl";
 import { Pause, Play, Radio, RotateCcw, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/dates";
+import { formatMoney } from "@/lib/money";
 import { CHANGED_EVENT } from "@/lib/client-events";
 import { cn } from "@/lib/utils";
-import type { MiniatureHome } from "@/modules/miniature";
+import type { MiniatureHome, SceneEffects } from "@/modules/miniature";
 import { miniatureDayAction, miniatureLiveAction } from "@/app/(app)/miniature/actions";
 import { CLOSE, Director, EMPTY_SNAPSHOT, OPEN, directDay, hhmm, nightAt, totalsAt } from "./engine";
 import { Diorama } from "./diorama";
-import { Ticker } from "./ticker";
+import { NowPlaying, Ticker } from "./ticker";
 
 type Mode = "replay" | "live";
 const SPEEDS = [1, 5, 20, 60];
 const START = OPEN - 10;
 const POLL_MS = 2000;
+/** How long the caption keeps showing the last scene, in simulated minutes. */
+const NOW_PLAYING_MINUTES = 10;
 /** Above this many scenes waiting to be acted, live mode offers to skip ahead. */
 const BACKLOG = 40;
 
-function sky(night: number): string {
-  const mix = (a: number[], b: number[], u: number) => a.map((v, i) => Math.round(v + (b[i] - v) * u));
-  const top = mix([198, 226, 245], [22, 32, 62], night);
-  const bottom = mix([236, 244, 236], [52, 46, 78], night);
-  return `linear-gradient(180deg, rgb(${top.join(",")}) 0%, rgb(${bottom.join(",")}) 100%)`;
+/** The table the model stands on, darker as night falls. */
+const stageBackground = (night: number) => `color-mix(in oklab, var(--mm-bg), var(--mm-bg-night) ${Math.round(night * 100)}%)`;
+
+/** What the day's commands wrote so far, under the model. */
+function Counters({ totals }: { totals: SceneEffects }) {
+  const t = useTranslations("miniature");
+  const list = [
+    { key: "carsSold", value: String(totals.carsSold) },
+    { key: "rosInvoiced", value: String(totals.rosInvoiced) },
+    { key: "partsSold", value: formatMoney(totals.partsSoldCents, { decimals: false }) },
+    { key: "cashIn", value: formatMoney(totals.cashInCents, { decimals: false }) },
+    { key: "entries", value: String(totals.entries) },
+  ];
+  return (
+    <dl className="grid grid-cols-3 gap-x-3 gap-y-2 @xl:grid-cols-5" data-testid="miniature-counters">
+      {list.map((c) => (
+        <div key={c.key} className="border-t-[1.5px] border-foreground pt-1.5" data-testid={`miniature-counter-${c.key}`}>
+          <dt className="text-xs text-muted-foreground">{t(`counters.${c.key}`)}</dt>
+          <dd className="text-base font-medium tabular-nums">{c.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
 }
 
-/** The miniature dealership: the diorama, its controls and the list of scenes (D-092). */
+/** The miniature dealership: the diorama, its controls and the list of scenes (D-092, D-093). */
 export function Miniature({ home }: { home: MiniatureHome }) {
   const t = useTranslations("miniature");
   const [mode, setMode] = useState<Mode>("replay");
@@ -164,12 +185,14 @@ export function Miniature({ home }: { home: MiniatureHome }) {
   const totals = useMemo(() => totalsAt(director?.acts ?? [], now), [director, now]);
   const backlog = director && !replay ? director.acts.filter((a) => a.t > now).length : 0;
   const night = director ? nightAt(now, director.nights, replay) : 0;
-  const clock = replay ? hhmm(now) : t("billboards.live");
+  const clock = replay ? hhmm(Math.max(OPEN, Math.min(now, CLOSE + 59))) : t("counters.live");
+  // The scene being acted, while it is still fresh (a few simulated minutes).
+  const current = acts[0] && now - acts[0].t < NOW_PLAYING_MINUTES ? acts[0] : null;
 
   if (!home.site) return <p className="text-sm text-muted-foreground">{t("noSite")}</p>;
 
   return (
-    <div className="space-y-3" data-testid="miniature">
+    <div className="@container space-y-3" data-testid="miniature">
       <div className="flex flex-wrap items-center gap-2">
         <div className="inline-flex rounded-lg border p-0.5" role="group" aria-label={t("mode")}>
           <Button size="sm" variant={replay ? "default" : "ghost"} onClick={goReplay} disabled={loading || replay} data-testid="miniature-mode-replay">
@@ -224,7 +247,7 @@ export function Miniature({ home }: { home: MiniatureHome }) {
           ))}
         </div>
         <span className="ml-auto text-xs text-muted-foreground" data-testid="miniature-clock">
-          {replay ? `${date ? formatDate(date) : ""} · ${hhmm(Math.max(OPEN, Math.min(now, CLOSE + 59)))}` : t("liveStatus", { date: formatDate(businessDate) })}
+          {replay ? `${date ? formatDate(date) : ""} · ${clock}` : t("liveStatus", { date: formatDate(businessDate) })}
         </span>
       </div>
 
@@ -245,33 +268,43 @@ export function Miniature({ home }: { home: MiniatureHome }) {
         />
       )}
 
-      <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="miniature-stage relative overflow-hidden rounded-lg border" style={{ background: sky(night) }}>
-          {director ? (
-            <Diorama director={director} t={now} replay={replay} totals={totals} clock={clock} site={home.site.code} />
-          ) : (
-            <p className="p-6 text-sm text-muted-foreground">{t("noDays")}</p>
-          )}
-          <div className="miniature-tilt miniature-tilt-top" aria-hidden />
-          <div className="miniature-tilt miniature-tilt-bottom" aria-hidden />
-          {backlog > BACKLOG && (
-            <div className="absolute top-2 left-2 flex items-center gap-2 rounded-full border bg-background/90 px-3 py-1 text-xs shadow-sm">
-              {t("catchingUp", { n: backlog })}
-              <button
-                type="button"
-                className="font-medium text-primary hover:underline"
-                onClick={() => {
-                  tRef.current = director!.lastT;
-                  setNow(tRef.current);
-                }}
-              >
-                {t("skipToNow")}
-              </button>
-            </div>
-          )}
-          {loading && <div className="absolute inset-0 grid place-items-center bg-background/40 text-sm">…</div>}
+      <div className="grid gap-3 @5xl:grid-cols-[minmax(0,1fr)_19rem] @5xl:items-start">
+        <div className="space-y-3">
+          <div className="miniature-stage relative overflow-hidden rounded-lg border" style={{ background: stageBackground(night) }}>
+            {director ? <Diorama director={director} t={now} replay={replay} site={home.site.code} /> : <p className="p-6 text-sm text-muted-foreground">{t("noDays")}</p>}
+            <div className="miniature-tilt miniature-tilt-top" aria-hidden />
+            <div className="miniature-tilt miniature-tilt-bottom" aria-hidden />
+            {director && (
+              <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-md border bg-background px-2 py-0.5 text-[13px] font-medium tabular-nums" data-testid="miniature-stage-clock">
+                {!replay && <span className="size-1.5 rounded-full bg-destructive" aria-hidden />}
+                {clock}
+                <span className="text-xs font-normal text-muted-foreground">{speed}×</span>
+              </div>
+            )}
+            {backlog > BACKLOG && (
+              <div className="absolute top-2.5 right-2.5 flex items-center gap-2 rounded-md border bg-background px-2.5 py-1 text-xs">
+                {t("catchingUp", { n: backlog })}
+                <button
+                  type="button"
+                  className="font-medium text-primary hover:underline"
+                  onClick={() => {
+                    tRef.current = director!.lastT;
+                    setNow(tRef.current);
+                  }}
+                >
+                  {t("skipToNow")}
+                </button>
+              </div>
+            )}
+            {current && <NowPlaying act={current} cast={cast} live={!replay} />}
+            {loading && <div className="absolute inset-0 grid place-items-center bg-background/40 text-sm">…</div>}
+          </div>
+          {director && <Counters totals={totals} />}
         </div>
-        <Ticker acts={acts} cast={cast} live={!replay} />
+        {/* When there is room the list scrolls beside the model and its counters instead of setting their height. */}
+        <div className="relative min-h-72 @5xl:min-h-0 @5xl:self-stretch">
+          <Ticker acts={acts} cast={cast} live={!replay} className="@5xl:absolute @5xl:inset-0" />
+        </div>
       </div>
       <p className={cn("text-xs text-muted-foreground")}>{replay ? t("replayHint", { site: home.site.name }) : t("liveHint", { site: home.site.name })}</p>
     </div>

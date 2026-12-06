@@ -93,7 +93,7 @@ Sign in as `admin@dms.test` and open **Simulation**. Run 7 days for all sites: e
 
 The same runner exists on the command line: `npm run simulate -- --days 7`.
 
-To watch it happen, open **Miniature** in a second tab first and click **Live**: the site's staff, as little figures, act out each command as the runner writes it (customers walk in, cars drive to the bays, the parts van unloads), and the rooftop boards add up cars sold, repair orders invoiced, parts sold, cash in and journal entries. Click **Skip to now** when a busy day queues up.
+To watch it happen, open **Miniature** in a second tab first and click **Live**: the site's staff, as little figures, act out each command as the runner writes it (customers walk in, cars drive to the bays, the parts van unloads), and the counters under the model add up cars sold, repair orders invoiced, parts sold, cash in and journal entries. Click **Skip to now** when a busy day queues up.
 
 ### 6. Month-end close — accountant
 
@@ -109,7 +109,7 @@ A quick demo: sign in as `sales.manager.nantes@dms.test`, open **Training**, cho
 
 ### Miniature dealership
 
-**Miniature** in the menu shows the active site as a small isometric model. Every member of staff is a figure, and every command recorded in the DMS becomes a short scene: the advisor checks a car in and it drives to a free bay, the technician walks to it when clocking on, the parts counter hands over a box, the accountant files a payment. **Replay a day** plays any past business day from 08:00 to 19:00 (1× to 60×, with a scrubber); **Live** acts out what anyone does in the DMS from now on. The list beside the model links each scene to its record, and **Behind the scenes** shows what that command wrote: entries, invoices, stock movements.
+**Miniature** in the menu shows the active site as a white architect's model. Every member of staff is a figure, and every command recorded in the DMS becomes a short scene, played in colour while the rest of the model stays white: the advisor checks a car in and it drives to a free bay, the technician walks to it when clocking on, the parts counter hands over a box, the accountant files a payment. **Replay a day** plays any past business day from 08:00 to 19:00 (1× to 60×, with a scrubber); **Live** acts out what anyone does in the DMS from now on. The list beside the model links each scene to its record, and **Behind the scenes** shows what that command wrote: entries, invoices, stock movements.
 
 ### Reset
 
