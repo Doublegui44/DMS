@@ -36,6 +36,7 @@ export const NAV: NavGroup[] = [
       { key: "vnStock", href: "/sales/vn-stock", resource: "sales.vn_stock", icon: "Factory" },
       { key: "oemPortal", href: "/sales/oem-portal", resource: "sales.vn_stock", icon: "Globe" },
       { key: "voStock", href: "/sales/vo-stock", resource: "sales.vo_stock", icon: "CarFront" },
+      { key: "website", href: "/sales/website", resource: "sales.vo_stock", icon: "AppWindow" },
       { key: "policeRegister", href: "/sales/police-register", resource: "sales.vo_stock", icon: "ScrollText" },
       { key: "catalogue", href: "/sales/catalogue", resource: "sales.catalogue", icon: "BookOpen" },
     ],

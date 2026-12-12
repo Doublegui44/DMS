@@ -10,6 +10,7 @@ import { db } from "./db";
 import { loadActor } from "./actor";
 import { runCommand, runQuery, type Actor, type CommandOptions, type ServiceContext } from "./context";
 import { ForbiddenError, NotFoundError, toActionError, type ActionResult } from "./errors";
+import { can, type Action } from "./rbac";
 
 export const SITE_COOKIE = "dms_site";
 
@@ -72,6 +73,28 @@ export async function longCommand<T>(fn: (actor: Actor) => Promise<T>): Promise<
   try {
     const { actor } = await getRequestContext();
     return { ok: true, data: await fn(actor) };
+  } catch (err) {
+    if (err && typeof err === "object" && "digest" in err) throw err;
+    return translateActionResult(toActionError(err), await getUiLocale());
+  }
+}
+
+/**
+ * Run a command as an integration (the group's website, D-096) on behalf of the signed-in user, who
+ * must pass `gate`. The integration's own grants then decide what the command may do, whatever the
+ * user's sites: a Nantes salesperson can send an enquiry about an Angers car, as any visitor can.
+ * `fn` also gets the user, to say what they may open next. Errors become an ActionResult as in `command()`.
+ */
+export async function integrationCommand<T>(
+  integration: Actor,
+  gate: { resource: string; action: Action },
+  fn: (ctx: ServiceContext, user: Actor) => Promise<T>,
+): Promise<ActionResult<T>> {
+  try {
+    const { actor } = await getRequestContext();
+    if (!can(actor.permissions, gate.resource, gate.action)) throw new ForbiddenError(gate.resource, gate.action);
+    const data = await runCommand({ actor: integration, siteId: null }, (ctx) => fn(ctx, actor));
+    return { ok: true, data };
   } catch (err) {
     if (err && typeof err === "object" && "digest" in err) throw err;
     return translateActionResult(toActionError(err), await getUiLocale());

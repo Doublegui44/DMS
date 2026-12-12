@@ -7,7 +7,7 @@ import { can } from "@/lib/rbac";
 import { formatMoney } from "@/lib/money";
 import { formatDate } from "@/lib/dates";
 import { getTimeline } from "@/modules/core";
-import { getVoFormData, getVoVehicle } from "@/modules/sales";
+import { getVehicleOnWebsite, getVoFormData, getVoVehicle } from "@/modules/sales";
 import { Fields, PageHeader, Section } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { ActionButton } from "@/components/shared/action-button";
@@ -15,6 +15,7 @@ import { SpecForm } from "@/components/shared/spec-form";
 import { Timeline } from "@/components/shared/timeline";
 import { addVehicleCostAction, repriceVoAction, setForSaleAction, startReconditioningAction } from "../../actions";
 import { centsToInput } from "../../quotes/draft";
+import { OnWebsite } from "./on-website";
 
 const IN_STOCK = ["INTAKE", "RECONDITIONING", "FOR_SALE", "RESERVED"];
 
@@ -22,7 +23,12 @@ export default async function VoVehiclePage({ params }: { params: Promise<{ id: 
   const { id } = await params;
   const t = await getTranslations("sales");
   const { actor } = await getRequestContext();
-  const [v, timeline, form] = await Promise.all([query((ctx) => getVoVehicle(ctx, id)), query((ctx) => getTimeline(ctx, "Vehicle", id)), query((ctx) => getVoFormData(ctx))]);
+  const [v, timeline, form, website] = await Promise.all([
+    query((ctx) => getVoVehicle(ctx, id)),
+    query((ctx) => getTimeline(ctx, "Vehicle", id)),
+    query((ctx) => getVoFormData(ctx)),
+    query((ctx) => getVehicleOnWebsite(ctx, id)),
+  ]);
   const canEdit = !!v.siteId && v.stockType === "VO" && can(actor.permissions, "sales.vo_stock", "edit", v.siteId);
   const inStock = IN_STOCK.includes(v.status);
   const costs = v.costLines.reduce((s, c) => s + c.amountCents, 0);
@@ -165,6 +171,7 @@ export default async function VoVehiclePage({ params }: { params: Promise<{ id: 
         </div>
 
         <div className="space-y-4">
+          {v.stockType === "VO" && <OnWebsite vehicleId={v.id} data={website} />}
           <Section title={t("vehicle")}>
             <Fields
               items={[

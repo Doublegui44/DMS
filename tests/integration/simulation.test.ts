@@ -127,7 +127,7 @@ describe("simulation runner", () => {
   });
 
   it("runs the Phase 9 activities: payment run, transfers, counts, emergency orders, variances, insurance, private sellers", async () => {
-    for (const step of ["supplier payment run", "stock transfer", "cycle count", "emergency order", "buy used car (private)"]) {
+    for (const step of ["supplier payment run", "stock transfer", "cycle count", "emergency order", "buy used car (private)", "web enquiry", "sell my car"]) {
       expect(report.counts[step] ?? 0, step).toBeGreaterThan(0);
     }
     expect(await db.supplierInvoice.count({ where: { varianceCents: { not: 0 } } })).toBeGreaterThan(0);

@@ -353,5 +353,18 @@
   "The invoice posted no entry": "La facture n’a passé aucune écriture",
   "The supplier invoice is not matched": "La facture fournisseur n’est pas rapprochée",
   "No new car is in stock at this site": "Aucune voiture neuve n’est en stock sur ce site",
-  "No warranty claim was submitted": "Aucune demande de garantie n’a été envoyée"
+  "No warranty claim was submitted": "Aucune demande de garantie n’a été envoyée",
+  "This car is no longer on sale": "Cette voiture n'est plus en vente",
+  "Choose a dealership": "Choisissez une concession",
+  "Say what you plan to do": "Indiquez votre projet",
+  "Describe your car": "Décrivez votre voiture",
+  "Choose a car": "Choisissez une voiture",
+  "Give a phone number so we can call you": "Indiquez un numéro de téléphone pour que nous puissions vous appeler",
+  "The first registration cannot be in the future": "La première mise en circulation ne peut pas être dans le futur",
+  "First name is required": "Le prénom est obligatoire",
+  "Email is required": "L'e-mail est obligatoire",
+  "Invalid phone number": "Numéro de téléphone invalide",
+  "At most 1,000 characters": "1 000 caractères au maximum",
+  "Check the mileage": "Vérifiez le kilométrage",
+  "Plate format is AB-123-CD": "Format de plaque : AB-123-CD"
 }

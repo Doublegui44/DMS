@@ -24,6 +24,12 @@ export const simulationRatesSchema = z.object({
   privateVoShare: z.coerce.number().min(0).max(1).default(0.3),
   /** New cars in stock or on order per brand below which a stock order is placed. */
   vnStockTarget: z.coerce.number().int().min(0).max(100).default(18),
+  /** Enquiries from the website's adverts (each becomes, or joins, a web lead; D-096). */
+  webEnquiriesPerDay: z.coerce.number().min(0).max(20).default(0.5),
+  /** "Sell your car" requests from the website, per site and per week. */
+  sellMyCarPerWeek: z.coerce.number().min(0).max(20).default(0.6),
+  /** Mondays: % off used cars past the first ageing alert and not repriced for four weeks (0: none). */
+  agedRepricePct: z.coerce.number().min(0).max(20).default(3),
   /** Workshop visits (appointments booked ahead plus walk-ins). */
   workshopVisitsPerDay: z.coerce.number().min(0).max(30).default(2.2),
   /** Share of visits booked ahead as appointments. */

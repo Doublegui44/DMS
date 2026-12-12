@@ -194,6 +194,8 @@ export const RULES: Record<string, Rule> = {
   "quote.declined": r("GENERIC", 60, "SALESPERSON"),
   "quote.expired": r("GENERIC", 30, "SALESPERSON"),
   "lead.create": r("WALK_IN", 70, "SALESPERSON"),
+  // A website enquiry (D-096): nobody walks in, the lead's salesperson picks it up at the desk.
+  "web_enquiry.receive": r("GENERIC", 72, "SALESPERSON"),
   "customer.create": r("WALK_IN", 50, "SALESPERSON"),
   "lead.stage": r("GENERIC", 40, "SALESPERSON", true),
   "repair_order.complete_job": r("JOB_DONE", 70, "TECHNICIAN"),

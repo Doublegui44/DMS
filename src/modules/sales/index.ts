@@ -4,7 +4,7 @@ export * from "./domain/fees";
 export * from "./domain/financing";
 export * from "./domain/workflow";
 export * from "./domain/market";
-export { getMarketValuation, FALLBACK_NEW_PRICE_CENTS } from "./services/market";
+export { getMarketValuation, FALLBACK_NEW_PRICE_CENTS, type CarValuation } from "./services/market";
 export * from "./schemas/sales";
 export { registerSalesHandlers } from "./handlers";
 export { createLead, setLeadStage } from "./services/leads";
@@ -44,3 +44,14 @@ export {
   POLICE_SORTS,
 } from "./queries/stock";
 export { getUnitsSold, getStockAgeing } from "./queries/performance";
+export * from "./domain/website";
+export { WEBSITE_ACTOR, WEBSITE_GATE, receiveWebEnquiry, estimateMyCar, websiteSettings } from "./services/website";
+export {
+  getWebsiteListing,
+  getWebsiteCar,
+  getWebsiteFrame,
+  getSellFormData,
+  getLeadWebEnquiries,
+  getVehicleOnWebsite,
+  type WebsiteCar,
+} from "./queries/website";

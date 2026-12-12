@@ -74,6 +74,8 @@ Sign in as `dealer.principal@dms.test`. The **Dashboard** shows the month's sale
 5. On the order: **Invoice**, **Record payment**, then **Hand over the vehicle**. The order shows its four steps done.
 6. Switch to `accountant@dms.test` and open **Journal entries**, searching for the invoice number: the sale, its cost of sale (new-car stock out at cost), the trade-in purchase and the receipts are all there.
 
+**The used-car website.** Still as the sales manager, open **Website**: the group's site as a buyer sees it, every used car on sale at the three dealerships, live from the stock, with *New arrival*, *Price drop*, a monthly payment example and a market price indicator. Open an advert, then **Open in the DMS**: on the VO page, cut the price, go back to the advert, and the old price is struck through. Send a **Test drive** request with a new email: the confirmation names the salesperson the CRM chose, and **Open lead … in the DMS** shows a *Web* lead with the enquiry and the car; **New quote** starts on that car. **Sell your car** values a car from market prices; sent with *Just sell it*, it goes to the sales manager, whose lead shows the car and the estimate, and **Buy this car** opens the used-car purchase already filled in.
+
 Also in sales: **VN stock** and the **OEM portal** (factory orders as the manufacturer sees them; it can ship a built car or push a promised date back), **VO stock** with reconditioning costs, and the **Police register** of used cars bought and sold.
 
 ### 3. A workshop visit — service advisor, technician

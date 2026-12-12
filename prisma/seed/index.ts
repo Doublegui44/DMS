@@ -1,5 +1,6 @@
 /**
- * Seed — organisation, roles, users, customers, vehicles (v1), accounting (Phase 2), sales (Phase 3), parts (Phase 4).
+ * Seed — organisation, roles, users, customers, vehicles (v1), accounting (Phase 2), sales (Phase 3), parts (Phase 4),
+ * the website (Phase 15).
  * Everything business-related goes through the service layer (runCommand + services),
  * so the same rules, numbering, audit and events apply as in the UI.
  *
@@ -27,6 +28,7 @@ import { composeHooks, seedAccounting } from "./accounting";
 import { partsSeeder } from "./parts";
 import { workshopSeeder } from "./workshop";
 import { salesSeeder } from "./sales";
+import { seedWebsite } from "./website";
 import { APPROVAL_RULES, BRANDS, COLOURS, SETTINGS, SITE_SETTINGS, SITES, VN_MODELS, VO_MODELS } from "./data";
 
 export const DEMO_PASSWORD = "demo1234";
@@ -438,6 +440,8 @@ export async function seed() {
   const parts = partsSeeder({ today, sites, brands });
   const workshop = workshopSeeder({ today, sites, brands });
   const accounting = await seedAccounting(today, sites, brands, customerIds, composeHooks(sales.hooks, parts.hooks, workshop.hooks));
+  // After the history, so its own Faker stream leaves everything above unchanged.
+  const website = await seedWebsite(today);
   const counts = {
     sites: sites.size,
     users: await db.user.count(),
@@ -447,6 +451,7 @@ export async function seed() {
     sales: sales.stats,
     parts: parts.stats,
     workshop: workshop.stats,
+    website: website.stats,
     seconds: Math.round((Date.now() - started) / 1000),
   };
   console.log("Seed complete", counts);

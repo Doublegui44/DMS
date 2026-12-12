@@ -201,7 +201,7 @@ describe("miniature scenes (D-092)", () => {
       repair_order.decline_job quote.declined cycle_count.create repair_order.add_sublet quote.pending_approval
       cycle_count.record cycle_count.post quote.expired supplier.create supplier_invoice.approve invoice.credit
       reservation.expired period.lock warranty_claim.rejected order.cancel reservation.released supplier_invoice.reject
-      clock.set accounting.install_chart role.seed`.split(/\s+/);
+      clock.set accounting.install_chart role.seed web_enquiry.receive`.split(/\s+/);
     const unknown = seeded.filter((a) => isShownAction(a) && !RULES[a]);
     expect(unknown).toEqual([]);
   });

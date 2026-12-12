@@ -91,10 +91,11 @@ export interface QuoteDraft {
 /** Cents → what a user would type in a money field ("1234.50"). */
 export const centsToInput = (cents: number | null | undefined) => (cents ? (cents / 100).toFixed(2) : "");
 
-export function emptyDraft(): QuoteDraft {
+/** A blank quote, on `vehicleId` when the lead came with a car in mind (a website enquiry, D-096). */
+export function emptyDraft(vehicleId: string | null = null): QuoteDraft {
   return {
     source: "STOCK",
-    vehicleId: "",
+    vehicleId: vehicleId ?? "",
     catalogueVersionId: "",
     optionIds: [],
     colour: "",

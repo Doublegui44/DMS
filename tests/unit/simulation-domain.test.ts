@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_RATES, simulationInputSchema, simulationRatesSchema } from "@/modules/simulation/domain/config";
 import { between, chance, hash, isOpenDay, perOpenDay, pick, poisson, rng, unit, unitInt, weighted } from "@/modules/simulation/domain/random";
-import { discountCents, endsIn90, JOB_TEMPLATES, marketValueCents, round100, templateFor, voListPriceCents } from "@/modules/simulation/domain/templates";
+import { agedReprice, discountCents, endsIn90, JOB_TEMPLATES, marketValueCents, mobileNumber, round100, templateFor, visitorEmail, voListPriceCents } from "@/modules/simulation/domain/templates";
 
 describe("simulation randomness", () => {
   it("gives the same stream for the same seed and another for another seed", () => {
@@ -91,6 +91,27 @@ describe("simulation pricing", () => {
     expect(templateFor("Annual service")?.op).toBe("OIL-SVC");
     expect(templateFor("Something else")).toBeNull();
     expect(new Set(JOB_TEMPLATES.map((t) => t.description)).size).toBe(JOB_TEMPLATES.length);
+  });
+});
+
+describe("simulation website (D-096)", () => {
+  it("cuts an aged car's price by the rate, to €…90, never under its cost", () => {
+    const car = { listPriceCents: 1_249_000, stockValueCents: 900_000, standardVat: false };
+    expect(agedReprice({ ...car, pct: 3 })).toBe(endsIn90(1_249_000 * 0.97)); // €12,090
+    expect(agedReprice({ ...car, pct: 0 })).toBeNull();
+    // Under cost: no cut; with VAT on a standard-VAT car, the floor is cost incl. VAT.
+    expect(agedReprice({ ...car, stockValueCents: 1_220_000, pct: 3 })).toBeNull();
+    expect(agedReprice({ ...car, stockValueCents: 1_010_000, standardVat: true, pct: 3 })).toBeNull(); // floor €12,120
+    expect(agedReprice({ ...car, stockValueCents: 1_010_000, standardVat: false, pct: 3 })).toBe(1_209_000);
+    // A cut too small to change the rounded price is no cut.
+    expect(agedReprice({ listPriceCents: 1_249_000, stockValueCents: 0, standardVat: false, pct: 0.1 })).toBeNull();
+  });
+
+  it("writes visitors' emails and phone numbers", () => {
+    expect(visitorEmail("Inès", "Lefèvre", 42)).toBe("ines.lefevre42@example.fr");
+    expect(visitorEmail("Jean Marc", "D'Arc", 1)).toBe("jeanmarc.darc1@example.fr");
+    expect(mobileNumber(12_345_678)).toBe("06 12 34 56 78");
+    expect(mobileNumber(5)).toBe("06 00 00 00 05");
   });
 });
 

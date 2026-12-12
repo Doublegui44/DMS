@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
-  BarChart3, Banknote, BookOpen, BookText, BookUser, Boxes, Car, CarFront, CalendarDays, ClipboardCheck, ClipboardList, Factory, FlaskConical, Globe,
+  AppWindow, BarChart3, Banknote, BookOpen, BookText, BookUser, Boxes, Car, CarFront, CalendarDays, ClipboardCheck, ClipboardList, Factory, FlaskConical, Globe,
   History, KanbanSquare, KeyRound, LayoutDashboard, ListTree, Lock, Package, Receipt, Settings, ShieldCheck,
   Scale, ScrollText, ShoppingCart, Store, Timer, Truck, UserCog, Users, Wrench, Gauge, ListChecks, GraduationCap, type LucideIcon,
 } from "lucide-react";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import type { NavGroup } from "./nav";
 
 const ICONS: Record<string, LucideIcon> = {
-  BarChart3, Banknote, BookOpen, BookText, BookUser, Boxes, Car, CarFront, CalendarDays, ClipboardCheck, ClipboardList, Factory, FlaskConical, Globe,
+  AppWindow, BarChart3, Banknote, BookOpen, BookText, BookUser, Boxes, Car, CarFront, CalendarDays, ClipboardCheck, ClipboardList, Factory, FlaskConical, Globe,
   History, KanbanSquare, KeyRound, LayoutDashboard, ListTree, Lock, Package, Receipt, Settings, ShieldCheck,
   Scale, ScrollText, ShoppingCart, Store, Timer, Truck, UserCog, Users, Wrench, Gauge, ListChecks, GraduationCap,
 };

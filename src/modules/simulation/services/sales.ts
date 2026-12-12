@@ -15,17 +15,32 @@ import {
   orderForStock,
   purchaseVo,
   receiveVehicle,
+  receiveWebEnquiry,
   recordOrderPayment,
+  repriceVo,
   reserveQuoteVehicle,
+  salesSettings,
   setForSale,
   setLeadStage,
   shipFactoryOrder,
   startReconditioning,
   submitQuote,
+  WEBSITE_ACTOR,
   type QuoteInput,
 } from "@/modules/sales";
 import { between, chance, pick, poisson, perOpenDay, unit, unitInt, weighted } from "../domain/random";
-import { discountCents, marketValueCents, round100, voListPriceCents } from "../domain/templates";
+import {
+  agedReprice,
+  discountCents,
+  marketValueCents,
+  mobileNumber,
+  round100,
+  VISITOR_FIRST_NAMES,
+  VISITOR_LAST_NAMES,
+  VISITOR_MESSAGES,
+  visitorEmail,
+  voListPriceCents,
+} from "../domain/templates";
 import type { Sim, SiteCast } from "./shared";
 
 export const LOST_REASONS = [
@@ -37,6 +52,7 @@ export const LOST_REASONS = [
 ];
 const COLOURS = ["Blanc Nacré", "Gris Platine", "Noir Perla", "Bleu Iron", "Rouge Flamme", "Gris Artense"];
 const OPEN_QUOTE = ["DRAFT", "PENDING_APPROVAL", "SENT"] as const;
+const OPEN_LEAD = ["NEW", "CONTACTED", "QUOTED"] as const;
 const DAY = 86_400_000;
 const daysSince = (sim: Sim, d: Date) => Math.floor((sim.day.getTime() - d.getTime()) / DAY);
 const ageYears = (sim: Sim, d: Date | null) => (d ? Math.max(0, (sim.day.getTime() - d.getTime()) / (365 * DAY)) : 6);
@@ -47,11 +63,16 @@ export async function salesDay(sim: Sim, site: SiteCast) {
   if (sim.day.getUTCDay() === 1) await restockVn(sim, site);
   if (chance(sim.rng, perOpenDay(sim.rates.voPurchasesPerWeek))) await buyVo(sim, site);
   await prepareUsedCars(sim, site);
+  if (sim.day.getUTCDay() === 1) await repriceAgedCars(sim, site);
   await advanceLeads(sim, site);
   await advanceQuotes(sim, site);
   await advanceOrders(sim, site);
   const leads = poisson(sim.rng, sim.rates.leadsPerDay);
   for (let i = 0; i < leads; i++) await newLead(sim, site);
+  // The website (D-096): visitors ask about the cars on sale, and offer theirs.
+  const enquiries = poisson(sim.rng, sim.rates.webEnquiriesPerDay);
+  for (let i = 0; i < enquiries; i++) await webEnquiry(sim, site);
+  if (chance(sim.rng, perOpenDay(sim.rates.sellMyCarPerWeek))) await sellMyCar(sim, site);
 }
 
 function seller(sim: Sim, site: SiteCast, userId?: string | null) {
@@ -117,16 +138,8 @@ async function buyVo(sim: Sim, site: SiteCast) {
   const market = marketValueCents(await newPriceCents(model.make, model.model), age, mileage);
   // A private seller accepts a little less than the trade.
   const priceIncl = round100(market * (fromPrivate ? 0.66 + sim.rng() * 0.1 : 0.72 + sim.rng() * 0.1));
-  let vin = "";
-  for (let i = 0; i < 20 && !vin; i++) {
-    const c = generateVin(model.vin.slice(0, 3), sim.rng, "K");
-    if (!(await db.vehicle.findUnique({ where: { vin: c }, select: { id: true } }))) vin = c;
-  }
-  let registration = "";
-  for (let i = 0; i < 20 && !registration; i++) {
-    const c = generateFrenchPlate(sim.rng);
-    if (!(await db.vehicle.findUnique({ where: { registration: c }, select: { id: true } }))) registration = c;
-  }
+  const vin = await freshVin(sim, model.vin.slice(0, 3));
+  const registration = await freshPlate(sim);
   if (!vin || !registration) return;
   const paymentMethod = chance(sim.rng, 0.8) ? ("TRANSFER" as const) : ("CHEQUE" as const);
   const lot = `LOT-${String(between(sim.rng, 0, 999_999)).padStart(6, "0")}`;
@@ -153,6 +166,23 @@ async function buyVo(sim: Sim, site: SiteCast) {
   );
 }
 
+/** A VIN (with this manufacturer code) and a plate no car in the DMS has yet; "" after 20 tries. */
+async function freshVin(sim: Sim, wmi: string) {
+  for (let i = 0; i < 20; i++) {
+    const c = generateVin(wmi, sim.rng, "K");
+    if (!(await db.vehicle.findUnique({ where: { vin: c }, select: { id: true } }))) return c;
+  }
+  return "";
+}
+
+async function freshPlate(sim: Sim) {
+  for (let i = 0; i < 20; i++) {
+    const c = generateFrenchPlate(sim.rng);
+    if (!(await db.vehicle.findUnique({ where: { registration: c }, select: { id: true } }))) return c;
+  }
+  return "";
+}
+
 /** Used cars in intake go to the bodyshop a few days later, then on sale about a week after. */
 async function prepareUsedCars(sim: Sim, site: SiteCast) {
   const bodyshop = (await db.vehicleCostLine.findFirst({ where: { kind: "RECONDITIONING", supplierId: { not: null } }, orderBy: { createdAt: "desc" }, select: { supplierId: true } }))?.supplierId;
@@ -177,6 +207,26 @@ async function prepareUsedCars(sim: Sim, site: SiteCast) {
       const listPriceCents = voListPriceCents({ marketCents: market, stockValueCents: car.stockValueCents, standardVat: car.vatRegime === "STANDARD", markUp: 1.04 + unit(seed, car.id, "markup") * 0.08 });
       await sim.step("put used car on sale", site.salesManager, site.id, (ctx) => setForSale(ctx, car.id, { listPriceCents }));
     }
+  }
+}
+
+/**
+ * Mondays: the sales manager cuts the price of used cars past the first ageing alert whose price
+ * has not moved for four weeks, so the website shows price drops (D-096).
+ */
+async function repriceAgedCars(sim: Sim, site: SiteCast) {
+  if (sim.rates.agedRepricePct <= 0 || !site.salesManager) return;
+  const firstAlert = (await salesSettings(db, site.id)).ageingThresholdsDays[0] ?? 60;
+  const cars = await db.vehicle.findMany({
+    where: { siteId: site.id, stockType: "VO", status: "FOR_SALE", listPriceCents: { not: null }, stockInDate: { lte: addDays(sim.day, -firstAlert) }, voPurchases: { none: { customer: { isTraining: true } } } },
+    include: { priceChanges: { orderBy: { businessDate: "desc" }, take: 1, select: { businessDate: true } } },
+    orderBy: { vin: "asc" },
+  });
+  for (const car of cars) {
+    const last = car.priceChanges[0]?.businessDate;
+    if (last && daysSince(sim, last) < 28) continue;
+    const next = agedReprice({ listPriceCents: car.listPriceCents!, stockValueCents: car.stockValueCents, standardVat: car.vatRegime === "STANDARD", pct: sim.rates.agedRepricePct });
+    if (next) await sim.step("reprice aged car", site.salesManager, site.id, (ctx) => repriceVo(ctx, car.id, { listPriceCents: next, reason: "Ageing stock review" }));
   }
 }
 
@@ -218,12 +268,20 @@ async function advanceLeads(sim: Sim, site: SiteCast) {
       continue;
     }
     if (age < unitInt(seed, lead.id, "quote-day", 2, 5)) continue;
-    const quoted = await quoteLead(sim, site, lead);
+    const web = lead.source === "WEB" ? await db.webEnquiry.findFirst({ where: { leadId: lead.id }, orderBy: { createdAt: "desc" } }) : null;
+    if (web?.plan === "SELL_ONLY") {
+      await buySellersCar(sim, site, lead, web);
+      continue;
+    }
+    const quoted = await quoteLead(sim, site, lead, web);
     if (!quoted && age > 21) await sim.step("lose lead", actor, site.id, (ctx) => setLeadStage(ctx, lead.id, "LOST", "No suitable car in stock"));
   }
 }
 
-async function quoteLead(sim: Sim, site: SiteCast, lead: { id: string; customerId: string; interest: string; salespersonId: string | null }) {
+type WebEnquiryRow = { vehicleId: string | null; ownVehicleId: string | null; estimateCents: number | null };
+
+/** A quote on a car in stock or one to order; a web lead's on the car it asked about while that is free. */
+async function quoteLead(sim: Sim, site: SiteCast, lead: { id: string; customerId: string; interest: string; salespersonId: string | null }, web: WebEnquiryRow | null = null) {
   const vn = lead.interest === "VN";
   const quotedVehicles = (await db.quote.findMany({ where: { status: { in: [...OPEN_QUOTE] }, vehicleId: { not: null } }, select: { vehicleId: true } })).map((q) => q.vehicleId!);
   const stock = await db.vehicle.findMany({
@@ -231,7 +289,8 @@ async function quoteLead(sim: Sim, site: SiteCast, lead: { id: string; customerI
     select: { id: true, listPriceCents: true },
     orderBy: { vin: "asc" },
   });
-  const vehicle = stock.length && (!vn || chance(sim.rng, 0.65)) ? pick(sim.rng, stock) : null;
+  const enquired = web?.vehicleId ? stock.find((v) => v.id === web.vehicleId) : undefined;
+  const vehicle = enquired ?? (stock.length && (!vn || chance(sim.rng, 0.65)) ? pick(sim.rng, stock) : null);
   let version: { id: string; listPriceExclVatCents: number; options: { id: string; kind: string; listPriceExclVatCents: number }[] } | null = null;
   if (!vehicle && vn) {
     const versions = await db.catalogueVersion.findMany({ where: { active: true, model: { brandId: { in: site.brandIds } } }, include: { options: true }, orderBy: { code: "asc" } });
@@ -253,7 +312,8 @@ async function quoteLead(sim: Sim, site: SiteCast, lead: { id: string; customerI
       ]);
   const discount = discountCents(listIncl, lo + sim.rng() * (hi - lo));
   const addOns = await db.addOnProduct.findMany({ where: { active: true }, select: { id: true }, orderBy: { code: "asc" } });
-  const tradeIn = chance(sim.rng, sim.rates.tradeInRate) ? await tradeInFor(sim, lead.customerId, Math.round((listIncl - discount) * 0.7)) : undefined;
+  // A visitor who offered their car on the website trades it in.
+  const tradeIn = web?.ownVehicleId || chance(sim.rng, sim.rates.tradeInRate) ? await tradeInFor(sim, lead.customerId, Math.round((listIncl - discount) * 0.7)) : undefined;
   let financing: QuoteInput["financing"];
   const toFinance = listIncl - discount - Number(tradeIn?.offerCents ?? 0);
   if (chance(sim.rng, sim.rates.financingRate) && toFinance > 1_500_000) {
@@ -286,6 +346,43 @@ async function quoteLead(sim: Sim, site: SiteCast, lead: { id: string; customerI
     return q;
   });
   return !!quote;
+}
+
+/** A visitor who only sells: the sales manager inspects the car and buys most of them, at about the estimate. */
+async function buySellersCar(sim: Sim, site: SiteCast, lead: { id: string; customerId: string; salespersonId: string | null }, web: WebEnquiryRow) {
+  const seed = sim.rates.seed;
+  const actor = seller(sim, site, lead.salespersonId);
+  const car = web.ownVehicleId ? await db.vehicle.findUnique({ where: { id: web.ownVehicleId } }) : null;
+  const sells = car?.stockType === "NONE" && car.ownerCustomerId === lead.customerId && !!web.estimateCents && unit(seed, lead.id, "sells") < 0.65;
+  if (!car || !sells) {
+    await sim.step("lose lead", actor, site.id, (ctx) => setLeadStage(ctx, lead.id, "LOST", "Kept their current car"));
+    return;
+  }
+  const priceCents = round100(web.estimateCents! * (0.94 + unit(seed, lead.id, "sell-price") * 0.06));
+  const mileage = car.mileage + unitInt(seed, lead.id, "sell-km", 20, 400);
+  await sim.step("buy used car (website seller)", site.salesManager, site.id, async (ctx) => {
+    await purchaseVo(ctx, {
+      siteId: site.id,
+      source: "PRIVATE",
+      customerId: lead.customerId,
+      vatRegime: "MARGIN",
+      priceCents,
+      paymentMethod: "TRANSFER",
+      vehicle: {
+        vin: car.vin,
+        registration: car.registration,
+        brandId: car.brandId,
+        make: car.make,
+        model: car.model,
+        version: car.version,
+        firstRegistration: car.firstRegistration ? isoDate(car.firstRegistration) : null,
+        mileage,
+        fuel: car.fuel,
+        colour: car.colour ?? pick(sim.rng, COLOURS),
+      },
+    });
+    return setLeadStage(ctx, lead.id, "LOST", "Only selling: we bought their car");
+  });
 }
 
 /** The customer's own car, offered below its market value; none if worth too much for the deal. */
@@ -396,4 +493,67 @@ async function advanceOrders(sim: Sim, site: SiteCast) {
       await sim.step("deliver car", seller(sim, site, o.salespersonId), site.id, (ctx) => deliverOrder(ctx, o.id, { mileage }));
     }
   }
+}
+
+// ── The website (D-096) ──────────────────────────────────────────────
+
+/** Who fills in a website form: a customer the group knows (found again by email) or a new prospect. */
+async function webVisitor(sim: Sim, site: SiteCast, needsPhone: boolean) {
+  const consents = { consentEmail: chance(sim.rng, 0.45), consentSms: chance(sim.rng, 0.2), consentPhone: chance(sim.rng, 0.1) };
+  if (chance(sim.rng, 0.3)) {
+    const known = await db.customer.findMany({
+      where: { homeSiteId: site.id, kind: "INDIVIDUAL", isTraining: false, email: { not: null }, firstName: { not: null }, lastName: { not: null }, leads: { none: { stage: { in: [...OPEN_LEAD] } } } },
+      select: { firstName: true, lastName: true, email: true, phone: true },
+      orderBy: { number: "asc" },
+    });
+    if (known.length) {
+      const c = pick(sim.rng, known);
+      return { firstName: c.firstName!, lastName: c.lastName!, email: c.email!, phone: c.phone ?? (needsPhone ? mobileNumber(between(sim.rng, 0, 99_999_999)) : null), ...consents };
+    }
+  }
+  const firstName = pick(sim.rng, VISITOR_FIRST_NAMES);
+  const lastName = pick(sim.rng, VISITOR_LAST_NAMES);
+  const email = visitorEmail(firstName, lastName, between(sim.rng, 1, 999));
+  const phone = needsPhone || chance(sim.rng, 0.6) ? mobileNumber(between(sim.rng, 0, 99_999_999)) : null;
+  return { firstName, lastName, email, phone, ...consents };
+}
+
+/** A visitor asks about a used car the site has online: more information, a test drive or a call back. */
+async function webEnquiry(sim: Sim, site: SiteCast) {
+  const cars = await db.vehicle.findMany({
+    where: { siteId: site.id, stockType: "VO", status: { in: ["FOR_SALE", "RESERVED"] }, listPriceCents: { not: null }, voPurchases: { none: { customer: { isTraining: true } } } },
+    select: { id: true },
+    orderBy: { vin: "asc" },
+  });
+  if (!cars.length) return;
+  const vehicleId = pick(sim.rng, cars).id;
+  const kind = weighted(sim.rng, [
+    { value: "INFORMATION" as const, weight: 5 },
+    { value: "TEST_DRIVE" as const, weight: 3 },
+    { value: "CALLBACK" as const, weight: 2 },
+  ]);
+  const visitor = await webVisitor(sim, site, kind !== "INFORMATION");
+  const message = chance(sim.rng, 0.5) ? pick(sim.rng, VISITOR_MESSAGES) : null;
+  await sim.step("web enquiry", WEBSITE_ACTOR, site.id, (ctx) => receiveWebEnquiry(ctx, { kind, vehicleId, ...visitor, message }));
+}
+
+/** A visitor values their car on the website and books an inspection, modelled on a car the group has handled. */
+async function sellMyCar(sim: Sim, site: SiteCast) {
+  const total = await db.vehicle.count({ where: { stockType: "VO" } });
+  if (!total) return;
+  const model = await db.vehicle.findFirstOrThrow({ where: { stockType: "VO" }, orderBy: { vin: "asc" }, skip: Math.floor(sim.rng() * total) });
+  const age = between(sim.rng, 2, 9);
+  const mileage = Math.round((age * between(sim.rng, 8_000, 17_000)) / 100) * 100;
+  const firstRegistration = isoDate(addDays(sim.day, -Math.round(age * 365 + between(sim.rng, 0, 300))));
+  const vin = await freshVin(sim, model.vin.slice(0, 3));
+  const registration = await freshPlate(sim);
+  if (!vin || !registration) return;
+  const plan = weighted(sim.rng, [
+    { value: "SELL_ONLY" as const, weight: 3 },
+    { value: "REPLACE_USED" as const, weight: 4 },
+    { value: "REPLACE_NEW" as const, weight: 3 },
+  ]);
+  const visitor = await webVisitor(sim, site, false);
+  const car = { make: model.make, model: model.model, version: model.version, firstRegistration, mileage, fuel: model.fuel, registration, vin };
+  await sim.step("sell my car", WEBSITE_ACTOR, site.id, (ctx) => receiveWebEnquiry(ctx, { kind: "SELL_MY_CAR", siteId: site.id, plan, ...visitor, car }));
 }

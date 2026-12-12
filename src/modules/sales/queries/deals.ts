@@ -41,7 +41,7 @@ export async function getQuoteFormData(ctx: ServiceContext, leadId: string) {
   if (!lead) throw new NotFoundError("Lead", leadId);
   ctx.require("sales.quote", "view", lead.siteId);
   const brandIds = lead.site.brands.map((b) => b.brandId);
-  const [stock, models, addOns, ownCars, settings, rules] = await Promise.all([
+  const [stock, models, addOns, ownCars, settings, rules, enquiry] = await Promise.all([
     ctx.tx.vehicle.findMany({
       where: { siteId: lead.siteId, stockType: { in: ["VN", "VO"] }, status: { in: ["ORDERED", "IN_TRANSIT", "IN_STOCK", "RECONDITIONING", "FOR_SALE", "RESERVED"] }, listPriceCents: { not: null } },
       include: {
@@ -60,6 +60,8 @@ export async function getQuoteFormData(ctx: ServiceContext, leadId: string) {
     ctx.tx.vehicle.findMany({ where: { ownerCustomerId: lead.customerId, status: "CUSTOMER" }, orderBy: { createdAt: "asc" } }),
     salesSettings(ctx.tx, lead.siteId),
     discountRules(ctx.tx),
+    // The car the customer asked about on the website (D-096): the quote starts on it while it is free.
+    ctx.tx.webEnquiry.findFirst({ where: { leadId, vehicleId: { not: null } }, orderBy: { createdAt: "desc" }, select: { vehicleId: true } }),
   ]);
   // OEM incentive of a new stock vehicle: its factory order's version, else the catalogue entry of the same names.
   const incentiveOf = (v: (typeof stock)[number]) => {
@@ -68,10 +70,12 @@ export async function getQuoteFormData(ctx: ServiceContext, leadId: string) {
     const model = models.find((m) => m.brandId === v.brandId && m.name === v.model);
     return model?.versions.find((x) => x.name === v.version)?.oemIncentiveCents ?? 0;
   };
+  const free = stock.filter((v) => v.salesOrders.length === 0);
+  const enquired = free.find((v) => v.id === enquiry?.vehicleId && (!v.reservations[0] || v.reservations[0].customerId === lead.customerId));
   return {
     lead,
-    stock: stock
-      .filter((v) => v.salesOrders.length === 0)
+    enquiredVehicleId: enquired?.id ?? null,
+    stock: free
       .map((v) => ({
         id: v.id,
         stockType: v.stockType as "VN" | "VO",

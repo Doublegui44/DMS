@@ -89,6 +89,7 @@ model Site {
   voPurchases     VoPurchase[]
   policeRegister  PoliceRegisterEntry[]
   commissions     Commission[]
+  webEnquiries    WebEnquiry[]
 
   stockItems       StockItem[]
   purchaseOrders   PurchaseOrder[]
@@ -354,6 +355,7 @@ model Customer {
   appointments     Appointment[]
   repairOrders     RepairOrder[]
   insuredJobs      RoJob[]       @relation("JobPayerCustomer")
+  webEnquiries     WebEnquiry[]
 
   @@index([displayName])
   @@map("customer")
@@ -454,6 +456,8 @@ model Vehicle {
   tradeIns          TradeInAppraisal[]
   appointments      Appointment[]
   repairOrders      RepairOrder[]
+  webEnquiries      WebEnquiry[]           @relation("WebEnquiryVehicle")
+  ownWebEnquiries   WebEnquiry[]           @relation("WebEnquiryOwnVehicle")
 
   @@index([status, stockType])
   @@index([siteId])
@@ -984,6 +988,7 @@ model Lead {
   salesperson   User?        @relation("LeadSalesperson", fields: [salespersonId], references: [id])
   quotes        Quote[]
   salesOrders   SalesOrder[]
+  webEnquiries  WebEnquiry[]
 
   @@index([siteId, stage])
   @@map("lead")
@@ -1372,6 +1377,72 @@ model VoPriceChange {
 
   @@index([vehicleId])
   @@map("vo_price_change")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Sales: the group's website (mock, D-096)
+// ─────────────────────────────────────────────────────────────
+
+enum WebEnquiryKind {
+  INFORMATION
+  TEST_DRIVE
+  CALLBACK
+  SELL_MY_CAR
+}
+
+enum WebEnquiryPlan {
+  SELL_ONLY
+  REPLACE_USED
+  REPLACE_NEW
+}
+
+/// An enquiry sent from the group's website: an advert's form, or "sell your car". It opens (or joins) a web lead.
+model WebEnquiry {
+  id                   String          @id @default(cuid())
+  number               String          @unique
+  siteId               String
+  leadId               String
+  customerId           String
+  /// The advertised car the visitor asked about.
+  vehicleId            String?
+  /// The visitor's own car, registered from "sell your car" when its VIN was new to the DMS.
+  ownVehicleId         String?
+  kind                 WebEnquiryKind
+  firstName            String
+  lastName             String
+  email                String
+  phone                String?
+  message              String?
+  consentEmail         Boolean         @default(false)
+  consentSms           Boolean         @default(false)
+  consentPhone         Boolean         @default(false)
+  /// The enquiry created the customer (no customer had this email).
+  newCustomer          Boolean         @default(false)
+  plan                 WebEnquiryPlan?
+  carMake              String?
+  carModel             String?
+  carVersion           String?
+  carFirstRegistration DateTime?       @db.Date
+  carMileage           Int?
+  carFuel              FuelType?
+  carRegistration      String?
+  carVin               String?
+  /// Trade value from the market price feed (D-083), computed by the DMS, never taken from the form.
+  estimateCents        Int?
+  estimateLowCents     Int?
+  estimateHighCents    Int?
+  receivedOn           DateTime        @db.Date
+  createdAt            DateTime        @default(now())
+  site                 Site            @relation(fields: [siteId], references: [id])
+  lead                 Lead            @relation(fields: [leadId], references: [id])
+  customer             Customer        @relation(fields: [customerId], references: [id])
+  vehicle              Vehicle?        @relation("WebEnquiryVehicle", fields: [vehicleId], references: [id])
+  ownVehicle           Vehicle?        @relation("WebEnquiryOwnVehicle", fields: [ownVehicleId], references: [id])
+
+  @@index([leadId])
+  @@index([vehicleId])
+  @@index([siteId, receivedOn])
+  @@map("web_enquiry")
 }
 
 // ─────────────────────────────────────────────────────────────

@@ -194,6 +194,17 @@ Goal: watch the dealership at work. A screen shows the active site as an isometr
 - [x] Tests: scenes, schedule and director (unit); a workshop day and a live feed played through the services (integration); Flow 11, replay and live (`tests/e2e/miniature.spec.ts`)
 - **Done when:** a demo can replay yesterday at any site and watch a simulated week happen live, every scene linked to the record it acted.
 
+## Phase 15 — The group's used-car website
+Goal: a car buyer's view of the dealership. A simulated website inside the DMS shows every used car on sale, live from the stock, and sends its enquiries back into the CRM as web leads (D-096).
+- [x] Schema: `WebEnquiry`, number series `DW` (migration `web_enquiry`)
+- [x] What is online and its badges, derived (`domain/website.ts`): new arrival, price drop, finance example, market position; the market price shared with the trade-in feed
+- [x] Screens: listing with search, advert with its enquiry form, **Sell your car** with an estimate; SVG car pictures; English and French, light and dark
+- [x] `receiveWebEnquiry`: customer matched by email or created, the visitor's car registered, the lead reused or created and routed, as an integration actor (`WEBSITE_ACTOR`, `integrationCommand`)
+- [x] DMS side: website enquiries on the lead, **Buy this car**, the quote starting on the enquired car, a **Website** section on the VO page
+- [x] Simulator: web enquiries, sell-your-car (sell-only cars bought), Monday cuts on aged cars; seed: the ageing review and a few enquiries per site; miniature rule
+- [x] Tests: domain rules (unit); listing, enquiries, routing, sell-your-car, refusals (integration); Flow 12 (`tests/e2e/website.spec.ts`)
+- **Done when:** a demo can reprice a car and see the advert change, send an enquiry and find the lead routed to a salesperson, and value a car on the website then buy it in the DMS.
+
 ## Later (not scheduled)
 - Spanish translation (add `messages/es.json` and `messages/server/es.json`; the i18n unit test checks the keys).
 - Multi-currency, only if demos need it.

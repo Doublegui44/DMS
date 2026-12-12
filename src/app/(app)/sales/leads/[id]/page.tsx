@@ -6,7 +6,7 @@ import { can } from "@/lib/rbac";
 import { formatMoney } from "@/lib/money";
 import { formatDate } from "@/lib/dates";
 import { getTimeline } from "@/modules/core";
-import { getLead } from "@/modules/sales";
+import { getLead, getLeadWebEnquiries } from "@/modules/sales";
 import { Fields, PageHeader, Section } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { ActionButton } from "@/components/shared/action-button";
@@ -14,12 +14,13 @@ import { SpecForm } from "@/components/shared/spec-form";
 import { Timeline } from "@/components/shared/timeline";
 import { Button } from "@/components/ui/button";
 import { contactLeadAction, loseLeadAction } from "../../actions";
+import { WebEnquiries } from "./web-enquiries";
 
 export default async function LeadPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const t = await getTranslations("sales");
   const { actor } = await getRequestContext();
-  const [lead, timeline] = await Promise.all([query((ctx) => getLead(ctx, id)), query((ctx) => getTimeline(ctx, "Lead", id))]);
+  const [lead, timeline, enquiries] = await Promise.all([query((ctx) => getLead(ctx, id)), query((ctx) => getTimeline(ctx, "Lead", id)), query((ctx) => getLeadWebEnquiries(ctx, id))]);
   const open = lead.stage !== "WON" && lead.stage !== "LOST";
   const canEdit = can(actor.permissions, "sales.lead", "edit", lead.siteId);
   const canQuote = can(actor.permissions, "sales.quote", "create", lead.siteId);
@@ -53,6 +54,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
       />
       <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
         <div className="space-y-4">
+          {enquiries.length > 0 && <WebEnquiries enquiries={enquiries} />}
           <Section title={t("quotes")}>
             {lead.quotes.length === 0 ? (
               <p className="text-sm text-muted-foreground">{t("noQuotes")}</p>

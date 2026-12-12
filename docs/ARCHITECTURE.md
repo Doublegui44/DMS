@@ -122,7 +122,7 @@ The other events exist for timelines, training progress, the miniature and audit
 │   │   ├── (app)/            the authenticated shell
 │   │   │   ├── dashboard/    role dashboards
 │   │   │   ├── customers/ vehicles/
-│   │   │   ├── sales/        pipeline, leads, quotes (builder), orders, vn-stock, vo-stock, police-register, catalogue, oem-portal
+│   │   │   ├── sales/        pipeline, leads, quotes (builder), orders, vn-stock, vo-stock, website, police-register, catalogue, oem-portal
 │   │   │   ├── workshop/     planner, repair-orders, clocking, productivity, warranty, labour-operations
 │   │   │   ├── parts/        catalogue, stock, purchasing, counter, inventory
 │   │   │   ├── accounting/   invoices, payments, entries, ledgers, chart, periods, trial-balance, reports
@@ -222,7 +222,7 @@ flowchart TB
 | Admin | User, Role, Permission, RolePermission, UserRole, ApprovalRule, ApprovalRequest | |
 | Core | Customer, Contact, Vehicle, VehicleOption, VehicleStatusHistory, Supplier, DocumentSequence, AuditLog, DomainEvent, BusinessClock, Setting | customers group-wide; stock vehicles site-scoped; `Customer.isTraining` marks training records |
 | Accounting | Account, Journal, FiscalPeriod, JournalEntry, JournalLine, AccountMapping, Invoice, InvoiceLine, Payment, PaymentAllocation | entries immutable once posted (DB triggers) |
-| Sales | CatalogueModel, CatalogueVersion, CatalogueOption, AddOnProduct, Lead, Quote, DealLine, TradeInAppraisal, FinancingPlan, SalesOrder, FactoryOrder, Reservation, Commission, VoPurchase, PoliceRegisterEntry, VehicleCostLine, VoPriceChange | partial unique indexes: one open order and one active reservation per vehicle |
+| Sales | CatalogueModel, CatalogueVersion, CatalogueOption, AddOnProduct, Lead, Quote, DealLine, TradeInAppraisal, FinancingPlan, SalesOrder, FactoryOrder, Reservation, Commission, VoPurchase, PoliceRegisterEntry, VehicleCostLine, VoPriceChange, WebEnquiry | partial unique indexes: one open order and one active reservation per vehicle; a `WebEnquiry` belongs to its lead (D-096) |
 | Parts | DiscountCode, DiscountRate, Part, PartSupersession, StockItem, PartMovement, PurchaseOrder(+Line), GoodsReceipt(+Line), SupplierInvoice(+Line), CounterSale(+Line), StockTransfer(+Line), CycleCount(+Line) | `PartMovement` is the immutable stock ledger (D-049) |
 | Workshop | LabourOperation, WorkshopBay, Technician, Appointment, RepairOrder, RoJob, RoLabourLine, RoPartLine, RoSubletLine, Clocking, WarrantyClaim | one payer per job (D-056) |
 | Training | TrainingProfile, TrainingRun | progress is derived, not stored (D-089) |
@@ -296,7 +296,7 @@ Journal-only reports live in accounting (`queries/reports.ts`, pure rules in `do
 - `acceptQuote` turns a quote into an order in one transaction: the car comes off sale (or a factory order is placed), the trade-in enters VO intake with its purchase posting, the reservation converts and the lead is won. `invoiceOrder` issues and settles the invoice: cost of sale, trade-in and finance-company payments, deposits, finance commission, OEM incentive claim, add-on accruals, police-register exit. `deliverOrder` needs a settled invoice.
 - Quote pricing is one pure function (`domain/pricing.ts`), used by both the builder's live preview (`previewQuote`, nothing saved) and save (D-042). Guards and approval levels are in `domain/workflow.ts`. The pipeline board derives each card's column from lead, quote and order status, with no drag-and-drop (D-043).
 - Stock cars are created, moved and repriced only by the sales flows (`{ trusted: true }` calls into core); the vehicle screens handle customers' cars and descriptive fields (D-048).
-- Mocked integrations: a deterministic VO market valuation (`domain/market.ts`, D-083) in the quote builder and VO purchase form, and an OEM order portal that ships or delays factory orders (D-084).
+- Mocked integrations: a deterministic VO market valuation (`domain/market.ts`, D-083) in the quote builder and VO purchase form, an OEM order portal that ships or delays factory orders (D-084), and the group's used-car website (D-096). The website reads the VO stock live (every car on sale or reserved with a price is online, badges derived in `domain/website.ts`) and its forms call `receiveWebEnquiry` as the `WEBSITE_ACTOR` integration through `integrationCommand`: customer matched by email or created, the visitor's car registered, the lead reused or created and routed, all in one transaction.
 
 ### 8.2 Parts
 Every stock change goes through `services/shared.ts` `moveStock`: row lock, PMP to 4 dp, an immutable `PartMovement`, and the posting in the same command (D-049). Receipts accrue 408100; supplier invoices clear it at receipt value, send price differences to 607300, and wait in VARIANCE above the `parts.invoiceTolerance` setting (D-050). Transfers post through 181000 at each site (D-051). Counter sales reserve stock when confirmed and invoice at PMP (D-053). Supersessions redirect old references (D-052).
@@ -312,7 +312,7 @@ Declared by module augmentation of `DomainEventMap` (`declare module "@/lib/even
 |---|---|
 | core | `CustomerCreated`, `CustomerUpdated`, `SupplierCreated`, `VehicleCreated`, `VehicleStatusChanged`, `VehicleStockMoved`, `BusinessDayAdvanced` |
 | accounting | `InvoiceIssued`, `PaymentRecorded`, `JournalEntryPosted`, `PeriodLocked`, `PeriodReopened`, `FiscalYearClosed`, `FiscalYearReopened` |
-| sales | `LeadCreated`, `LeadStageChanged`, `QuoteCreated`, `QuoteStatusChanged`, `SalesOrderConfirmed`, `FactoryOrderPlaced`, `SalesOrderInvoiced`, `SalesOrderDelivered`, `SalesOrderCancelled`, `VehicleReserved`, `ReservationClosed`, `VehicleReceived`, `VoPurchased`, `TradeInHandedBack`, `VehicleCostAdded`, `VoRepriced` |
+| sales | `LeadCreated`, `LeadStageChanged`, `QuoteCreated`, `QuoteStatusChanged`, `SalesOrderConfirmed`, `FactoryOrderPlaced`, `SalesOrderInvoiced`, `SalesOrderDelivered`, `SalesOrderCancelled`, `VehicleReserved`, `ReservationClosed`, `VehicleReceived`, `VoPurchased`, `TradeInHandedBack`, `VehicleCostAdded`, `VoRepriced`, `WebEnquiryReceived` |
 | parts | `PurchaseOrderSent`, `GoodsReceived`, `SupplierInvoiceRecorded`, `CounterSaleInvoiced` |
 | workshop | `AppointmentBooked`, `RepairOrderOpened`, `JobDecided`, `ClockedOff`, `RepairOrderInvoiced`, `RepairOrderClosed`, `WarrantyClaimDecided`, `WarrantyClaimsPaid` |
 | simulation | `SimulationRun` (the run's report and invariants, D-075) |
@@ -361,5 +361,5 @@ Vitest runs files serially (they share `dms_test`). The e2e specs share one data
 
 - `npm run db:reset` migrates, truncates every table and reseeds (refusing anything but a local `dms_*` database; D-015). Seeding takes about 200 s.
 - `prisma/seed/index.ts` creates reference data directly (org, 3 sites, 2 brands, ~25 users, ~300 customers, vehicles). Business objects all go through services. History covers the six months before the business date: today, or `SEED_TODAY`, or the Saturday when that is a Sunday. It is generated by the seed's own per-module generators, run inside the accounting day loop through `HistoryHooks` (D-044, D-074): about 1,000 repair orders, 165 sales orders, 640 counter sales and 180 parts orders. Months before the last finished one are locked; locking a December closes its year.
-- Deterministic: `faker.seed(42)`, plus separate Faker instances for sales (4242), parts (4343) and the workshop (4444). Do not reorder Faker calls casually; append new generators at the end. Workshop job templates are shared with the simulator (`simulation/domain/templates.ts`).
+- Deterministic: `faker.seed(42)`, plus separate Faker instances for sales (4242), parts (4343), the workshop (4444) and the website (4545, run after the history: the ageing review's price cuts and a few web enquiries per site, D-096). Do not reorder Faker calls casually; append new generators at the end. Workshop job templates are shared with the simulator (`simulation/domain/templates.ts`).
 - Seed v1 stock is replayed as history, so the opening entry holds only what was present at the opening. Parts opening stock is valued in 373000 by the opening entry (D-054).

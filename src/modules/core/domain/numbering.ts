@@ -30,6 +30,8 @@ export const DEFAULT_SEQUENCES: Record<string, SequenceDefinition> = {
   SUPPLIER_INVOICE: { prefix: "FR", padding: 5, yearly: true },
   STOCK_TRANSFER: { prefix: "TS", padding: 5, yearly: true },
   CYCLE_COUNT: { prefix: "IV", padding: 5, yearly: true },
+  /** Website enquiries (demande web, D-096). */
+  WEB_ENQUIRY: { prefix: "DW", padding: 5, yearly: true },
 };
 
 /** Journal entry series: one gap-free counter per journal and fiscal year (e.g. VE-2026-000001). */

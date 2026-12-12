@@ -70,3 +70,40 @@ export function voListPriceCents(a: { marketCents: number; stockValueCents: numb
 
 /** A discount off the list price, in whole €10, as a share between `lo` and `hi` %. */
 export const discountCents = (listInclCents: number, pct: number) => Math.floor((listInclCents * pct) / 100 / 1_000) * 1_000;
+
+// ── The website (D-096) ──────────────────────────────────────────────
+
+/** Visitors of the group's website who are not customers yet. */
+export const VISITOR_FIRST_NAMES = ["Camille", "Léa", "Hugo", "Manon", "Lucas", "Chloé", "Louis", "Emma", "Nathan", "Inès", "Théo", "Jade", "Arthur", "Louise", "Jules", "Sarah"];
+export const VISITOR_LAST_NAMES = ["Martin", "Bernard", "Dubois", "Moreau", "Laurent", "Simon", "Michel", "Lefèvre", "Leroy", "Roux", "David", "Bertrand", "Morel", "Fournier", "Girard", "Bonnet"];
+/** What they write with an advert's enquiry (stored text stays English, D-082). */
+export const VISITOR_MESSAGES = [
+  "Is it still available?",
+  "Can I see it on Saturday morning?",
+  "Does it come with a full service history?",
+  "What would you give me for my car in part-exchange?",
+  "Could you send me more photos?",
+];
+
+/** A visitor's email at example.fr: accents and spaces dropped, a number to tell namesakes apart. */
+export function visitorEmail(firstName: string, lastName: string, n: number): string {
+  const slug = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]+/g, "");
+  return `${slug(firstName)}.${slug(lastName)}${n}@example.fr`;
+}
+
+/** A French mobile number from eight digits: 06 12 34 56 78. */
+export function mobileNumber(digits: number): string {
+  const d = String(Math.abs(Math.trunc(digits)) % 100_000_000).padStart(8, "0");
+  return `06 ${d.slice(0, 2)} ${d.slice(2, 4)} ${d.slice(4, 6)} ${d.slice(6, 8)}`;
+}
+
+/**
+ * The Monday review of an aged used car: `pct` % off its price, ending in €90, never below what
+ * the car cost (with VAT when it is resold under the standard regime). Null when there is no cut.
+ */
+export function agedReprice(a: { listPriceCents: number; stockValueCents: number; standardVat: boolean; pct: number }): number | null {
+  if (a.pct <= 0) return null;
+  const next = endsIn90(a.listPriceCents * (1 - a.pct / 100));
+  const floor = a.standardVat ? a.stockValueCents * 1.2 : a.stockValueCents;
+  return next < a.listPriceCents && next >= floor ? next : null;
+}

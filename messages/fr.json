@@ -11,6 +11,7 @@
     "sales": "Ventes",
     "pipeline": "Pipeline",
     "voStock": "Stock VO",
+    "website": "Site web",
     "catalogue": "Catalogue",
     "workshop": "Atelier",
     "planner": "Planning",
@@ -999,6 +1000,34 @@
       "delayDays": "Jours",
       "delayReason": "Motif",
       "delayReasonPlaceholder": "Pénurie de pièces, transport…"
+    },
+    "webEnquiry": {
+      "title": "Demandes du site web",
+      "newCustomer": "Nouveau client",
+      "contact": "Contact",
+      "consents": "Consentements",
+      "message": "Message",
+      "openVo": "Fiche VO",
+      "openAdvert": "Annonce",
+      "offline": "Plus en ligne",
+      "plan": "Projet",
+      "estimate": "Estimation",
+      "range": "{low} – {high}",
+      "notRegistered": "Voiture non enregistrée (pas de VIN donné)",
+      "buy": "Acheter cette voiture"
+    },
+    "onWebsite": {
+      "title": "Site web",
+      "advert": "Voir l'annonce",
+      "online": "En ligne",
+      "offline": "Hors ligne",
+      "reasons": {
+        "NOT_ON_SALE": "Seules les voitures en vente ou réservées sont en ligne.",
+        "NO_PRICE": "Fixez un prix pour la publier."
+      },
+      "summary": "À partir de {monthly}/mois sur l'annonce · prix du marché {market}",
+      "enquiries": "Demandes",
+      "noEnquiries": "Aucune demande pour l'instant."
     }
   },
   "parts": {
@@ -1767,6 +1796,9 @@
       "voPurchasesPerWeek": "VO achetés par semaine",
       "privateVoShare": "Part achetée à des particuliers",
       "vnStockTarget": "VN gardés en stock par marque",
+      "webEnquiriesPerDay": "Demandes du site web par jour",
+      "sellMyCarPerWeek": "Demandes « vendre ma voiture » par semaine",
+      "agedRepricePct": "Baisse du lundi sur les VO anciens (%)",
       "workshopVisitsPerDay": "Passages atelier par jour",
       "bookedShare": "Passages sur rendez-vous",
       "additionalWorkRate": "Passages avec travaux complémentaires",
@@ -1869,7 +1901,10 @@
     "oemPortal": "Portail constructeur",
     "training": "Formation",
     "trainingGlossary": "Glossaire de la concession",
-    "miniature": "Concession miniature"
+    "miniature": "Concession miniature",
+    "website": "Site web",
+    "websiteCar": "Annonce d'occasion",
+    "sellYourCar": "Vendre ma voiture"
   },
   "roles": {
     "ADMIN": "Administrateur",
@@ -2087,7 +2122,9 @@
     "appointment__no_show": "Client absent au rendez-vous",
     "reservation__converted": "Réservation transformée en commande",
     "reservation__expired": "Réservation expirée",
-    "reservation__released": "Réservation libérée"
+    "reservation__released": "Réservation libérée",
+    "WebEnquiryReceived": "Demande reçue du site web",
+    "web_enquiry__receive": "Demande reçue du site web"
   },
   "trainingUi": {
     "title": "Formation",
@@ -2221,6 +2258,160 @@
       "sold": "Vendue !",
       "hours": "Fin de pointage · {h} h",
       "to": "Transfert vers {site}"
+    }
+  },
+  "website": {
+    "title": "Site web",
+    "subtitle": "Le site d'occasions du groupe, tel que le voient les visiteurs : chaque VO en vente y est en ligne, en direct du stock. Les demandes arrivent dans le CRM sous forme de leads.",
+    "simulated": "Site simulé · en direct du DMS",
+    "tagline": "Véhicules d'occasion",
+    "footer": "{group} · un site simulé dans le DMS : rien n'est publié sur internet. Prix TTC.",
+    "nav": {
+      "cars": "Nos occasions",
+      "sell": "Vendre ma voiture",
+      "dealerships": "Nos concessions"
+    },
+    "hero": {
+      "title": "Trouvez votre prochaine voiture d'occasion",
+      "subtitle": "Des occasions contrôlées et garanties, prêtes à partir de nos {sites} concessions."
+    },
+    "search": {
+      "site": "Concession",
+      "anySite": "Toutes les concessions",
+      "make": "Marque",
+      "anyMake": "Toutes les marques",
+      "fuel": "Énergie",
+      "anyFuel": "Toutes les énergies",
+      "maxPrice": "Prix max.",
+      "maxKm": "Kilométrage max.",
+      "any": "Indifférent",
+      "upTo": "Jusqu'à {value}",
+      "sort": "Trier par",
+      "sorts": {
+        "newest": "Les plus récentes",
+        "price-asc": "Prix croissant",
+        "price-desc": "Prix décroissant",
+        "mileage": "Kilométrage le plus bas"
+      },
+      "submit": "Rechercher",
+      "reset": "Effacer"
+    },
+    "results": "{count, plural, =0 {Aucune voiture} one {# voiture} other {# voitures}}",
+    "noResults": "Aucune voiture ne correspond à votre recherche. Essayez un prix plus élevé ou une autre concession.",
+    "page": "Page {page} sur {pages}",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "badges": {
+      "newArrival": "Nouvel arrivage",
+      "reserved": "Réservée",
+      "priceDrop": "Prix en baisse"
+    },
+    "perMonth": "à partir de {amount}/mois",
+    "market": {
+      "title": "Prix par rapport au marché",
+      "GOOD": "Bon prix",
+      "FAIR": "Prix juste",
+      "HIGH": "Au-dessus du marché",
+      "explain": {
+        "GOOD": "{diff} sous le prix du marché des voitures comparables ({market}).",
+        "FAIR": "Dans le prix du marché des voitures comparables ({market}).",
+        "HIGH": "{diff} au-dessus du prix du marché des voitures comparables ({market})."
+      },
+      "source": "Prix du marché calculé sur des annonces comparables (cote du marché)."
+    },
+    "sellBanner": {
+      "title": "Vous vendez votre voiture ?",
+      "text": "Une estimation gratuite en deux minutes, puis une offre ferme en concession.",
+      "cta": "Estimer ma voiture"
+    },
+    "advert": {
+      "breadcrumb": "Nos occasions",
+      "openInDms": "Ouvrir dans le DMS",
+      "reference": "Réf. {reference}",
+      "firstRegistration": "Mise en circulation",
+      "mileage": "Kilométrage",
+      "fuel": "Énergie",
+      "power": "Puissance",
+      "hp": "{value} ch",
+      "colour": "Couleur",
+      "co2": "Émissions de CO₂",
+      "gkm": "{value} g/km",
+      "vat": "TVA",
+      "vatRecoverable": "TVA récupérable",
+      "vatMargin": "Régime de la marge",
+      "dealership": "Concession",
+      "facts": "Caractéristiques",
+      "dropped": "−{amount} le {date}",
+      "price": "Prix TTC",
+      "priceVatRecoverable": "Prix TTC · TVA récupérable",
+      "financeLine": "<b>{monthly}</b>/mois sur {months} mois",
+      "financeText": "Exemple représentatif : prix {price}, apport {deposit}, puis {months} mensualités de {monthly}. TAEG fixe {apr}. Montant total dû {total}, dont {cost} d'intérêts. Sous réserve d'acceptation par nos partenaires financiers. Un crédit vous engage et doit être remboursé : vérifiez vos capacités de remboursement avant de vous engager.",
+      "availableAt": "Disponible à",
+      "similar": "Voitures similaires"
+    },
+    "enquiry": {
+      "title": "Cette voiture vous intéresse ?",
+      "reservedNote": "Cette voiture est réservée. Laissez vos coordonnées : nous vous prévenons si elle redevient disponible.",
+      "kind": "Votre demande",
+      "kinds": {
+        "INFORMATION": "Plus d'infos",
+        "TEST_DRIVE": "Essai",
+        "CALLBACK": "Être rappelé",
+        "SELL_MY_CAR": "Vendre ma voiture"
+      },
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "phoneRequired": "Téléphone (obligatoire)",
+      "message": "Message",
+      "messagePlaceholder": "Vos questions, le meilleur moment pour vous appeler…",
+      "consents": "Recevoir nos offres par",
+      "consentEmail": "E-mail",
+      "consentSms": "SMS",
+      "consentPhone": "Téléphone",
+      "privacy": "Vos coordonnées servent uniquement à répondre à votre demande. Vous pouvez retirer votre consentement à tout moment.",
+      "send": "Envoyer ma demande",
+      "sending": "Envoi…",
+      "thanks": "Merci, {name} !",
+      "received": "Votre demande <b>{number}</b> est arrivée à {site}.",
+      "contact": "{name} vous contacte très vite.",
+      "contactTeam": "Notre équipe commerciale vous contacte très vite.",
+      "openLead": "Ouvrir le lead {number} dans le DMS",
+      "another": "Envoyer une autre demande"
+    },
+    "sell": {
+      "title": "Vendez votre voiture",
+      "subtitle": "Une estimation gratuite tirée des prix du marché en deux minutes, puis une offre ferme après un rapide contrôle en concession.",
+      "promise1": "Estimation en 2 minutes",
+      "promise2": "Offre ferme après contrôle",
+      "promise3": "Payé le jour de la vente",
+      "step1": "1. Votre voiture",
+      "step2": "2. Vos coordonnées",
+      "make": "Marque",
+      "model": "Modèle",
+      "version": "Version (facultatif)",
+      "firstRegistration": "Première mise en circulation",
+      "mileage": "Kilométrage (km)",
+      "fuel": "Énergie",
+      "registration": "Immatriculation (facultatif)",
+      "vin": "Numéro VIN (facultatif)",
+      "vinHint": "Sur la carte grise (champ E) : nous préparons l'offre avant votre venue.",
+      "estimate": "Estimer ma voiture",
+      "estimating": "Estimation…",
+      "worthLabel": "Votre voiture vaut",
+      "worth": "entre {low} et {high}",
+      "estimateText": "Notre estimation : {estimate}. Elle vient des prix de voitures comparables sur le marché ; l'offre ferme suit un contrôle du véhicule.",
+      "plan": "Votre projet",
+      "plans": {
+        "SELL_ONLY": "La vendre seulement",
+        "REPLACE_USED": "La remplacer par une occasion",
+        "REPLACE_NEW": "La remplacer par une neuve"
+      },
+      "site": "Concession la plus proche",
+      "chooseSite": "Choisissez une concession",
+      "messagePlaceholder": "Options, entretien, état…",
+      "send": "Réserver mon contrôle gratuit"
     }
   }
 }

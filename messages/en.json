@@ -11,6 +11,7 @@
     "sales": "Sales",
     "pipeline": "Pipeline",
     "voStock": "VO stock",
+    "website": "Website",
     "catalogue": "Catalogue",
     "workshop": "Workshop",
     "planner": "Planner",
@@ -999,6 +1000,34 @@
       "delayDays": "Days",
       "delayReason": "Reason",
       "delayReasonPlaceholder": "Parts shortage, transport…"
+    },
+    "webEnquiry": {
+      "title": "Website enquiries",
+      "newCustomer": "New customer",
+      "contact": "Contact",
+      "consents": "Consents",
+      "message": "Message",
+      "openVo": "VO page",
+      "openAdvert": "Advert",
+      "offline": "No longer online",
+      "plan": "Plan",
+      "estimate": "Estimate",
+      "range": "{low} – {high}",
+      "notRegistered": "Car not registered (no VIN given)",
+      "buy": "Buy this car"
+    },
+    "onWebsite": {
+      "title": "Website",
+      "advert": "See the advert",
+      "online": "Online",
+      "offline": "Not online",
+      "reasons": {
+        "NOT_ON_SALE": "Only cars on sale or reserved are online.",
+        "NO_PRICE": "Set a price to publish it."
+      },
+      "summary": "From {monthly}/month on the advert · market price {market}",
+      "enquiries": "Enquiries",
+      "noEnquiries": "No enquiry yet."
     }
   },
   "parts": {
@@ -1767,6 +1796,9 @@
       "voPurchasesPerWeek": "Used cars bought per week",
       "privateVoShare": "Share bought from private sellers",
       "vnStockTarget": "New cars kept per brand",
+      "webEnquiriesPerDay": "Website enquiries per day",
+      "sellMyCarPerWeek": "Sell-your-car requests per week",
+      "agedRepricePct": "Monday cut on aged used cars (%)",
       "workshopVisitsPerDay": "Workshop visits per day",
       "bookedShare": "Visits booked ahead",
       "additionalWorkRate": "Visits with additional work",
@@ -1869,7 +1901,10 @@
     "oemPortal": "Manufacturer portal",
     "training": "Training",
     "trainingGlossary": "Dealer glossary",
-    "miniature": "Miniature dealership"
+    "miniature": "Miniature dealership",
+    "website": "Website",
+    "websiteCar": "Used car advert",
+    "sellYourCar": "Sell your car"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -2087,7 +2122,9 @@
     "appointment__no_show": "Customer did not show up",
     "reservation__converted": "Reservation turned into an order",
     "reservation__expired": "Reservation expired",
-    "reservation__released": "Reservation released"
+    "reservation__released": "Reservation released",
+    "WebEnquiryReceived": "Website enquiry received",
+    "web_enquiry__receive": "Website enquiry received"
   },
   "trainingUi": {
     "title": "Training",
@@ -2221,6 +2258,160 @@
       "sold": "Sold!",
       "hours": "Clocked off · {h} h",
       "to": "Transfer to {site}"
+    }
+  },
+  "website": {
+    "title": "Website",
+    "subtitle": "The group's used-car website as visitors see it: every used car on sale is online, live from the stock. Enquiries arrive in the CRM as leads.",
+    "simulated": "Simulated website · live from the DMS",
+    "tagline": "Used cars",
+    "footer": "{group} · a simulated website inside the DMS: nothing here is published on the internet. Prices include VAT.",
+    "nav": {
+      "cars": "Used cars",
+      "sell": "Sell your car",
+      "dealerships": "Our dealerships"
+    },
+    "hero": {
+      "title": "Find your next used car",
+      "subtitle": "Inspected and guaranteed used cars, ready to drive away from our {sites} dealerships."
+    },
+    "search": {
+      "site": "Dealership",
+      "anySite": "All dealerships",
+      "make": "Make",
+      "anyMake": "All makes",
+      "fuel": "Fuel",
+      "anyFuel": "All fuels",
+      "maxPrice": "Max price",
+      "maxKm": "Max mileage",
+      "any": "Any",
+      "upTo": "Up to {value}",
+      "sort": "Sort by",
+      "sorts": {
+        "newest": "Newest first",
+        "price-asc": "Price: low to high",
+        "price-desc": "Price: high to low",
+        "mileage": "Lowest mileage"
+      },
+      "submit": "Search",
+      "reset": "Clear"
+    },
+    "results": "{count, plural, =0 {No car} one {# car} other {# cars}}",
+    "noResults": "No car matches your search. Try a higher price or another dealership.",
+    "page": "Page {page} of {pages}",
+    "previous": "Previous",
+    "next": "Next",
+    "badges": {
+      "newArrival": "New arrival",
+      "reserved": "Reserved",
+      "priceDrop": "Price drop"
+    },
+    "perMonth": "from {amount}/month",
+    "market": {
+      "title": "Price against the market",
+      "GOOD": "Good price",
+      "FAIR": "Fair price",
+      "HIGH": "Above market",
+      "explain": {
+        "GOOD": "{diff} below the market price of comparable cars ({market}).",
+        "FAIR": "In line with the market price of comparable cars ({market}).",
+        "HIGH": "{diff} above the market price of comparable cars ({market})."
+      },
+      "source": "Market price from comparable listings (market price feed)."
+    },
+    "sellBanner": {
+      "title": "Selling your car?",
+      "text": "A free estimate in two minutes, then a firm offer at the dealership.",
+      "cta": "Value my car"
+    },
+    "advert": {
+      "breadcrumb": "Used cars",
+      "openInDms": "Open in the DMS",
+      "reference": "Ref. {reference}",
+      "firstRegistration": "First registration",
+      "mileage": "Mileage",
+      "fuel": "Fuel",
+      "power": "Power",
+      "hp": "{value} hp",
+      "colour": "Colour",
+      "co2": "CO₂ emissions",
+      "gkm": "{value} g/km",
+      "vat": "VAT",
+      "vatRecoverable": "VAT recoverable",
+      "vatMargin": "Margin scheme",
+      "dealership": "Dealership",
+      "facts": "Key facts",
+      "dropped": "−{amount} on {date}",
+      "price": "Price incl. VAT",
+      "priceVatRecoverable": "Price incl. VAT · VAT recoverable",
+      "financeLine": "<b>{monthly}</b>/month over {months} months",
+      "financeText": "Representative example: price {price}, deposit {deposit}, then {months} monthly payments of {monthly}. Fixed APR {apr}. Total payable {total}, of which {cost} is interest. Subject to approval by our partner lenders. A loan commits you and must be repaid: check you can afford the repayments before committing.",
+      "availableAt": "Available at",
+      "similar": "Similar cars"
+    },
+    "enquiry": {
+      "title": "Interested in this car?",
+      "reservedNote": "This car is reserved. Leave your details and we will tell you if it becomes available again.",
+      "kind": "Your request",
+      "kinds": {
+        "INFORMATION": "More info",
+        "TEST_DRIVE": "Test drive",
+        "CALLBACK": "Call me back",
+        "SELL_MY_CAR": "Sell my car"
+      },
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phone": "Phone",
+      "phoneRequired": "Phone (required)",
+      "message": "Message",
+      "messagePlaceholder": "Your questions, the best time to call…",
+      "consents": "Send me offers by",
+      "consentEmail": "Email",
+      "consentSms": "SMS",
+      "consentPhone": "Phone",
+      "privacy": "Your details are used only to answer your request. You can withdraw your consent at any time.",
+      "send": "Send my request",
+      "sending": "Sending…",
+      "thanks": "Thank you, {name}!",
+      "received": "Your request <b>{number}</b> has reached {site}.",
+      "contact": "{name} will contact you shortly.",
+      "contactTeam": "Our sales team will contact you shortly.",
+      "openLead": "Open lead {number} in the DMS",
+      "another": "Send another request"
+    },
+    "sell": {
+      "title": "Sell your car",
+      "subtitle": "A free estimate from market prices in two minutes, then a firm offer after a quick inspection at the dealership.",
+      "promise1": "Estimate in 2 minutes",
+      "promise2": "Firm offer after inspection",
+      "promise3": "Paid on the day you sell",
+      "step1": "1. Your car",
+      "step2": "2. Your details",
+      "make": "Make",
+      "model": "Model",
+      "version": "Version (optional)",
+      "firstRegistration": "First registration",
+      "mileage": "Mileage (km)",
+      "fuel": "Fuel",
+      "registration": "Plate (optional)",
+      "vin": "VIN (optional)",
+      "vinHint": "On the registration certificate (field E): we prepare the offer before you come.",
+      "estimate": "Value my car",
+      "estimating": "Valuing…",
+      "worthLabel": "Your car is worth",
+      "worth": "between {low} and {high}",
+      "estimateText": "Our estimate: {estimate}. It comes from the prices of comparable cars on the market; the firm offer follows an inspection of the car.",
+      "plan": "Your plan",
+      "plans": {
+        "SELL_ONLY": "Just sell it",
+        "REPLACE_USED": "Replace it with a used car",
+        "REPLACE_NEW": "Replace it with a new car"
+      },
+      "site": "Nearest dealership",
+      "chooseSite": "Choose a dealership",
+      "messagePlaceholder": "Options, service history, condition…",
+      "send": "Book my free inspection"
     }
   }
 }

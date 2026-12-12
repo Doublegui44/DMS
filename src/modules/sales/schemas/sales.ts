@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { parseEuros } from "@/lib/money";
 import { isValidFrenchPlate, isValidVin, normalisePlate, normaliseVin } from "@/modules/core";
+import { WEB_ENQUIRY_KINDS, WEB_ENQUIRY_PLANS } from "../domain/website";
 
 export const LEAD_SOURCES = ["WALK_IN", "PHONE", "WEB", "REFERRAL", "RETURNING", "EVENT"] as const;
 export const FUELS = ["PETROL", "DIESEL", "HYBRID", "PLUGIN_HYBRID", "ELECTRIC", "LPG"] as const;
@@ -218,3 +219,72 @@ export const repriceInputSchema = z.object({
   reason: optionalText,
 });
 export type RepriceInput = z.input<typeof repriceInputSchema>;
+
+// ── The group's website (mock, D-096) ────────────────────────
+
+const checkbox = z.preprocess((v) => v === true || v === "on" || v === "true", z.boolean());
+const optionalVin = z
+  .string()
+  .trim()
+  .transform((v) => (v === "" ? null : normaliseVin(v)))
+  .refine((v) => v === null || isValidVin(v), "VIN must be 17 characters, without I, O or Q")
+  .nullable()
+  .optional();
+
+/** The visitor's own car in "sell your car": enough to value it, plus its plate and VIN if they know them. */
+export const sellCarInputSchema = z.object({
+  make: z.string().trim().min(1, "Make is required").max(40),
+  model: z.string().trim().min(1, "Model is required").max(40),
+  version: z.string().trim().max(80).default(""),
+  firstRegistration: z.coerce.date({ errorMap: () => ({ message: "Enter the first registration date" }) }),
+  mileage: int.min(0, "Mileage cannot be negative").max(600_000, "Check the mileage"),
+  fuel: z.enum(FUELS),
+  registration: plate,
+  vin: optionalVin,
+});
+/** Form values as typed (strings), parsed by the service. */
+export type SellCarInput = { make: string; model: string; version?: string; firstRegistration: string | Date; mileage: string | number; fuel: string; registration?: string | null; vin?: string | null };
+
+export const webEnquiryInputSchema = z
+  .object({
+    kind: z.enum(WEB_ENQUIRY_KINDS),
+    /** The advertised car (every kind but SELL_MY_CAR). */
+    vehicleId: optionalText,
+    /** The dealership chosen for "sell your car" (an advert's enquiry goes to the car's site). */
+    siteId: optionalText,
+    firstName: z.string().trim().min(1, "First name is required").max(60),
+    lastName: z.string().trim().min(1, "Last name is required").max(60),
+    email: z.string().trim().toLowerCase().min(1, "Email is required").max(120).email("Invalid email"),
+    phone: z
+      .string()
+      .trim()
+      .transform((v) => (v === "" ? null : v))
+      .refine((v) => v === null || /^[+0-9 .()-]{6,30}$/.test(v), "Invalid phone number")
+      .nullable()
+      .optional(),
+    message: z
+      .string()
+      .trim()
+      .max(1000, "At most 1,000 characters")
+      .transform((v) => (v === "" ? null : v))
+      .nullable()
+      .optional(),
+    consentEmail: checkbox.default(false),
+    consentSms: checkbox.default(false),
+    consentPhone: checkbox.default(false),
+    plan: z.enum(WEB_ENQUIRY_PLANS).nullable().optional(),
+    car: sellCarInputSchema.nullable().optional(),
+  })
+  .superRefine((e, ctx) => {
+    if (e.kind === "SELL_MY_CAR") {
+      if (!e.siteId) ctx.addIssue({ code: "custom", path: ["siteId"], message: "Choose a dealership" });
+      if (!e.plan) ctx.addIssue({ code: "custom", path: ["plan"], message: "Say what you plan to do" });
+      if (!e.car) ctx.addIssue({ code: "custom", path: ["car"], message: "Describe your car" });
+    } else if (!e.vehicleId) ctx.addIssue({ code: "custom", path: ["vehicleId"], message: "Choose a car" });
+    if ((e.kind === "CALLBACK" || e.kind === "TEST_DRIVE") && !e.phone) {
+      ctx.addIssue({ code: "custom", path: ["phone"], message: "Give a phone number so we can call you" });
+    }
+  });
+/** Form values as typed: the car's fields may still be strings, parsed by the service. */
+export type WebEnquiryInput = Omit<z.input<typeof webEnquiryInputSchema>, "car"> & { car?: SellCarInput | null };
+export type WebEnquiryData = z.output<typeof webEnquiryInputSchema>;

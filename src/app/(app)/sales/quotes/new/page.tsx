@@ -19,7 +19,7 @@ export default async function NewQuotePage({ searchParams }: { searchParams: Pro
   return (
     <div>
       <PageHeader title={t("newQuote")} subtitle={t("quoteFor", { customer: data.lead.customer.displayName, lead: data.lead.number })} backHref={`/sales/leads/${leadId}`} />
-      <QuoteBuilder data={toBuilderData(data)} quoteId={null} initial={emptyDraft()} canSend={can(actor.permissions, "sales.quote", "edit", data.lead.siteId)} />
+      <QuoteBuilder data={toBuilderData(data)} quoteId={null} initial={emptyDraft(data.enquiredVehicleId)} canSend={can(actor.permissions, "sales.quote", "edit", data.lead.siteId)} />
     </div>
   );
 }
