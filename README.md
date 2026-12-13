@@ -1,6 +1,6 @@
 # DMS Simulator
 
-Web simulator of a French multi-site car dealer group's Dealer Management System: new and used car sales, workshop, parts, accounting and admin. Built for demos, training and workflow testing. Architecture and decisions are in [`docs/`](docs/ARCHITECTURE.md); working notes for contributors are in [`CLAUDE.md`](CLAUDE.md).
+Web simulator of a French multi-site car dealer group's Dealer Management System: new and used car sales, workshop, parts, accounting and admin. Built for demos, training and workflow testing. Architecture and decisions are in [`docs/`](docs/ARCHITECTURE.md); working notes for contributors are in [`CLAUDE.md`](CLAUDE.md). For customer success managers, a playbook describes the ideal customer, the ten personas who use the DMS and the outcomes each one gets from it, in [French](docs/csm/fr/README.md) and [English](docs/csm/en/README.md).
 
 ## Run locally
 
