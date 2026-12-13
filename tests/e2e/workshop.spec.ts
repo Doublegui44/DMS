@@ -48,7 +48,9 @@ const OPEN_RO = /Checked in|In progress|Quality check|Ready|Invoiced/;
 /** A customer's car of one of the group's makes, not already in the workshop: its id. */
 async function customerCar(page: Page, make: string, skip: string[] = []) {
   await page.goto(`/vehicles?status=CUSTOMER&q=${make}`);
-  const hrefs = await page.getByTestId("table-row").locator("a[href^='/vehicles/']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+  // The search also matches owners' names (Renault is a French surname): keep the cars of that make.
+  const links = await page.getByTestId("table-row").locator("a[href^='/vehicles/']").evaluateAll((as) => as.map((a) => ({ href: a.getAttribute("href")!, label: a.textContent ?? "" })));
+  const hrefs = links.filter((l) => l.label.toLowerCase().startsWith(`${make.toLowerCase()} `)).map((l) => l.href);
   for (const href of [...new Set(hrefs)]) {
     const id = href.split("/").pop()!;
     if (skip.includes(id)) continue;
