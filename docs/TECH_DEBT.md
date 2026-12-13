@@ -106,7 +106,7 @@ Leave TanStack 9 and TypeScript 7 until they are needed.
 **Why it matters.** Each major left behind makes the next one more expensive, and security fixes stop reaching the old lines.
 
 ### 12. Unsigned installers; the Windows hand test is still open — priority 12, ~1 day + cost
-**What.** Already decided (Phase 12): ad-hoc macOS signing and SmartScreen on Windows. Every new user goes through an "Open Anyway" step. v0.1.0 has not yet been tried by hand on a Windows PC.
+**What.** Already decided (Phase 12): ad-hoc macOS signing and SmartScreen on Windows. Every new user goes through an "Open Anyway" step. No release (v0.1.0, v0.2.0) has yet been tried by hand on a Windows PC; both pass the smoke tests on Windows in CI.
 **Fix.** Do the Windows hand test, the one open Phase 12 item. Sign when demos go beyond friendly users: an Apple Developer ID ($99 a year) and Microsoft Trusted Signing (about $10 a month).
 
 ### 13. Unused dependencies and the dead placeholder route — priority 10, ~1 hour

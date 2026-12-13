@@ -19,7 +19,7 @@ With `DEMO_MODE=true` the login page offers one-click sign-in for every role. Al
 
 The desktop app is the same simulator with its own database, so nothing else needs installing and it works offline. Each person gets a private copy of the demo: what they do, and the simulations they run, stay on their computer.
 
-**Download** the installer from the [Releases page](https://github.com/Doublegui44/DMS/releases): `…-mac-arm64.dmg` for Apple Silicon Macs (M1 and later), `…-mac-x64.dmg` for Intel Macs, `…-win-x64.exe` for Windows. Each is about 170–200 MB. The Mac app needs macOS 13 or later; the Windows app, Windows 10 or 11 (64-bit).
+**Download** the installer from the [Releases page](https://github.com/Doublegui44/DMS/releases): `…-mac-arm64.dmg` for Apple Silicon Macs (M1 and later), `…-mac-x64.dmg` for Intel Macs, `…-win-x64.exe` for Windows. Each is about 175–215 MB. The Mac app needs macOS 13 or later; the Windows app, Windows 10 or 11 (64-bit).
 
 **First launch.** The installers are not signed, so the system asks once whether to trust them:
 - **macOS:** open the `.dmg`, drag **DMS Simulator** to Applications and open it. macOS says it cannot check the app: click **Done**, then open **System Settings → Privacy & Security**, scroll down to the message about DMS Simulator and click **Open Anyway**.
@@ -42,7 +42,7 @@ npm run dist:mac              # release/DMS-Simulator-<version>-mac-<arch>.dmg
 npm run test:smoke            # launches the built app: start, sign-in, PDF, simulation, reset, reseed
 ```
 
-Pushing a version tag (`git tag v0.2.0 && git push origin v0.2.0`) builds and smoke-tests the three installers on GitHub Actions and drafts a Release with them and a one-line note. Replace the note with the release's own notes (v0.1.0's are a model), then publish the draft to make the installers downloadable.
+Pushing a version tag (`git tag v0.3.0 && git push origin v0.3.0`) builds and smoke-tests the three installers on GitHub Actions and drafts a Release with them and a one-line note. Replace the note with the release's own notes (v0.2.0's are a model), then publish the draft to make the installers downloadable.
 
 ## Demo script (about 30 minutes)
 
